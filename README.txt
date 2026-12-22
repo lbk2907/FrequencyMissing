@@ -58,18 +58,23 @@ build.cmd
     Builds the game into build\game (see "How to build").
 unity
     The Unity project: the rewritten C# in Assets\Scripts\Assembly-CSharp, the port's own code in Assets\Scripts\Port
-    (the controls) and Assets\Editor\Port (the build), and the recovered scenes, sounds and pictures.
+    (the controls) and Assets\Editor\Port (the build), the game's own icon in Assets\Port, which the build gives the
+    .exe, and the recovered scenes, sounds and pictures.
 game
     The original's own files, unchanged, as tools\unpack.py takes them out of the .apks: its code
-    (lib\arm64-v8a\libil2cpp.so, with the names in assets\bin\Data\Managed\Metadata\global-metadata.dat) and its data
-    (the scenes, sounds and pictures, in assets\bin\Data). The tools read the original from here, so a copy of this
-    folder can check the port without the .apks. Unity's own engine files (libunity.so, libmain.so) are left out of
-    the repository: no tool reads them, and they are Unity's, not the game's. The game cannot be played from here.
+    (lib\arm64-v8a\libil2cpp.so, with the names in assets\bin\Data\Managed\Metadata\global-metadata.dat), its data
+    (the scenes, sounds and pictures, in assets\bin\Data) and its icons (res\mipmap-*, the launcher icon in six
+    sizes, and icon.png from the .apks itself). The tools read the original from here, so a copy of this folder can
+    check the port without the .apks. Unity's own engine files (libunity.so, libmain.so) are left out of the
+    repository: no tool reads them, and they are Unity's, not the game's. The game cannot be played from here.
+    The rest stays in the .apks, because the port needs none of it: Android's own files (the manifests, the
+    signatures, resources.arsc and res\xml), and classes.dex, which holds only Unity's Android starter, its Android
+    sound driver and Google Play's download helpers. The game's code never calls it.
 docs
     DIVERGENCES.md: every difference from the original, and how the port was checked.
 analysis
     analysis\code: the original's code, listed class by class with its own names, as the rewrite was made from.
-    tools\decompile.py makes it again from the .apks.
+    tools\decompile.py makes it again from game.
 tools
     The Python tools the port was made and checked with (see "How the project was made").
 

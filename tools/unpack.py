@@ -1,4 +1,5 @@
-"""Unpacks the game's .apks (a zip of APKs) into game: py -3 tools\\unpack.py"""
+"""Unpacks what the port needs from the game's .apks (a zip of APKs) into game: its data and code, and its icons.
+py -3 tools\\unpack.py"""
 import io, os, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def out(z, d, want):
@@ -11,7 +12,9 @@ def out(z, d, want):
 def main():
     src = [f for f in os.listdir(os.path.join(ROOT, 'original')) if f.endswith('.apks')]
     with zipfile.ZipFile(os.path.join(ROOT, 'original', src[0])) as a:
+        out(a, os.path.join(ROOT, 'game'), ('icon.png',))
         for n in ('base.apk', 'split_config.arm64_v8a.apk'):
-            with zipfile.ZipFile(io.BytesIO(a.read(n))) as z: out(z, os.path.join(ROOT, 'game'), ('assets/', 'lib/'))
+            with zipfile.ZipFile(io.BytesIO(a.read(n))) as z:
+                out(z, os.path.join(ROOT, 'game'), ('assets/', 'lib/', 'res/mipmap-'))
     print('unpacked to', os.path.join(ROOT, 'game'))
 if __name__ == '__main__': main()

@@ -68,6 +68,10 @@ ODD (looks like a mistake, and is the original's own behaviour) and REQUESTED (d
   does not need them. The game's own code sends nothing: it makes no network calls, and `AnalyticsManager` only counts
   touches. Checked in the built game (2026-12-22): a build with the setting on and one with it off differ in one byte,
   that flag, so a free Unity licence keeps it off.
+- PORT-SIDE: the .exe has the game's own icon, its Android launcher icon (`game\res\mipmap-xxxhdpi-v4\app_icon.png`,
+  192 by 192), copied unchanged to `Assets\Port`. `PortBuild.BuildWindows` gives it for every size Windows asks for,
+  and Unity scales it. Without it, the .exe would have Unity's own icon. Checked in the built game (2026-12-22): the
+  icon Windows shows for the .exe is the game's picture.
 
 ## Faithful but odd
 
