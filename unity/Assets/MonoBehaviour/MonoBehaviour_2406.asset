@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 935076309
+  interactionName: Poolroomdoor
+  flowNodes:
+  - {fileID: 11400000, guid: a2928bbd645d6704db86f773ad087763, type: 2}
+  - {fileID: 11400000, guid: 059f84c1fcbd7bf499087b7d15948a4f, type: 2}
+  - {fileID: 11400000, guid: cc0165b697e2ae648ab469e9e9448a3f, type: 2}
+  - {fileID: 11400000, guid: b7676ed25fc36de41ad6a3d19208a17a, type: 2}
+  - {fileID: 11400000, guid: b3052a8a464d341408219f91bf6afb8a, type: 2}
+  - {fileID: 11400000, guid: 7c145f570b80ee14d93b6d4161a9cd19, type: 2}
+  conditions: []

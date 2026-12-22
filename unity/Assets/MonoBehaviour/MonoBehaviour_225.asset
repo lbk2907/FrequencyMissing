@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 2109849962
+  interactionName: Boss
+  flowNodes:
+  - {fileID: 11400000, guid: 5742967ca6c34e64f9c284248954586d, type: 2}
+  - {fileID: 11400000, guid: fcd56d0aba5f3954b876df6098bf3cd1, type: 2}
+  - {fileID: 11400000, guid: aae1a2ff115194946938d6a40855ad6b, type: 2}
+  - {fileID: 11400000, guid: 0382cd91f1101f347bc4ee5c4296a41b, type: 2}
+  - {fileID: 11400000, guid: faec5fdd9399a2d42bba6bfaa58a8d08, type: 2}
+  - {fileID: 11400000, guid: feb33e52b8cbcb946bb78ba38cf87bc1, type: 2}
+  - {fileID: 11400000, guid: 2c38bbf1ef48a3945a5e5eb586ee06ca, type: 2}
+  - {fileID: 11400000, guid: 2cb5ca9cc5a250242869478ddfb876f2, type: 2}
+  - {fileID: 11400000, guid: 6d3f66ebb26efc04ba701a7cb0ca5157, type: 2}
+  - {fileID: 11400000, guid: ddd6febeba4c68e46bdb1676cd63cc1c, type: 2}
+  - {fileID: 11400000, guid: 5c091f2b5101a414e8cdb4add5523605, type: 2}
+  - {fileID: 11400000, guid: 4f822d10a3da768459e243ffeda4c775, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: fff7dcf1d0c677c4783816ab958d6418, type: 2}

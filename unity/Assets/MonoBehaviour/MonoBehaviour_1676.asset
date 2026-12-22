@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 892707796
+  locationName: Lawoffice
+  enterInteraction: {fileID: 11400000, guid: e46d8031471857b46bdb621b19916559, type: 2}
+  exitInteraction: {fileID: 11400000, guid: f66164f5569c84543ad229cc3ca285d7, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: 05c2ec2c770cf6f488d2d87a21219f9c, type: 2}
+  - {fileID: 11400000, guid: 431abc41913e50a4fbbf25becda1d727, type: 2}
+  - {fileID: 11400000, guid: f34780cbf9cf2504dbedfd4aa84430cd, type: 2}

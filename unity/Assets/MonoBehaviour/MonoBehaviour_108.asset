@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1622998681
+  interactionName: Noticeboard
+  flowNodes:
+  - {fileID: 11400000, guid: cbb018ea534dd0f4da28b72a55d28d37, type: 2}
+  - {fileID: 11400000, guid: 3d3aec6788b36f043bf7e6eba16075fe, type: 2}
+  - {fileID: 11400000, guid: 0abdc3c71d65c3d479c196b3ef490887, type: 2}
+  - {fileID: 11400000, guid: c2b35e377cbd5f043ab0b96ce132b78c, type: 2}
+  - {fileID: 11400000, guid: fe731577417b04041945ee4d4ca1ee3f, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: 49776432264521a47b54b04e778a2691, type: 2}

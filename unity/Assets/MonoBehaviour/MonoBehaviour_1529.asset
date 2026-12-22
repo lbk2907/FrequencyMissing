@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 68519572
+  interactionName: Lawyer
+  flowNodes:
+  - {fileID: 11400000, guid: 1abf63f35cd4a6d4fa131ec8609b1f19, type: 2}
+  - {fileID: 11400000, guid: aa11da2825d0dfe498e09a8dbad7c8ee, type: 2}
+  - {fileID: 11400000, guid: e79054d1f671d4b4282ad799264bcc2e, type: 2}
+  - {fileID: 11400000, guid: 9e3cc75ee3036ae47a32af607aedc061, type: 2}
+  - {fileID: 11400000, guid: 6ed6942e5211aa346b8e60cfd1cdb318, type: 2}
+  - {fileID: 11400000, guid: 5391779eb780bfc4586e89a080de3f25, type: 2}
+  - {fileID: 11400000, guid: 4e9137d5099ba064986253d1e4df8114, type: 2}
+  conditions: []

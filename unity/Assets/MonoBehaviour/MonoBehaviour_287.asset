@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33837c2917c7a582a22354a1d862e4f8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  currentLocation: Bosspuzzle
+  conditions:
+  - id: 393250098
+    state: 1
+  - id: chapterDone
+    state: 0
+  - id: 83085278
+    state: 1
+  - id: sideKickmission
+    state: 1
+  - id: sidekickHere
+    state: 1
+  - id: talkedToSidekick
+    state: 1
+  - id: 1306628252
+    state: 1
+  - id: metSidekick
+    state: 1
+  - id: 100522433
+    state: 1
+  - id: 1313730403
+    state: 1
+  - id: 729346477
+    state: 1
+  - id: bossMission
+    state: 1
+  - id: bossGone
+    state: 1
+  - id: 1828332342
+    state: 1
+  - id: hasKey
+    state: 1
+  - id: 1130734475
+    state: 1
+  - id: 164797497
+    state: 1
+  - id: 187134792
+    state: 1
+  - id: 1213481173
+    state: 1
+  - id: 1994058193
+    state: 1
+  - id: 1997154236
+    state: 1
+  - id: seenSafe
+    state: 1
+  - id: 1598533706
+    state: 1
+  - id: talkedToBoss
+    state: 1
+  - id: checkedKeys
+    state: 1
+  - id: 551359674
+    state: 1
+  - id: 891683606
+    state: 1
+  - id: 1954257822
+    state: 1
+  completed: 0

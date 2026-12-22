@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 179266338
+  interactionName: Bardoor
+  flowNodes:
+  - {fileID: 11400000, guid: c4ea52149ca5d50498d60a53b55457f1, type: 2}
+  - {fileID: 11400000, guid: 309d42dcbbe2d1747a94d1f7a9ff4e7f, type: 2}
+  - {fileID: 11400000, guid: 71a1d9fb84816394490be94d53d23483, type: 2}
+  - {fileID: 11400000, guid: f55d4af6474ed4e4a8059ba260a21ffb, type: 2}
+  conditions: []

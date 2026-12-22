@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1401305441
+  interactionName: Boxes
+  flowNodes:
+  - {fileID: 11400000, guid: 88a3e2b8b5c7be6478e694feb90ad341, type: 2}
+  - {fileID: 11400000, guid: 3f01d9f57fae69f4eae376686e35e394, type: 2}
+  - {fileID: 11400000, guid: 3877e79baa8e5e04bb672484e3df0541, type: 2}
+  - {fileID: 11400000, guid: 6fed6e90d95db3d4aa8a57aae4a7c87b, type: 2}
+  - {fileID: 11400000, guid: b385fadb3b5d7654a87fc3fdb9506fed, type: 2}
+  - {fileID: 11400000, guid: eefcf56b8d2f4804fa697781107905f1, type: 2}
+  - {fileID: 11400000, guid: 7922223fcefa37d4f9937d02d0b90138, type: 2}
+  - {fileID: 11400000, guid: 407ad4cd0f8bb5e49be28107bfa45ef6, type: 2}
+  - {fileID: 11400000, guid: e57afabdf1040924489b0eb7aad0666e, type: 2}
+  - {fileID: 11400000, guid: 573dc6cb3772ab24cb8152c09e80925b, type: 2}
+  conditions: []

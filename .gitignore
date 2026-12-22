@@ -1,0 +1,18 @@
+# This PC's own path to Unity.exe, kept by build.cmd
+build-settings.txt
+
+# Made while building, or by the tools: see README.txt
+build/
+analysis/
+
+# The original game: bring your own copy (see README.txt)
+original/
+
+# Unity's own working files
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/obj/
+unity/UserSettings/
+unity/*.csproj
+unity/*.sln

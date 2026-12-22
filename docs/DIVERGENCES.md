@@ -1,0 +1,84 @@
+# Where the port differs from Frequency Missing v0.40
+
+The C# in `unity\Assets\Scripts\Assembly-CSharp` was rewritten from the game's machine code. Scenes, sounds and pictures were
+recovered from its data files with AssetRipper 2.0.0. `build.cmd` builds it with Unity 6000.0.59f2, the original's own
+version, with no errors. It starts and runs on Windows (2026-12-22); the controls have not been played with yet.
+
+How it was checked:
+
+- `tools\compare.py` compiles the C# and compares it with the original. All 1834 classes, fields and methods are the same,
+  and so are the texts and decimal numbers in each method. Where the calls differ, the original's compiler had put a small
+  method inside another one, or a "not equal" is written here as "equal" with the two branches swapped.
+- `tools\recovered.py` counts the objects: every scene and every shared file has as many as the original.
+- `tools\values.py` reads all 4803 of the game's own script objects from the original's raw bytes. All 21145 values are the
+  same in the recovered project, and so is what each reference points to.
+- All 1384 sounds have the original's channels, sample rate and length.
+- All 436 sprites in the scenes have the original's drawing layer, order, colour and on/off, read from its raw bytes.
+- Every scene was drawn in the Unity editor (2026-12-22), each location and each close-up character on its own, the way
+  `LocationManager` and `CharacterManager` show them. Everything draws, and nothing is missing or out of place. The
+  Intros of chapters 2 and 3 have no pictures, so they are black; the Credits and the splash screen's Intro have a black
+  background, as in the original. Text on the screen (subtitles, buttons) was not part of the drawing.
+- `tools\assemble.py` puts the project together from the recovered files and the C#.
+
+Unity's other objects (animations, cameras, positions) were counted, but their values were not compared one by one.
+
+The marks: INVENTED (made for the port, because the original's could not be recovered), MISSING (in the original, not
+in the port yet), N-A (no meaning on Windows), PORT-SIDE (belongs to the port itself, such as its keys), FAITHFUL BUT
+ODD (looks like a mistake, and is the original's own behaviour) and REQUESTED (different because it was asked for).
+
+## Code
+
+- PORT-SIDE: mouse and keyboard, in `Assets\Scripts\Port\PortInput.cs`. The original reads only touches. PortInput adds
+  two fingers of its own, the left mouse button and Space (moved with the arrow keys), which `InputManager` reads
+  together with the real touches, so everything else works as on the phone. `README.txt` has the keys. The changes in
+  the original's code are marked `PORT:`:
+  - `InputManager` reads `PortInput.touches` instead of `Input.touches`, in `SuspensionInitiate` and `CalculateInput`.
+  - `InputManager.GetSkipInput` also skips on Enter. Enter does only the skip: a real three-finger tap also puts three
+    fingers on the screen, with their sounds.
+  - `WorldTutorialBossPuzzle` and `LockerBossPuzzle` read `PortInput.GetMouseButton(0)` and `GetMouseButtonDown(0)`
+    instead of Unity's, so that Space counts as the finger there too: on a phone, Unity reports a finger on the
+    screen as mouse button 0.
+  - `tools\compare.py` compiles the code with a stand-in for PortInput, and leaves PortInput out of the comparison.
+- N-A: Esc does nothing. The game has no menu to go back to, and the original reads no Back button.
+- INVENTED: a few empty analytics calls. The original's analytics do nothing, and its compiler left no trace of which
+  empty method was called. `_ = AnalyticsManager.Instance;` stands in those places. The `timed` value given to `LogEvent`
+  in the puzzles is also not known. None of it has any effect.
+- INVENTED: names of local variables, where the machine code has none. They have no effect either.
+- Subtitles that speak of fingers and touching are left as they are: they are what the recordings say.
+- The build's 13 warnings come from the original's own code: it calls `Application.LoadLevel` and `FindObjectOfType`,
+  which Unity 6 marks as old, and has a field it never uses.
+
+## Scenes, sounds and pictures
+
+- INVENTED: 16 shaders in `Resources\shaders` are placeholders. Nothing in the game uses them: the materials use Unity's
+  built-in shaders.
+- PORT-SIDE: sounds are stored uncompressed (PCM). The original's are compressed, and compressing them again would change
+  them. AssetRipper had also written the lowest quality for each of them.
+- PORT-SIDE: pictures are stored uncompressed. Most of the original's are too; a few use a format made for phones.
+- N-A: parts of Unity that the original game does not contain are left out of `Packages\manifest.json`.
+
+## Settings
+
+- PORT-SIDE: Windows uses the phone's quality level, Medium, instead of Ultra, Unity's default for a PC. Medium no longer
+  waits for the screen (vSync), so the game runs at the 60 frames a second that `InputManager` asks for, as on the phone.
+  A phone keeps to that number; a PC that waits for the screen would follow its refresh rate instead. `tools\assemble.py`
+  makes both changes.
+
+## Still to settle
+
+- `submitAnalytics` is on in the recovered settings, as in the original. It is Unity's setting for sending hardware
+  statistics; whether the Windows game sends any has not been checked.
+
+## Faithful but odd
+
+- `AudioDialogButton.GetLength` looks for the recording without the language in front, unlike the code that plays it.
+- `AudioRandomMulti` asks for a sound source on its own object instead of one from its list, in two places.
+- `InputManager.CalculateInput` compares a distance with the number of suspensions.
+- `LetterboxController`: once started, the routine runs until the next change of state stops it.
+- 11 sprites have no picture, in the original too, and no animation gives them one: the receptionist's eyes, lids and an
+  arm in chapters 1 and 3, the sidekick's arm in his office in the same chapters, and three bar smoke sprites in chapter 2.
+- Many sprites name one of two drawing layers that the game's settings do not have; the original's settings have only
+  the default layer too. In the editor's drawing, the splash screen's Intro shows its black background over the logo:
+  both have the same layer and order.
+- `SafeBossPuzzle`: the number of failed attempts is never counted up.
+- `Localization.Get` asks for the text ending in " Mobile" first. That is the Android build's behaviour, and it is kept.

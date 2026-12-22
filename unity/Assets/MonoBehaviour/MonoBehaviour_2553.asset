@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 562033329
+  locationName: Bar
+  enterInteraction: {fileID: 11400000, guid: c219d7f06ad1a344ebb9c443a453a63e, type: 2}
+  exitInteraction: {fileID: 11400000, guid: 9c5ec4bace854c847bbb1b6ac577496a, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: 07b2f3cbfe2527744a6841964534bde4, type: 2}
+  - {fileID: 11400000, guid: 62e89d253c3236f46b4b09a6157c5313, type: 2}
+  - {fileID: 11400000, guid: 3cf19175ba8b3a743879362e2c526127, type: 2}

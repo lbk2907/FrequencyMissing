@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 398950151
+  locationName: Street
+  enterInteraction: {fileID: 11400000, guid: 427ce6b4f09e48b4785096f4b4441991, type: 2}
+  exitInteraction: {fileID: 11400000, guid: d3248061702f1b64d8c5ec462a0d22cd, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: f665d55df9089da46af3743b2e9c8938, type: 2}
+  - {fileID: 11400000, guid: 4df696ca7af7ccb4a85b0eb7dca4774b, type: 2}
+  - {fileID: 11400000, guid: 10cc0da3106725c47a8b43cfc95d59d2, type: 2}

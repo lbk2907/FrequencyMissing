@@ -1,0 +1,3 @@
+public class AudioMenuButton : AudioBase
+{
+}

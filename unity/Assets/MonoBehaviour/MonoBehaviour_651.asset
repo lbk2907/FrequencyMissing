@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1653602650
+  interactionName: Newsroomdoor
+  flowNodes:
+  - {fileID: 11400000, guid: f8a98a5ac49058442ba294b248d9b6a8, type: 2}
+  - {fileID: 11400000, guid: a87a627e5f2bc154aae812e8bf224a4f, type: 2}
+  - {fileID: 11400000, guid: 974d5578f83cd62439cff54208afcd3a, type: 2}
+  - {fileID: 11400000, guid: be3acadeb9f19864dbcec1adea8fb5f9, type: 2}
+  - {fileID: 11400000, guid: 696b339d1417233489a182a75e924e61, type: 2}
+  - {fileID: 11400000, guid: 2e342b037d3f8354fa90b8dfc72b0441, type: 2}
+  - {fileID: 11400000, guid: 7ea596ead4588104a89620635aafba71, type: 2}
+  - {fileID: 11400000, guid: bd81de951b74dca4685f267621f7a17c, type: 2}
+  - {fileID: 11400000, guid: 0e9535f9e3ddf68429aedba79707c7f0, type: 2}
+  conditions: []

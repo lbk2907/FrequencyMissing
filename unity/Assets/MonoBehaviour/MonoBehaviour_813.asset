@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1570591802
+  locationName: Viproom
+  enterInteraction: {fileID: 11400000, guid: ae6eefb784ed7aa4cafd918790030511, type: 2}
+  exitInteraction: {fileID: 11400000, guid: 75ff40af05fc69b4d9175cf17ff4456a, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: 6b2a43abede61744892e33e6c4e9e912, type: 2}
+  - {fileID: 11400000, guid: 058173a0c0b82cb41bb143bcd9ffaba5, type: 2}
+  - {fileID: 11400000, guid: 493857c06578e004492ed3be9392aacf, type: 2}
+  - {fileID: 11400000, guid: f193f01eccb428c459f334960e78673e, type: 2}

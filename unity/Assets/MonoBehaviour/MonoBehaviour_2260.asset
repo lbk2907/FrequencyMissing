@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 532578855
+  locationName: Basement
+  enterInteraction: {fileID: 11400000, guid: 7d5b8c88c0a4c3e40b3d492a6a0e7bbb, type: 2}
+  exitInteraction: {fileID: 11400000, guid: 1e56e8546c3779f43b5ca07c8c3b2a73, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: ce8f3538b606bc349bf5e6b4a93a9d9c, type: 2}
+  - {fileID: 11400000, guid: 779d3c6bdabf21d46b79b2e0ca0bba82, type: 2}
+  - {fileID: 11400000, guid: ec4547a7b9b404f47b628dd3cb016eec, type: 2}
+  - {fileID: 11400000, guid: d20d494eac45aaa418612ce58c7e16b6, type: 2}

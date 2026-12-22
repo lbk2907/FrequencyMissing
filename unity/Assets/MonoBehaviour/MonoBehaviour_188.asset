@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1954308828
+  locationName: Colleagueoffice
+  enterInteraction: {fileID: 11400000, guid: 4cfc93cd355342f46a087c97c415f958, type: 2}
+  exitInteraction: {fileID: 11400000, guid: 79d63e22ca7209f40ac28fa7dc12517f, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: 75e01cefaf8d8134f99ab0486a9ef36e, type: 2}
+  - {fileID: 11400000, guid: 018ec485939a21f46bbc1109e8c08ffe, type: 2}
+  - {fileID: 11400000, guid: ec81dd66b870b7942a3fb9f8371b78cc, type: 2}
+  - {fileID: 11400000, guid: 8184819910c0f5b48a4efe017914ca4b, type: 2}

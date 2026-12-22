@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 916806790
+  interactionName: Switch
+  flowNodes:
+  - {fileID: 11400000, guid: 6de137e3794f4fb42aef7f4bc39604f8, type: 2}
+  - {fileID: 11400000, guid: e58eeebe82754ff42b5df863c5a996e3, type: 2}
+  - {fileID: 11400000, guid: 1cd8c62c5cf2ef44680f6d87eb118065, type: 2}
+  - {fileID: 11400000, guid: 62dd1736678e81a45a3c31c7a12269ca, type: 2}
+  - {fileID: 11400000, guid: 129f54e1add85d34399396b49a12324d, type: 2}
+  - {fileID: 11400000, guid: 7367b2d99a696d94892f5e61d176dddf, type: 2}
+  - {fileID: 11400000, guid: 18826edc1889e45479c57366f56dfea1, type: 2}
+  conditions: []

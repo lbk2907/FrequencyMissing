@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1805395500
+  interactionName: Enter
+  flowNodes:
+  - {fileID: 11400000, guid: 7b602c0255853914babaff2a2f616947, type: 2}
+  - {fileID: 11400000, guid: dea3b2c8e19748847a78d832ad980571, type: 2}
+  - {fileID: 11400000, guid: a85bce23eb90ad84ca2f6943466af628, type: 2}
+  - {fileID: 11400000, guid: 334d7644d6db50247b7a509d103a110b, type: 2}
+  conditions: []

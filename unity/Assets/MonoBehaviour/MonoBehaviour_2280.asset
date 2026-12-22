@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 792236078
+  interactionName: Elevator
+  flowNodes:
+  - {fileID: 11400000, guid: 000e7e6a8937c884595ed43bc0f58331, type: 2}
+  - {fileID: 11400000, guid: 6ac8c300a4262514aaf5e997966434e3, type: 2}
+  - {fileID: 11400000, guid: db93cc3102f6ddc4e901fed8c07bb9d0, type: 2}
+  - {fileID: 11400000, guid: 6584f5f674661fb43b2f883ae0f3d802, type: 2}
+  - {fileID: 11400000, guid: 3cfb8960a18bc904e91adeb38e389dee, type: 2}
+  - {fileID: 11400000, guid: eb3607e956c38b847b5842f96fc979be, type: 2}
+  - {fileID: 11400000, guid: 9a0b860f4a98c5d4b87e4849c9246a31, type: 2}
+  - {fileID: 11400000, guid: 75a4945a4ebce4f42a7f0ed781f03fe6, type: 2}
+  - {fileID: 11400000, guid: ce8e8b1390bdb7d4b8687a80aa123d31, type: 2}
+  - {fileID: 11400000, guid: efab1703294229f43a20660e25546845, type: 2}
+  - {fileID: 11400000, guid: e5bbed01f39890b4fa828a1108f59acd, type: 2}
+  conditions: []

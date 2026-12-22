@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 82724804207875695}
+  - component: {fileID: 114618682377417806}
+  m_Layer: 0
+  m_Name: MusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!82 &82724804207875695
+AudioSource:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 0
+--- !u!114 &114618682377417806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa6310291f27d455dfe64af939628dd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  musicSettings:
+  - name: Silent
+    musicClip: {fileID: 0}
+    volume: 0.1
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C01Exciting
+    musicClip: {fileID: 8300000, guid: c2dd520239a8bb04ba40463a9b9be53e, type: 3}
+    volume: 0.15
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C01Explore
+    musicClip: {fileID: 8300000, guid: d5adbb105efb0cd4797af8ce66f749a3, type: 3}
+    volume: 0.1
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C02Lounge
+    musicClip: {fileID: 8300000, guid: 947f1fe3f8ad42545a239cef3e6c3304, type: 3}
+    volume: 0.075
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C02Darklounge
+    musicClip: {fileID: 8300000, guid: 9eaf1439ee288124cbb3b9b7b73590af, type: 3}
+    volume: 0.09
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C03Darkexplore
+    musicClip: {fileID: 8300000, guid: f4baf1f53fc44b64fa042c613d4d5e7e, type: 3}
+    volume: 0.1
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C03Excitingstreet
+    musicClip: {fileID: 8300000, guid: 34a2ce95a7b98f344a512ce3cfeb9ffe, type: 3}
+    volume: 0.2
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: C04Sadness
+    musicClip: {fileID: 8300000, guid: 401a4bc9d45a4df4eb4cdf5dbfd1555d, type: 3}
+    volume: 0.1
+    fadeTime: 2
+    savePlayTime: 1
+    bypassEffects: 0
+  - name: ChapterEnd
+    musicClip: {fileID: 8300000, guid: 44e437c073293414a87d57bda1b47904, type: 3}
+    volume: 0.3
+    fadeTime: 0.5
+    savePlayTime: 0
+    bypassEffects: 1
+  - name: Menu
+    musicClip: {fileID: 8300000, guid: 868abccce1e747045bf56880e7b22888, type: 3}
+    volume: 0.15
+    fadeTime: 0.5
+    savePlayTime: 0
+    bypassEffects: 1
+  - name: BadGuysStuck
+    musicClip: {fileID: 8300000, guid: 868abccce1e747045bf56880e7b22888, type: 3}
+    volume: 0.15
+    fadeTime: 0.5
+    savePlayTime: 0
+    bypassEffects: 0
+  - name: C04Urgent
+    musicClip: {fileID: 8300000, guid: 4045adf68bd85344cb929bf429d904cc, type: 3}
+    volume: 0.15
+    fadeTime: 0.5
+    savePlayTime: 0
+    bypassEffects: 0
+  - name: C04Exciting
+    musicClip: {fileID: 8300000, guid: 9296ca76dd5b8a24bb22bc839b26fe39, type: 3}
+    volume: 0.1
+    fadeTime: 1
+    savePlayTime: 1
+    bypassEffects: 0

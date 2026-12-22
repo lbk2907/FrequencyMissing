@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 253797783
+  locationName: Kitchen
+  enterInteraction: {fileID: 11400000, guid: d6a2e9fcf60f00d449cc496a0b2e0993, type: 2}
+  exitInteraction: {fileID: 11400000, guid: 0a692d6e4ef7d6442be3c9391b0e8d8c, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: 4eefd1e2b2373484f9402209f31e915f, type: 2}
+  - {fileID: 11400000, guid: 09dd9c263d1a6db4b8113ff016a79a3b, type: 2}
+  - {fileID: 11400000, guid: c44b3763998573644a77b9a914061d60, type: 2}
+  - {fileID: 11400000, guid: b3bc994dc67ce1549bc8cb410465ba12, type: 2}
+  - {fileID: 11400000, guid: 30b887de784fd1047a734eb966900425, type: 2}

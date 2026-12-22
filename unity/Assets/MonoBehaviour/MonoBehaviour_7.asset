@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0f7c6e98b73a8c8919d50968eb71f0d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 851081331
+  locationName: Tutorial
+  enterInteraction: {fileID: 11400000, guid: 76502f4a85f1e734091beb1549315a2e, type: 2}
+  exitInteraction: {fileID: 11400000, guid: 94d36d9a2415d2342bcee059614b7055, type: 2}
+  locationInteractions:
+  - {fileID: 11400000, guid: 55992b10e5e59e340be4b5250e5623c3, type: 2}
+  - {fileID: 11400000, guid: 82e77ea2559f1a94d83d4d7a0c888e51, type: 2}
+  - {fileID: 11400000, guid: a1a2c252a8f828544af3d3d6da64198a, type: 2}
+  - {fileID: 11400000, guid: f5a4121e20db93544b12eb5e4ceb9813, type: 2}
+  - {fileID: 11400000, guid: 8c9393bf381615743a43be37f0bcf1f7, type: 2}

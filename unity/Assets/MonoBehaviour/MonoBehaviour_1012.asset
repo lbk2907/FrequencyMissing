@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 872596281
+  interactionName: Bartender
+  flowNodes:
+  - {fileID: 11400000, guid: 3f175b3de8109614aa077abff040f0c6, type: 2}
+  - {fileID: 11400000, guid: 9a97b274e0d520041adcb2a914f8d9b5, type: 2}
+  - {fileID: 11400000, guid: c76594a0480db9d46b5512388d806e2b, type: 2}
+  - {fileID: 11400000, guid: 0c39d6467b912d748916aa9da3ed3aa9, type: 2}
+  - {fileID: 11400000, guid: 9cc4cbf0c39347d489402465c02f9aef, type: 2}
+  - {fileID: 11400000, guid: d5476df6ca2b9054abf9abaedbdeb529, type: 2}
+  - {fileID: 11400000, guid: 7bbfc40c215d3e943b0632f5281ebf57, type: 2}
+  - {fileID: 11400000, guid: 7be3963a4e6fe8d43a3912a4a8fbc971, type: 2}
+  - {fileID: 11400000, guid: c5a7dce5d9aa98443aab29d80975d696, type: 2}
+  - {fileID: 11400000, guid: 59f0bd10565dd6e4db626ca40679f482, type: 2}
+  - {fileID: 11400000, guid: 4fa0a0feecb47f44ea62895bfcc95d27, type: 2}
+  - {fileID: 11400000, guid: 84ad7348559da934f81a7118e869f82c, type: 2}
+  - {fileID: 11400000, guid: 5289c4f395181324c8a610b66b14439c, type: 2}
+  - {fileID: 11400000, guid: 4101ccc04bd324f4495791a8e17e4a91, type: 2}
+  - {fileID: 11400000, guid: bf3d06e536f12df4ab188bb550ebaf60, type: 2}
+  - {fileID: 11400000, guid: 2317e01a56714a248b75e28ab6c0ae3d, type: 2}
+  - {fileID: 11400000, guid: 8feb54ae78f072f4c8929b93c86ddc61, type: 2}
+  - {fileID: 11400000, guid: 4e52db1826e01f84799d6ca92379fd9c, type: 2}
+  - {fileID: 11400000, guid: 1677ccd9e27a16041a1da2ae5dafca84, type: 2}
+  - {fileID: 11400000, guid: 1d64821c98b5ded4fbb3034050aa73ae, type: 2}
+  - {fileID: 11400000, guid: 83e4ab5b63283d3479ec4f9736330e91, type: 2}
+  conditions: []

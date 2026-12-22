@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33837c2917c7a582a22354a1d862e4f8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  currentLocation: Taperecorder
+  conditions:
+  - id: 1572902562
+    state: 0
+  - id: talkedToBoss
+    state: 0
+  - id: talkedToNewsanchor
+    state: 0
+  - id: talkedToReceptionist
+    state: 0
+  - id: 1060957062
+    state: 0
+  - id: 1863936434
+    state: 0
+  - id: 420549302
+    state: 0
+  - id: tapeRecorderFixed
+    state: 0
+  - id: 429978368
+    state: 0
+  - id: 2137257115
+    state: 0
+  - id: 476796474
+    state: 0
+  - id: 734305810
+    state: 0
+  - id: 1752391449
+    state: 0
+  - id: 606772036
+    state: 0
+  - id: 383424331
+    state: 0
+  - id: 792243586
+    state: 0
+  - id: 551825166
+    state: 0
+  - id: 1432191006
+    state: 0
+  - id: 59206694
+    state: 0
+  - id: 1878226060
+    state: 0
+  - id: hasBox
+    state: 0
+  - id: 1845442904
+    state: 0
+  - id: 1946960965
+    state: 0
+  - id: 1271332302
+    state: 0
+  - id: 730857211
+    state: 0
+  - id: 733155823
+    state: 0
+  - id: triedCatEntrance
+    state: 0
+  - id: 104315680
+    state: 0
+  - id: 397431406
+    state: 0
+  - id: triedLamp
+    state: 0
+  - id: boxOnContainer
+    state: 0
+  - id: 488475131
+    state: 0
+  - id: containerClosed
+    state: 0
+  - id: 497647282
+    state: 0
+  - id: 2096841224
+    state: 0
+  - id: 1791320069
+    state: 0
+  - id: 148818453
+    state: 0
+  - id: 605715332
+    state: 0
+  completed: 0

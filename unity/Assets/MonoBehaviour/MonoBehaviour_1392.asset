@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33837c2917c7a582a22354a1d862e4f8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  currentLocation: Basement
+  conditions:
+  - id: 1064432416
+    state: 1
+  - id: 499766461
+    state: 1
+  - id: correctDrink
+    state: 0
+  - id: hasDrink
+    state: 0
+  - id: 1846408978
+    state: 1
+  - id: guardVIPRoom4
+    state: 0
+  - id: guardVIPRoom3
+    state: 0
+  - id: guardVIPRoom2
+    state: 0
+  - id: guardVIPRoom1
+    state: 0
+  - id: talkedToGuard
+    state: 0
+  - id: noCondition
+    state: 0
+  - id: 1851923560
+    state: 1
+  - id: 1869486775
+    state: 1
+  - id: managerAsked1
+    state: 0
+  - id: managerAsked2
+    state: 0
+  - id: managerAsked3
+    state: 0
+  - id: managerAsked4
+    state: 0
+  - id: managerInterviewed
+    state: 0
+  - id: offendedManager
+    state: 1
+  - id: 97181568
+    state: 1
+  - id: 1059392274
+    state: 1
+  - id: brotherHasDrink
+    state: 0
+  - id: persuadedBrother
+    state: 0
+  - id: 1188635810
+    state: 1
+  - id: 1071037641
+    state: 1
+  - id: 81045542
+    state: 1
+  - id: 976828101
+    state: 1
+  - id: talkedToChef
+    state: 1
+  - id: elevatorFixed
+    state: 0
+  - id: 1202913221
+    state: 1
+  - id: 1460423507
+    state: 1
+  - id: 453389088
+    state: 1
+  - id: 1797553505
+    state: 1
+  - id: 898806567
+    state: 1
+  - id: 1113740574
+    state: 1
+  - id: 752733135
+    state: 1
+  - id: 1022420545
+    state: 1
+  - id: 1113922192
+    state: 1
+  - id: 2069838403
+    state: 1
+  - id: 377852940
+    state: 1
+  completed: 0

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 708423421
+  interactionName: Phone
+  flowNodes:
+  - {fileID: 11400000, guid: bb04e32d12f24c449ad3688534653d14, type: 2}
+  - {fileID: 11400000, guid: 31d994827c43d4f4f9a10ba1e09c7ff7, type: 2}
+  - {fileID: 11400000, guid: 0ae48f0b22be7f64ba492f9a5228b226, type: 2}
+  - {fileID: 11400000, guid: ad5d182087c94924dbfe920f62543bf8, type: 2}
+  - {fileID: 11400000, guid: 53f85c75cde2fe441b19d796a135d4bd, type: 2}
+  - {fileID: 11400000, guid: 09105039776e8ef4d976ba10063d8958, type: 2}
+  - {fileID: 11400000, guid: 06f5a3db3386e9444be50592ef0af15a, type: 2}
+  - {fileID: 11400000, guid: f43b95d5d2e689040a27aafa17cb191a, type: 2}
+  - {fileID: 11400000, guid: ceaeb6ad0d06a2a4d9990c8d20b16f33, type: 2}
+  - {fileID: 11400000, guid: 035ad1d831b188748b6638b5b45334c1, type: 2}
+  - {fileID: 11400000, guid: 5a0024ab944e7c448aa576da3e008920, type: 2}
+  - {fileID: 11400000, guid: d680e1231516a8d4b9fa551c327aa4d8, type: 2}
+  conditions: []

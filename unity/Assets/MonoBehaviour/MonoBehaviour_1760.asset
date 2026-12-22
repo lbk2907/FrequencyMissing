@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1024784288
+  interactionName: Safe
+  flowNodes:
+  - {fileID: 11400000, guid: a115d216ed70d9a42b179c9539fed95c, type: 2}
+  - {fileID: 11400000, guid: 78b5de53a878348409b2e2d703456f77, type: 2}
+  - {fileID: 11400000, guid: e7df52cc3138fc8458731334d3773262, type: 2}
+  - {fileID: 11400000, guid: bb3595975c7e8ae4fbd727e4946f9b5c, type: 2}
+  - {fileID: 11400000, guid: 9999ad90cf9ae5443ab3dd22bd6088f4, type: 2}
+  - {fileID: 11400000, guid: 55a98daf98b71f548bf1e36d366b2a80, type: 2}
+  - {fileID: 11400000, guid: 7e283fd74b822094b9b632e9fdac021a, type: 2}
+  conditions: []

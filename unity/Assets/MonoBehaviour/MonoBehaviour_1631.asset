@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1380017086
+  interactionName: Lawofficedoor
+  flowNodes:
+  - {fileID: 11400000, guid: 93fa3b59e1a84b44c8551a62aaed4a0e, type: 2}
+  - {fileID: 11400000, guid: 4dadea6c278e84e4fbb5b3ab9d7570e6, type: 2}
+  - {fileID: 11400000, guid: e3f28d6eb2652cd45addf3ca1b559ea7, type: 2}
+  - {fileID: 11400000, guid: c35d2140b58eda449bf79b8b427f577c, type: 2}
+  - {fileID: 11400000, guid: 29f5f7e3c86ef024dacd74572b1f69f1, type: 2}
+  - {fileID: 11400000, guid: bdd98923a3bd689499f5c88529109b82, type: 2}
+  - {fileID: 11400000, guid: 2d60808f0bfc6904fb04875b236d1e73, type: 2}
+  - {fileID: 11400000, guid: 85fdc54a66883b149916533eac386e64, type: 2}
+  - {fileID: 11400000, guid: fb4d7a32a95a400449d637ede870f4ed, type: 2}
+  conditions: []

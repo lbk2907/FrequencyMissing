@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 761026449
+  interactionName: Newsanchor
+  flowNodes:
+  - {fileID: 11400000, guid: c270759e01d636542928ab0c7350cbf3, type: 2}
+  - {fileID: 11400000, guid: 0ad64f6701c32dc4b8818bdf37f6a75b, type: 2}
+  - {fileID: 11400000, guid: 2383c24d43eb789419dbe5f424e5ff48, type: 2}
+  - {fileID: 11400000, guid: 23cc28ba61515c44a85f3e4b2a5ac3ad, type: 2}
+  - {fileID: 11400000, guid: c8733ecc7e0f089408f8621da56a5e99, type: 2}
+  - {fileID: 11400000, guid: 2726bb70b08602a439bc9888568e499c, type: 2}
+  conditions: []

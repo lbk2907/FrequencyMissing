@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1890978281
+  interactionName: Tutorial03
+  flowNodes:
+  - {fileID: 11400000, guid: 4cc269864260a8947aa5ae390e31c8b9, type: 2}
+  - {fileID: 11400000, guid: 21ac8e6bde79221408890e326b66b024, type: 2}
+  - {fileID: 11400000, guid: 9d95f8feee44b1045b9e76d96d3673c8, type: 2}
+  - {fileID: 11400000, guid: d116f7a5c6b38e54c8f2dfa4df52eab4, type: 2}
+  - {fileID: 11400000, guid: 185b3979cda146448a0e2e276a9cfbea, type: 2}
+  - {fileID: 11400000, guid: 2a9a0594046ed2d41b08fc43de7886a2, type: 2}
+  - {fileID: 11400000, guid: edc16f524da3a4a4fad849ea7a17d61b, type: 2}
+  conditions:
+  - {fileID: 11400000, guid: af01bb1261fbe8245b668b8a37bc5cbb, type: 2}

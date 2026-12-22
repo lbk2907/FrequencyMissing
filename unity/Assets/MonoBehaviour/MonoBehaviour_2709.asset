@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 1925645562
+  interactionName: Viproomdoor
+  flowNodes:
+  - {fileID: 11400000, guid: 9a21199b8801c3b4abd145e007a680ba, type: 2}
+  - {fileID: 11400000, guid: c33b4291474280f4d95ed3218872e966, type: 2}
+  - {fileID: 11400000, guid: 3fb32b478eb7c8041856c5892dfa6ab9, type: 2}
+  - {fileID: 11400000, guid: 1721b9f3227e73d4babdaa0556ad23db, type: 2}
+  - {fileID: 11400000, guid: e186ae58424df1444b51f2d040a4f1a0, type: 2}
+  - {fileID: 11400000, guid: bc033df3057c0cd49baaaa9cc5407e88, type: 2}
+  - {fileID: 11400000, guid: ac8c07d657652e5458a1108530dbfadb, type: 2}
+  - {fileID: 11400000, guid: 111392a2d9d9d554fa4a2f76a598d7f8, type: 2}
+  - {fileID: 11400000, guid: 3df44e1268bfe244ba31b58ddfbb9af3, type: 2}
+  - {fileID: 11400000, guid: 2de5350a3d51cf8418feb39d69297a54, type: 2}
+  - {fileID: 11400000, guid: f09d8742abcf4854eaa7402c551e7692, type: 2}
+  - {fileID: 11400000, guid: 46e90e5a859aa944ca87093cd8e28d51, type: 2}
+  - {fileID: 11400000, guid: 89a70b9b1e6cd9942ae2013d248a7e65, type: 2}
+  - {fileID: 11400000, guid: 1c33e1bb347939b4cb773c12f5c8204f, type: 2}
+  - {fileID: 11400000, guid: 8c625fb9beba9d0419f6d7d1aa227363, type: 2}
+  - {fileID: 11400000, guid: ec442988fe0b277458058e00c2198bba, type: 2}
+  - {fileID: 11400000, guid: d567190eb3d7c5e459e68fa2cb5fc07c, type: 2}
+  - {fileID: 11400000, guid: c0eb273d9c3d03d42b6914f9c35962ed, type: 2}
+  conditions: []

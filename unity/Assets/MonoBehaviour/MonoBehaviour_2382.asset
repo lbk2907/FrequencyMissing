@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8ce7a6e78177b96e918d4deba82902, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  id: 264009190
+  interactionName: Kitchendoor
+  flowNodes:
+  - {fileID: 11400000, guid: 487c7169464590645b2c62015ef9b90b, type: 2}
+  - {fileID: 11400000, guid: b4165b7d8202c4a44bf83ee648cd88d0, type: 2}
+  - {fileID: 11400000, guid: 4b97c2a38d24b394f9b98b5ba8edeb9c, type: 2}
+  - {fileID: 11400000, guid: b5930635500a96c4ea9babe05c6a5a71, type: 2}
+  conditions: []
