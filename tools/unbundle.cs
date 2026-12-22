@@ -1,4 +1,6 @@
-// Unpacks a UnityFS file (LZ4/LZ4HC blocks): unbundle <data.unity3d> <output folder>
+// Unpacks a UnityFS file (LZ4/LZ4HC blocks), such as the game's data.unity3d, into a folder of its data files, which
+// tools\recovered.py and tools\values.py read. Needs the .NET SDK (10 or later):
+//   dotnet run tools\unbundle.cs -- game\assets\bin\Data\data.unity3d build\data
 using System.Buffers.Binary; using System.Text;
 var d = File.ReadAllBytes(args[0]); int p = 0;
 string Z(byte[] b, ref int q) { int e = Array.IndexOf(b, (byte)0, q); var s = Encoding.UTF8.GetString(b, q, e - q); q = e + 1; return s; }

@@ -195,5 +195,5 @@ class Game:
             if k==7: return ('rva',str(i),None)
         except (IndexError,ValueError): return None
 def load(root):
-    w = root + '/build/work/'
+    w = root + '/game/'
     return Game(w + 'lib/arm64-v8a/libil2cpp.so', w + 'assets/bin/Data/Managed/Metadata/global-metadata.dat')

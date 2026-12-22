@@ -59,6 +59,12 @@ build.cmd
 unity
     The Unity project: the rewritten C# in Assets\Scripts\Assembly-CSharp, the port's own code in Assets\Scripts\Port
     (the controls) and Assets\Editor\Port (the build), and the recovered scenes, sounds and pictures.
+game
+    The original's own files, unchanged, as tools\unpack.py takes them out of the .apks: its code
+    (lib\arm64-v8a\libil2cpp.so, with the names in assets\bin\Data\Managed\Metadata\global-metadata.dat) and its data
+    (the scenes, sounds and pictures, in assets\bin\Data). The tools read the original from here, so a copy of this
+    folder can check the port without the .apks. Unity's own engine files (libunity.so, libmain.so) are left out of
+    the repository: no tool reads them, and they are Unity's, not the game's. The game cannot be played from here.
 docs
     DIVERGENCES.md: every difference from the original, and how the port was checked.
 analysis
@@ -69,14 +75,15 @@ tools
 
 Not in the repository:
 original
-    The Android game it was made from, as an .apks file (a zip of APKs). Bring your own copy and put it in a folder
-    named original here. Only the tools need it; building the game does not.
+    The Android game it was made from, as an .apks file (a zip of APKs). It is over GitHub's limit of 100 MB for a
+    file; what the port needs from it is in game. Bring your own copy and put it in a folder named original here to
+    unpack it again. Building the game does not need it.
 build-settings.txt
     Made by build.cmd: the path to Unity.exe that it used last. It belongs to this PC only.
 Made while building or by the tools (delete them to clean the folder):
     build\game        the game
     build\unity.log   Unity's report of the last build
-    build\work        the unpacked .apks (tools\unpack.py)
+    build\data        the game's data.unity3d unpacked into its data files (tools\unbundle.cs)
     build\ripped      the scenes, sounds and pictures as AssetRipper recovered them; tools\assemble.py makes the
                       unity folder from them, so only delete it once the unity folder is no longer to be remade
     build\compare     the results of tools\compare.py
@@ -141,12 +148,16 @@ How the project was made
 Each step can be run again; the folders they make are listed above. The tools need Python 3. tools\decompile.py,
 tools\raw.py and tools\compare.py also need the Python module capstone (py -3 -m pip install capstone), and
 tools\compare.py the .NET SDK.
-1. tools\unpack.py unpacks your copy of the .apks, in original\, into build\work.
+1. tools\unpack.py unpacks your copy of the .apks, in original\, into game. A copy of this folder already has it.
 2. tools\decompile.py lists the original's code into analysis\code; tools\raw.py shows a method's machine code.
 3. The C# was written from those listings, and tools\compare.py compiles it without Unity and compares it with the
    original: classes, fields, methods, the methods they call, texts and numbers.
-4. AssetRipper 2.0.0 recovered the scenes, sounds and pictures from build\work into build\ripped.
-5. tools\recovered.py and tools\values.py compare what AssetRipper recovered with the original's own files.
+4. AssetRipper 2.0.0 recovered the scenes, sounds and pictures from game into build\ripped.
+5. tools\unbundle.cs unpacks the game's data.unity3d into build\data (it needs the .NET SDK):
+       dotnet run tools\unbundle.cs -- game\assets\bin\Data\data.unity3d build\data
+   tools\recovered.py and tools\values.py then compare what AssetRipper recovered with those files:
+       py -3 -X utf8 tools\recovered.py build\data build\ripped\ExportedProject
+       py -3 -X utf8 tools\values.py build\data build\ripped\ExportedProject
 6. tools\assemble.py puts the unity folder together from build\ripped and the C#:
        py -3 -X utf8 tools\assemble.py build\ripped\ExportedProject "<the Unity 6000.0.59f2 folder>"
    It sets the sounds and pictures to be stored uncompressed, connects the scenes to the C# and to Unity's own

@@ -7,6 +7,10 @@ build/
 # The original game: bring your own copy (see README.txt)
 original/
 
+# Unity's own engine files from the unpacked original: no tool reads them, and they are Unity's, not the game's
+game/lib/*/libunity.so
+game/lib/*/libmain.so
+
 # Unity's own working files
 unity/Library/
 unity/Temp/
