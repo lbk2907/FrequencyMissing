@@ -63,11 +63,11 @@ ODD (looks like a mistake, and is the original's own behaviour) and REQUESTED (d
   waits for the screen (vSync), so the game runs at the 60 frames a second that `InputManager` asks for, as on the phone.
   A phone keeps to that number; a PC that waits for the screen would follow its refresh rate instead. `tools\assemble.py`
   makes both changes.
-
-## Still to settle
-
-- `submitAnalytics` is on in the recovered settings, as in the original. It is Unity's setting for sending hardware
-  statistics; whether the Windows game sends any has not been checked.
+- REQUESTED: Unity's hardware statistics are switched off (`submitAnalytics: 0` in `ProjectSettings.asset`). The
+  original has them on, so Unity's engine would tell Unity which graphics card and system the game runs on; the game
+  does not need them. The game's own code sends nothing: it makes no network calls, and `AnalyticsManager` only counts
+  touches. Checked in the built game (2026-12-22): a build with the setting on and one with it off differ in one byte,
+  that flag, so a free Unity licence keeps it off.
 
 ## Faithful but odd
 

@@ -10,8 +10,11 @@ A faithful Windows version of the Android release (se.his.frequency.missing 0.40
 game's code was rewritten in C# from the phone version's machine code, one method at a time, and its scenes, sounds
 and pictures were recovered from its data files unchanged. It is built with Unity 6000.0.59f2, the version the
 original was made with.
-The only additions are mouse and keyboard controls, because the original reads nothing but touches. Everything else
-works as on the phone, its oddities included. docs\DIVERGENCES.md lists every difference and how it was checked.
+The only addition is mouse and keyboard controls, because the original reads nothing but touches. One thing is
+switched off: Unity's hardware statistics, which the original had on. With them, Unity's engine tells Unity which
+graphics card and system the game runs on. The game does not need them, and its own code sends nothing over the
+network. Everything else works as on the phone, its oddities included. docs\DIVERGENCES.md lists every difference and
+how it was checked.
 
 
 Playing
