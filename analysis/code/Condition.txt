@@ -1,0 +1,15 @@
+#### class Condition : InclusiveBase   (typedef 4351)
+  public string conditionID;   // 0x20
+  public bool evaluationState;   // 0x28
+public void Condition.Initialize(int id, string conditionID, bool evaluationState)   // 0xce8f38
+  this.conditionID = conditionID
+  this.id = id
+  this.evaluationState = evaluationState
+  return
+public bool Condition.Evaluate()   // 0xce8f6c
+  t1 = LocationManager.instance
+  t2 = LocationManager.instance.GetCondition(this.conditionID)
+  return (this.evaluationState == t2)
+public void Condition..ctor()   // 0xce8fd8
+  this..ctor[ScriptableObject]()
+  return

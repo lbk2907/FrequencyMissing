@@ -1,0 +1,94 @@
+#### class LockerBossPuzzle : BaseBossPuzzle   (typedef 4254)
+  public AudioSource puzzleAudioSource;   // 0x20
+  public float perfectTimingValue;   // 0x28
+  public float hitThreshold;   // 0x2c
+  public float attrition;   // 0x30
+  public float targetValue;   // 0x34
+  public float beatTimer;   // 0x38
+public override Coroutine LockerBossPuzzle.Play()   // 0xcdaeec
+  t1 = this.PlayRoutine()
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator LockerBossPuzzle.PlayRoutine()   // starts its coroutine, 0xcdaf0c
+public void LockerBossPuzzle..ctor()   // 0xcdafa0
+  this.beatTimer = 2f
+  this.perfectTimingValue = 1f
+  this.hitThreshold = 0.1f
+  this.attrition = 0.1f
+  this.targetValue = 1e+01f
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class LockerBossPuzzle.<PlayRoutine>d__7 : object   (typedef 4253)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public LockerBossPuzzle <>4__this;   // 0x20
+  private float <completionValue>5__2;   // 0x28
+  private double <nextEventTime>5__3;   // 0x30
+  private double <startTime>5__4;   // 0x38
+  private bool <canHit>5__5;   // 0x40
+private virtual bool LockerBossPuzzle.<PlayRoutine>d__7.MoveNext()   // 0xcdafc0
+  if (this.<>1__state == 1) goto Ldb028
+  if (this.<>1__state != 0) goto Ldb0f0
+  t1 = this.<>4__this
+  this.<completionValue>5__2 = 0f
+  this.<>1__state = -1
+  t2 = AudioSettings.get_dspTime()
+  t3 = AudioSettings.get_dspTime()
+  t4 = t1.beatTimer
+  this.<canHit>5__5 = true
+  this.<nextEventTime>5__3 = t3 + ((double)t4)
+  this.<startTime>5__4 = t2
+  goto Ldb034
+ Ldb028:
+  t5 = this.<>4__this
+  this.<>1__state = -1
+ Ldb034:
+  if (this.<completionValue>5__2 !< t1.targetValue) goto Ldb0f0
+  t6 = this.<completionValue>5__2
+  t7 = t1.targetValue
+  t8 = AudioSettings.get_dspTime()
+  if ((t8 + ((double)(t1.beatTimer * 0.5f))) !> this.<nextEventTime>5__3) goto Ldb09c
+  t9 = this.<nextEventTime>5__3
+  t10 = t1.puzzleAudioSource
+  this.<canHit>5__5 = true
+  t10.PlayScheduled(t9)
+  this.<nextEventTime>5__3 = this.<nextEventTime>5__3 + ((double)t1.beatTimer)
+ Ldb09c:
+  if (!this.<canHit>5__5) goto Ldb188
+  t11 = Input.GetMouseButtonDown(0)
+  if (!t11) goto Ldb188
+  t12 = this.<startTime>5__4
+  this.<canHit>5__5 = false
+  t13 = memset(&sp-28)
+  if (((float)(t8 - t12)) >= 0f) goto Ldb0f8
+  if ((?d0) != -0.5f) goto Ldb124
+  p1 = sp-28
+  p2 = -1f
+  goto Ldb10c
+ Ldb0f0:
+  p4 = 0
+  goto Ldb1a0
+ Ldb0f8:
+  if ((?d0) != 0.5f) goto Ldb134
+  p1 = sp-28
+  p2 = 1f
+ Ldb10c:
+  p3 = ((((int)p1) & 1) == 0 ? (float)p1 : ((float)p1) + p2)
+  goto Ldb140
+ Ldb124:
+  p3 = Ceil((((float)(t8 - t12)) + -0.5f))
+  goto Ldb140
+ Ldb134:
+  p3 = Floor((((float)(t8 - t12)) + 0.5f))
+ Ldb140:
+  t14 = (((Abs(((float)(t8 - t12)) - p3)) / t1.hitThreshold) > 1f ? 1f : (Abs(((float)(t8 - t12)) - p3)) / t1.hitThreshold)
+  t15 = (((Abs(((float)(t8 - t12)) - p3)) / t1.hitThreshold) < 0f ? 0f : t14)
+  t16 = t1.perfectTimingValue + ((0f - t1.perfectTimingValue) * ((t15 < 0f ? 0f : t15)))
+  this.<completionValue>5__2 = this.<completionValue>5__2 + t16
+ Ldb188:
+  this.<>2__current = null
+  this.<>1__state = 1
+  p4 = 1
+ Ldb1a0:
+  return p4

@@ -1,0 +1,129 @@
+#### class CodeNodeStartAct : CodeNodeTarget   (typedef 4282)
+  public string[] audioIDs;   // 0x20
+  public float hintWaitValue;   // 0x28
+  public bool useTutorialMode;   // 0x2c
+  private bool isActive;   // 0x2d
+  private bool isPlaying;   // 0x2e
+  private float timer;   // 0x30
+  private int audioID;   // 0x34
+  public static bool inputTouching;   // 0x0
+private void CodeNodeStartAct.Awake()   // 0xcdedf4
+  if (!this.useTutorialMode) goto Ldee40
+  return
+ Ldee40:
+  t1 = new InputManager.UpdateInputState
+  t1..ctor[InputManager.UpdateInputState](this, method:CodeNodeStartAct.SetDragState)
+  InputManager.add_onUpdateInputState(t1)
+  return
+private void CodeNodeStartAct.OnDestroy()   // 0xcdee78
+  if (!this.useTutorialMode) goto Ldeec4
+  return
+ Ldeec4:
+  t1 = new InputManager.UpdateInputState
+  t1..ctor[InputManager.UpdateInputState](this, method:CodeNodeStartAct.SetDragState)
+  InputManager.remove_onUpdateInputState(t1)
+  return
+private IEnumerator CodeNodeStartAct.PlayAudio()   // starts its coroutine, 0xcdeefc
+public void CodeNodeStartAct.Stop()   // 0xcdef90
+  t1 = this.isPlaying
+  InputManager.unskippable = false
+  InputManager.autoSkip = false
+  this.isActive = false
+  if (!t1) return
+  InputManager.forceSkip = true
+  return
+private string CodeNodeStartAct.PickAudioClip()   // 0xcdf094
+  if (this.audioIDs.Length == 0) goto Ldf0f8
+  t1 = ((this.audioID + 1) >= this.audioIDs.Length ? 0 : this.audioID + 1)
+  t2 = this.audioIDs
+  this.audioID = t1
+  p1 = &t2[t1]
+  goto Ldf100
+ Ldf0f8:
+  p1 = &str
+ Ldf100:
+  return p1
+public override Coroutine CodeNodeStartAct.Play()   // 0xcdf118
+  t1 = this.PlayRoutine()
+  this.StartCoroutine(t1)
+  return null
+private IEnumerator CodeNodeStartAct.PlayRoutine()   // starts its coroutine, 0xcdf140
+private void CodeNodeStartAct.SetDragState(bool pressed, Vector2 pos)   // 0xcdf1d4
+  CodeNodeStartAct.inputTouching = pressed
+  return
+public void CodeNodeStartAct..ctor()   // 0xcdf224
+  this.hintWaitValue = 1e+01f
+  this.audioID = -1
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CodeNodeStartAct.<PlayAudio>d__10 : object   (typedef 4280)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CodeNodeStartAct <>4__this;   // 0x20
+private virtual bool CodeNodeStartAct.<PlayAudio>d__10.MoveNext()   // 0xcdf240
+  if (this.<>1__state == 0) goto Ldf2d8
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  t1 = DialogManager.instance
+  t2 = this.<>4__this
+  t3 = this.<>1__state
+  this.<>1__state = -1
+  t1.SetSubtitle("")
+  t2.isPlaying = false
+  return (this.<>1__state == 0)
+ Ldf2d8:
+  t4 = this.<>4__this
+  t5 = this.<>1__state
+  this.<>1__state = -1
+  t4.isPlaying = true
+  t6 = t4.PickAudioClip()
+  t7 = AudioManager.instance
+  t8 = AudioManager.instance.GetAudio(t6)
+  DialogManager.instance.SetSubtitle(t6)
+  t9 = t8.Play()   // virtual AudioBase
+  this.<>2__current = t9
+  this.<>1__state = 1
+  return (this.<>1__state == 0)
+
+#### class CodeNodeStartAct.<PlayRoutine>d__14 : object   (typedef 4281)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CodeNodeStartAct <>4__this;   // 0x20
+private virtual bool CodeNodeStartAct.<PlayRoutine>d__14.MoveNext()   // 0xcdf3d8
+  if (this.<>1__state == 1) goto Ldf4b8
+  if (this.<>1__state != 0) goto Ldf574
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t1.isActive = true
+  t2 = InputManager.instance
+  CodeNodeStartAct.inputTouching = false
+  InputManager.autoSkip = false
+  InputManager.unskippable = true
+  goto Ldf4c4
+ Ldf4b8:
+  t3 = this.<>4__this
+  this.<>1__state = -1
+ Ldf4c4:
+  if (!t1.isActive) goto Ldf544
+  if (t1.isPlaying) goto Ldf528
+  if (CodeNodeStartAct.inputTouching) goto Ldf528
+  t4 = t1.timer
+  t5 = Time.get_deltaTime()
+  t1.timer = t4 + t5
+  if ((t4 + t5) !> t1.hintWaitValue) goto Ldf528
+  t1.timer = 0f
+  t6 = t1.PlayAudio()
+  t1.StartCoroutine(t6)
+ Ldf528:
+  this.<>2__current = null
+  this.<>1__state = 1
+  p1 = 1
+  goto Ldf578
+ Ldf544:
+  t7 = new InputManager.UpdateInputState
+  t7..ctor[InputManager.UpdateInputState](t1, method:CodeNodeStartAct.SetDragState)
+  InputManager.remove_onUpdateInputState(t7)
+ Ldf574:
+  p1 = 0
+ Ldf578:
+  return p1

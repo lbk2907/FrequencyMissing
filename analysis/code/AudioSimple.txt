@@ -1,0 +1,39 @@
+#### [RequireComponent] class AudioSimple : AudioBase   (typedef 4244)
+public override void AudioSimple.Initialize()   // 0xcd9a38
+  t1 = this.GetComponent<AudioSource>()
+  t2 = t1.get_volume()
+  this.volume = t2
+  return
+public override Coroutine AudioSimple.Play()   // 0xcd9a9c
+  t1 = this.GetComponent<AudioSource>()
+  t1.Play()
+  return null
+public override Coroutine AudioSimple.Stop()   // 0xcd9afc
+  t1 = this.GetComponent<AudioSource>()
+  t1.Stop()
+  return null
+public override void AudioSimple.SetVolume(float volume)   // 0xcd9b5c
+  this.volume = volume
+  t1 = this.GetComponent<AudioSource>()
+  t1.set_volume(this.mixerGroupVolume * this.volume)
+  return
+public override void AudioSimple.SetMixerGroupVolume(float mixerGroupVolume)   // 0xcd9bcc
+  this.mixerGroupVolume = mixerGroupVolume
+  t1 = this.GetComponent<AudioSource>()
+  t1.set_volume(this.mixerGroupVolume * this.volume)
+  return
+public override float AudioSimple.GetLength()   // 0xcd9c3c
+  t1 = this.GetComponent<AudioSource>()
+  t2 = t1.get_clip()
+  t4 = Object.op_Inequality(t2, null)
+  if (!t4) return 0f
+  t5 = this.GetComponent<AudioSource>()
+  t6 = t5.get_clip()
+  t7 = t6.get_length()
+  return t7
+  return 0f
+public void AudioSimple..ctor()   // 0xcd9d08
+  this.volume = 1f
+  this.mixerGroupVolume = 1f
+  this..ctor[MonoBehaviour]()
+  return

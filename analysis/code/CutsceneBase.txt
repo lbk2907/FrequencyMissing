@@ -1,0 +1,15 @@
+#### class CutsceneBase : MonoBehaviour   (typedef 4325)
+  public float time;   // 0x20
+  private float <length>k__BackingField;   // 0x24
+public float CutsceneBase.get_length()   // 0xce404c
+  return this.<length>k__BackingField
+protected void CutsceneBase.set_length(float value)   // 0xce4054
+  this.<length>k__BackingField = value
+  return
+public virtual void CutsceneBase.Initialize()   // 0xce405c
+  return
+public virtual void CutsceneBase.Play()   // 0xce4060
+  return
+public void CutsceneBase..ctor()   // 0xcdf84c
+  this..ctor[MonoBehaviour]()
+  return

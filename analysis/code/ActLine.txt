@@ -1,0 +1,13 @@
+#### class ActLine : InclusiveBase   (typedef 4350)
+  public string character;   // 0x20
+  public string textID;   // 0x28
+  public string audioID;   // 0x30
+public void ActLine.Initialize(int id, string character, string textID, string audioID)   // 0xce8ee4
+  this.id = id
+  this.character = character
+  this.textID = textID
+  this.audioID = audioID
+  return
+public void ActLine..ctor()   // 0xce8f30
+  this..ctor[ScriptableObject]()
+  return

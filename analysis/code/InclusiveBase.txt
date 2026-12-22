@@ -1,0 +1,8 @@
+#### [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] class InclusiveBase : ScriptableObject   (typedef 4354)
+  public int id;   // 0x18
+public void InclusiveBase.Initialize(int id)   // 0xce9080
+  this.id = id
+  return
+public void InclusiveBase..ctor()   // 0xce8608
+  this..ctor[ScriptableObject]()
+  return

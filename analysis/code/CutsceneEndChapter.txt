@@ -1,0 +1,34 @@
+#### class CutsceneEndChapter : CutsceneBase   (typedef 4288)
+private void CutsceneEndChapter.Awake()   // 0xcdf854
+  this.<length>k__BackingField = 1f
+  return
+public override void CutsceneEndChapter.Play()   // 0xcdf860
+  t1 = this.PlayRoutine()
+  this.StartCoroutine(t1)
+  return
+private IEnumerator CutsceneEndChapter.PlayRoutine()   // starts its coroutine, 0xcdf880
+public void CutsceneEndChapter..ctor()   // 0xcdf900
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CutsceneEndChapter.<PlayRoutine>d__2 : object   (typedef 4287)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+private virtual bool CutsceneEndChapter.<PlayRoutine>d__2.MoveNext()   // 0xcdf90c
+  if (this.<>1__state == 0) goto Ldf9ac
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  t1 = this.<>1__state
+  this.<>1__state = -1
+  Application.LoadLevel(0)
+  return (this.<>1__state == 0)
+ Ldf9ac:
+  t3 = this.<>1__state
+  this.<>1__state = -1
+  t4 = LocationManager.instance.levelName
+  t5 = String.Concat(LocationManager.instance.levelName, "_COMPLETED")
+  SaveManager.SetBool(t5, true, true)
+  t7 = LocationManager.instance
+  t8 = LocationManager.instance.ChangeLocation("")
+  this.<>2__current = t8
+  this.<>1__state = 1
+  return (this.<>1__state == 0)

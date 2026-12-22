@@ -1,0 +1,181 @@
+#### class AudioActLine : AudioBase   (typedef 4311)
+  public string locationOverride;   // 0x38
+  public string overrideID;   // 0x40
+  public bool appendixNode;   // 0x48
+  private AudioClip preloadedClip;   // 0x50
+private IEnumerator AudioActLine.Start()   // starts its coroutine, 0xce1190
+public override Coroutine AudioActLine.Play()   // 0xce1224
+  t1 = this.PlayRoutine()
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator AudioActLine.PlayRoutine()   // starts its coroutine, 0xce1244
+public override Coroutine AudioActLine.Stop()   // 0xce12d8
+  AudioManager.instance.dialogAudio.Stop()
+  return null
+public override float AudioActLine.GetLength()   // 0xce133c
+  t1 = this.GetClip()   // virtual AudioActLine
+  t3 = Object.op_Inequality(t1, null)
+  if (!t3) return 1f
+  t4 = t1.get_length()
+  return t4
+  return 1f
+public override AudioClip AudioActLine.GetClip()   // 0xce13dc
+  t1 = this.GetClipPath()
+  t2 = Resources.Load(t1)
+  if (t2 == null) return t2
+  if (t2 != AudioClip) goto Le1440
+  return t2
+ Le1440:
+public string AudioActLine.GetClipPath()   // 0xce1444
+  t1 = this.overrideID
+  t2 = String.IsNullOrEmpty(this.overrideID)
+  if (!t2) goto Le15a4
+  if (!this.appendixNode) goto Le15dc
+  t3 = new string[] (length 5)
+  t3[0] = LocationManager.instance.<language>k__BackingField
+  t3[1] = "/"
+  t3[2] = LocationManager.instance.levelName
+  t3[3] = "/"
+  t4 = this.get_gameObject()
+  t5 = t4.get_name()
+  t3[4] = t5
+  p1 = t3
+  goto Le1718
+ Le15a4:
+  t6 = LocationManager.instance.<language>k__BackingField
+  t7 = String.Concat(LocationManager.instance.<language>k__BackingField, "/", this.overrideID)
+  return t7
+ Le15dc:
+  t8 = new string[] (length 7)
+  t8[0] = LocationManager.instance.<language>k__BackingField
+  t8[1] = "/"
+  t8[2] = LocationManager.instance.levelName
+  t8[3] = "/"
+  t9 = this.get_transform()
+  t10 = t9.get_parent()
+  t11 = t10.get_name()
+  t8[4] = t11
+  t8[5] = "/"
+  t12 = this.get_gameObject()
+  t13 = t12.get_name()
+  t8[6] = t13
+  p1 = t8
+ Le1718:
+  t14 = String.Concat(p1)
+  return t14
+public void AudioActLine.SetUsed()   // 0xce173c
+  t1 = this.GetClipPath()
+  t2 = String.Concat(t1, "_AUDIO_USED")
+  PlayerPrefs.SetInt(t2, 1)
+  return
+public bool AudioActLine.IsUsed()   // 0xce1798
+  t1 = this.GetClipPath()
+  t2 = String.Concat(t1, "_AUDIO_USED")
+  t3 = PlayerPrefs.GetInt(t2, 0)
+  return (t3 == 1)
+public void AudioActLine..ctor()   // 0xce1800
+  this.volume = 1f
+  this.mixerGroupVolume = 1f
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class AudioActLine.<PlayRoutine>d__6 : object   (typedef 4309)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public AudioActLine <>4__this;   // 0x20
+  private float <clipLength>5__2;   // 0x28
+  private bool <actlineUnseen>5__3;   // 0x2c
+  private float <time>5__4;   // 0x30
+  private bool <hasPlayed>5__5;   // 0x34
+private virtual bool AudioActLine.<PlayRoutine>d__6.MoveNext()   // 0xce1814
+  if (this.<>1__state == 2) goto Le192c
+  if (this.<>1__state == 1) goto Le191c
+  if (this.<>1__state != 0) { p6 = 0; goto Le1a78 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  this.<clipLength>5__2 = 1f
+  t2 = t1.IsUsed()
+  this.<actlineUnseen>5__3 = 1 &~ t2
+  if (!AudioManager.instance.preloadActLines) goto Le1934
+  t5 = t1.preloadedClip
+  t6 = Object.op_Inequality(t1.preloadedClip, null)
+  if (!t6) goto Le19b4
+  AudioManager.instance.dialogAudio.set_clip(t1.preloadedClip)
+  if (t1.preloadedClip != null) { p1 = t1.preloadedClip; goto Le19a4 }
+  goto Le1a8c
+ Le191c:
+  t7 = this.<time>5__4
+  t8 = this.<>4__this
+  this.<>1__state = -1
+  p2 = t7
+  goto Le19c0
+ Le192c:
+  p4 = 0
+  p5 = -1
+  goto Le1a74
+ Le1934:
+  t9 = t1.GetClip()   // virtual AudioActLine
+  t11 = Object.op_Inequality(t9, null)
+  if (!t11) goto Le19b4
+  AudioManager.instance.dialogAudio.set_clip(t9)
+  p1 = t9
+ Le19a4:
+  t12 = p1.get_length()
+  this.<clipLength>5__2 = t12
+ Le19b4:
+  this.<time>5__4 = 0f
+  this.<hasPlayed>5__5 = false
+  p2 = 0f
+ Le19c0:
+  if (p2 !< this.<clipLength>5__2) goto Le1a48
+  t13 = this.<clipLength>5__2
+  t14 = Time.get_deltaTime()
+  t15 = this.<hasPlayed>5__5
+  this.<time>5__4 = p2 + t14
+  if (t15) goto Le1a14
+  this.<hasPlayed>5__5 = true
+  AudioManager.instance.dialogAudio.Play()
+ Le1a14:
+  t16 = this.<actlineUnseen>5__3
+  t17 = InputManager.GetSkipInput(this.<actlineUnseen>5__3)
+  if (!t17) goto Le1a5c
+  AudioManager.instance.dialogAudio.Stop()
+ Le1a48:
+  t8.SetUsed()
+  p3 = 2
+  goto Le1a60
+ Le1a5c:
+  p3 = 1
+ Le1a60:
+  this.<>2__current = null
+  p4 = 1
+  p5 = p3
+ Le1a74:
+  this.<>1__state = p5
+  p6 = p4
+ Le1a78:
+  return p6
+
+#### class AudioActLine.<Start>d__4 : object   (typedef 4310)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public AudioActLine <>4__this;   // 0x20
+private virtual bool AudioActLine.<Start>d__4.MoveNext()   // 0xce1c2c
+  if (this.<>1__state >=u 2) goto Le1d2c
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t4 = LocationManager.instance
+  t5 = Object.op_Equality(LocationManager.instance, null)
+  if (!t5) goto Le1ce4
+  this.<>2__current = null
+  this.<>1__state = 1
+  p1 = 1
+  goto Le1d30
+ Le1ce4:
+  if (!AudioManager.instance.preloadActLines) goto Le1d2c
+  t6 = t1.GetClip()   // virtual AudioActLine
+  t1.preloadedClip = t6
+ Le1d2c:
+  p1 = 0
+ Le1d30:
+  return p1

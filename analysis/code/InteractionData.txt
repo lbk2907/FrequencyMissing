@@ -1,0 +1,35 @@
+#### class InteractionData : InclusiveBase   (typedef 4355)
+  public string interactionName;   // 0x20
+  public InteractionFlowNode[] flowNodes;   // 0x28
+  public Condition[] conditions;   // 0x30
+public void InteractionData.Initialize(int id, string interactionName, InteractionFlowNode[] flowNodes, Condition[] conditions)   // 0xce9088
+  this.id = id
+  this.interactionName = interactionName
+  this.flowNodes = flowNodes
+  this.conditions = conditions
+  return
+public int InteractionData.GetPlayID()   // 0xce90d4
+  if (this.flowNodes == null) goto Le90fc
+  if (this.flowNodes.Length == 0) goto Le90fc
+  p1 = this.flowNodes[0].id
+  goto Le9100
+ Le90fc:
+  p1 = -1
+ Le9100:
+  return p1
+public bool InteractionData.EvaluateCondition()   // 0xce9110
+  p1 = 0
+  p2 = this.conditions
+ Le9128:
+  if (p1 >= p2.Length) return (p1 >= p2.Length)
+  t1 = p2[p1]
+  t2 = p2.Length
+  t3 = p2[p1].Evaluate()
+  if (!t3) return (p1 >= p2.Length)
+  p1 = p1 + 1
+  p2 = this.conditions
+  goto Le9128
+  return (p1 >= p2.Length)
+public void InteractionData..ctor()   // 0xce9178
+  this..ctor[ScriptableObject]()
+  return

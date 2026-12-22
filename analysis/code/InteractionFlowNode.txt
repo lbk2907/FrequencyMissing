@@ -1,0 +1,14 @@
+#### [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] [XmlInclude] class InteractionFlowNode : InclusiveBase   (typedef 4345)
+  public int nextNode;   // 0x1c
+public void InteractionFlowNode.Initialize(int id, int nextNode)   // 0xce858c
+  this.id = id
+  this.nextNode = nextNode
+  return
+public virtual string InteractionFlowNode.GetNodeName()   // 0xce8594
+  return "InteractionFlowNode"
+public virtual Coroutine InteractionFlowNode.Play(MonoBehaviour proxy, Action<int> onResume)   // 0xce85d4
+  onResume.Invoke(this.nextNode)
+  return null
+public void InteractionFlowNode..ctor()   // 0xce8600
+  this..ctor[ScriptableObject]()
+  return

@@ -1,0 +1,15 @@
+#### class DialogChoiceBehaviour : BaseBehaviour   (typedef 4368)
+  public string textID;   // 0x28
+  public string audioID;   // 0x30
+  public FlowNode targetNode;   // 0x38
+  public ConditionBehaviour[] conditions;   // 0x40
+public void DialogChoiceBehaviour.Initialize(int id, string textID, string audioID, FlowNode targetNode, ConditionBehaviour[] conditions)   // 0xce9efc
+  this.id = id
+  this.textID = textID
+  this.audioID = audioID
+  this.targetNode = targetNode
+  this.conditions = conditions
+  return
+public void DialogChoiceBehaviour..ctor()   // 0xce9f64
+  this..ctor[MonoBehaviour]()
+  return

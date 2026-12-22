@@ -1,0 +1,16 @@
+#### class SaveData : ScriptableObject   (typedef 4397)
+  public string currentLocation;   // 0x18
+  public SaveData.SaveCondition[] conditions;   // 0x20
+  public bool completed;   // 0x28
+public void SaveData..ctor()   // 0xcf10cc
+  this..ctor[ScriptableObject]()
+  return
+
+#### class SaveData.SaveCondition : object   (typedef 4396)
+  public string id;   // 0x10
+  public bool state;   // 0x18
+public void SaveData.SaveCondition..ctor(string id, bool state)   // 0xcee4a4
+  this..ctor[Object]()
+  this.id = id
+  this.state = state
+  return

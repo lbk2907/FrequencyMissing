@@ -1,0 +1,11 @@
+#### class PlayBossPuzzle : CodeNodeTarget   (typedef 4306)
+  public BaseBossPuzzle bossPuzzle;   // 0x20
+public override Coroutine PlayBossPuzzle.Play()   // 0xce0ea4
+  if (this.bossPuzzle == null) goto Le0eb8
+  this.bossPuzzle.Play()   // virtual BaseBossPuzzle
+  return
+ Le0eb8:
+  t1 = fn_bf5704(this.bossPuzzle)
+public void PlayBossPuzzle..ctor()   // 0xce0ec0
+  this..ctor[MonoBehaviour]()
+  return

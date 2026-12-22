@@ -1,0 +1,18 @@
+#### class CutsceneAnimation : CutsceneBase   (typedef 4286)
+  public Animator animator;   // 0x28
+  public float animationLength;   // 0x30
+  public string animationID;   // 0x38
+  public float crossfadeTime;   // 0x40
+private void CutsceneAnimation.Awake()   // 0xcdf7f0
+  this.<length>k__BackingField = this.animationLength
+  return
+public override void CutsceneAnimation.Play()   // 0xcdf7fc
+  if (this.crossfadeTime <= 0f) goto Ldf828
+  this.animator.CrossFade(this.animationID, this.crossfadeTime)
+  return
+ Ldf828:
+  this.animator.Play(this.animationID)
+  return
+public void CutsceneAnimation..ctor()   // 0xcdf844
+  this..ctor[MonoBehaviour]()
+  return

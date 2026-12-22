@@ -1,0 +1,19 @@
+#### class FlowNode : BaseBehaviour   (typedef 4362)
+  public FlowNode nextNode;   // 0x28
+public virtual InteractionFlowNode FlowNode.GetFlowNodeData()   // 0xce9870
+  t1 = ScriptableObject.CreateInstance<InteractionFlowNode>()
+  t5 = this.nextNode
+  t6 = this.id
+  t7 = Object.op_Equality(this.nextNode, null)
+  if (!t7) goto Le9900
+  p1 = -1
+  goto Le990c
+ Le9900:
+  p1 = this.nextNode.id
+ Le990c:
+  t1.id = t6
+  t1.nextNode = p1
+  return t1
+public void FlowNode..ctor()   // 0xce9400
+  this..ctor[MonoBehaviour]()
+  return

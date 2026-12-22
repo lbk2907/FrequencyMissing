@@ -1,0 +1,517 @@
+#### class SaveManager : MonoBehaviour   (typedef 4400)
+  public SaveManager.MainMenuMode mainMenuMode;   // 0x20
+  public string[] levels;   // 0x28
+  public SaveManager.SaveGameData[] saveGames;   // 0x30
+  public GameObject audioRoot;   // 0x38
+  public GameObject regularMenuRoot;   // 0x40
+  public Image fadeRenderer;   // 0x48
+  public static bool playingSession;   // 0x0
+  private bool chosen;   // 0x50
+  private static string <overrideString>k__BackingField;   // 0x8
+  public static Dictionary<string,bool> boolsToApply;   // 0x10
+  public static Dictionary<string,string> stringsToApply;   // 0x18
+public static string SaveManager.get_overrideString()   // 0xcf10d4
+  p1 = SaveManager
+  return SaveManager.<overrideString>k__BackingField
+private static void SaveManager.set_overrideString(string value)   // 0xcf112c
+  p1 = SaveManager
+  SaveManager.<overrideString>k__BackingField = value
+  return
+private void SaveManager.Start()   // 0xcf118c
+  this.fadeRenderer.set_enabled(true)
+  this.fadeRenderer.set_color(Color(0f, 0f, 0f, 1f))   // virtual Graphic
+  if (this.mainMenuMode != 0) goto Lf1268
+  p1 = SaveManager
+  if (SaveManager.playingSession) goto Lf1268
+  this.audioRoot.SetActive(true)
+ Lf1268:
+  Screen.set_sleepTimeout(-1)
+  this.regularMenuRoot.SetActive(false)
+  p2 = SaveManager
+  if (!SaveManager.playingSession) { p14 = SaveManager; p15 = p3; p16 = p4; goto Lf13a0 }
+  p5 = p3
+  p6 = p4
+  p7 = 0
+  p8 = 1
+  p9 = this.levels
+ Lf12c8:
+  if (p7 >= p9.Length) goto Lf135c
+  p10 = p5
+  p11 = p6
+  p12 = SaveManager
+  t8 = p9[p7]
+  t9 = String.Concat(p9[p7], "_COMPLETED", SaveManager.<overrideString>k__BackingField)
+  t10 = PlayerPrefs.GetInt(t9, 0)
+  p7 = p7 + 1
+  p8 = ((t10 == 1)) & p8
+  p9 = this.levels
+  goto Lf12c8
+ Lf135c:
+  if (!p8) goto Lf1438
+  p13 = SaveManager
+  SaveManager.playingSession = false
+  PlayerPrefs.DeleteAll()
+  SaveManager.SetBool("C05_playedBefore", true, true)
+  p14 = SaveManager
+ Lf13a0:
+  p17 = SaveManager
+  if (SaveManager.playingSession) return
+  if (this.mainMenuMode != SaveManager.MainMenuMode.Regular) return
+  this.regularMenuRoot.SetActive(true)
+  t13 = LocationManager.instance
+  t14 = LocationManager.instance.Run()
+  t13.StartCoroutine(t14)
+  return
+  return
+ Lf1438:
+  this.Continue()
+  return
+private void SaveManager.OnGUI()   // 0xcf1494
+  if (this.chosen) return
+  p1 = SaveManager
+  if (SaveManager.playingSession) return
+  if (this.mainMenuMode == 0) goto Lf1558
+  return
+ Lf1558:
+  t2 = Screen.get_width()
+  t3 = Screen.get_height()
+  t4 = Screen.get_width()
+  t5 = Screen.get_height()
+  GUILayout.BeginArea(Rect(((float)t2) * 0.1f, ((float)t3) * 0.1f, ((float)t4) * 0.8f, ((float)t5) * 0.8f))
+  t6 = new GUILayoutOption[] (length 1)
+  t7 = GUILayout.ExpandHeight(true)
+  t6[0] = t7
+  t8 = GUILayout.Button("New Game", t6)
+  if (!t8) goto Lf1650
+  this.audioRoot.SetActive(false)
+  PlayerPrefs.DeleteAll()
+  t9 = this.regularMenuRoot
+  this.mainMenuMode = SaveManager.MainMenuMode.Regular
+  t9.SetActive(true)
+ Lf1650:
+  t10 = new GUILayoutOption[] (length 1)
+  t11 = GUILayout.ExpandHeight(true)
+  t10[0] = t11
+  t12 = GUILayout.Button("Continue", t10)
+  if (!t12) goto Lf16c0
+  this.audioRoot.SetActive(false)
+  this.Continue()
+ Lf16c0:
+  if (((gmethod:Array.Empty<GUILayoutOption>)[0x38]) != 0) { p5 = p3; p6 = p4; p7 = (gmethod:Array.Empty<GUILayoutOption>)[0x38]; goto Lf16e0 }
+  t13 = fn_c242a8(gmethod:Array.Empty<GUILayoutOption>, p3, p4)
+  p7 = (gmethod:Array.Empty<GUILayoutOption>)[0x38]
+ Lf16e0:
+  if ((p7[0x10] + 309)) { p8 = p7[0x10]; p9 = p5; p10 = p6; goto Lf16f4 }
+  t14 = p7[0x10]
+  t15 = fn_c2424c(p7[0x10], p5, p6)
+  p8 = t15
+ Lf16f4:
+  if (p8[0xe4] != 0) { p11 = p9; p12 = p10; goto Lf1700 }
+  t16 = new p8 (length p9)
+ Lf1700:
+  if (((((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]) + 309)) { p13 = ((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]; goto Lf1718 }
+  t17 = ((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]
+  t18 = fn_c2424c(((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10], p11, p12)
+  p13 = t18
+ Lf1718:
+  GUILayout.BeginHorizontal(p13[0xb8])
+  if (((gmethod:Array.Empty<GUILayoutOption>)[0x38]) != 0) { p16 = (gmethod:Array.Empty<GUILayoutOption>)[0x38]; goto Lf1740 }
+  t19 = fn_c242a8(gmethod:Array.Empty<GUILayoutOption>)
+  p16 = (gmethod:Array.Empty<GUILayoutOption>)[0x38]
+ Lf1740:
+  if ((p16[0x10] + 309)) { p17 = p16[0x10]; p18 = p14; p19 = p15; goto Lf1754 }
+  t20 = p16[0x10]
+  t21 = fn_c2424c(p16[0x10], p14, p15)
+  p17 = t21
+ Lf1754:
+  if (p17[0xe4] != 0) { p20 = p18; p21 = p19; goto Lf1760 }
+  t22 = new p17 (length p18)
+ Lf1760:
+  if (((((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]) + 309)) { p22 = ((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]; goto Lf1778 }
+  t23 = ((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]
+  t24 = fn_c2424c(((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10], p20, p21)
+  p22 = t24
+ Lf1778:
+  GUILayout.BeginVertical(p22[0xb8])
+  p23 = 0
+  p24 = 0
+  p25 = this.saveGames
+ Lf17a0:
+  if (p23 >= p25.Length) goto Lf18ec
+  t25 = String.Concat("Save Game ", p25[p23].overrideString)
+  t26 = new GUILayoutOption[] (length 1)
+  t27 = GUILayout.ExpandHeight(true)
+  t26[0] = t27
+  t28 = GUILayout.Button(t25, t26)
+  if (!t28) goto Lf1840
+  this.audioRoot.SetActive(false)
+  this.ChooseSaveGame(p23)
+ Lf1840:
+  if (p24) { p35 = this.saveGames; goto Lf18dc }
+  t29 = (this.saveGames.Length < 0 ? this.saveGames.Length + 1 : this.saveGames.Length)
+  if (p23 >= ((t29 >> 1) - 1)) goto Lf1870
+  p36 = 0
+  p37 = this.saveGames
+  goto Lf18e0
+ Lf1870:
+  GUILayout.EndVertical()
+  if (((gmethod:Array.Empty<GUILayoutOption>)[0x38]) != 0) { p28 = (gmethod:Array.Empty<GUILayoutOption>)[0x38]; goto Lf1890 }
+  t30 = fn_c242a8(gmethod:Array.Empty<GUILayoutOption>)
+  p28 = (gmethod:Array.Empty<GUILayoutOption>)[0x38]
+ Lf1890:
+  if ((p28[0x10] + 309)) { p29 = p28[0x10]; p30 = p26; p31 = p27; goto Lf18a4 }
+  t31 = p28[0x10]
+  t32 = fn_c2424c(p28[0x10], p26, p27)
+  p29 = t32
+ Lf18a4:
+  if (p29[0xe4] != 0) { p32 = p30; p33 = p31; goto Lf18b0 }
+  t33 = new p29 (length p30)
+ Lf18b0:
+  if (((((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]) + 309)) { p34 = ((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]; goto Lf18c8 }
+  t34 = ((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10]
+  t35 = fn_c2424c(((gmethod:Array.Empty<GUILayoutOption>)[0x38])[0x10], p32, p33)
+  p34 = t35
+ Lf18c8:
+  GUILayout.BeginVertical(p34[0xb8])
+  p35 = this.saveGames
+ Lf18dc:
+  p36 = 1
+  p37 = p35
+ Lf18e0:
+  p23 = p23 + 1
+  p24 = p36
+  p25 = p37
+  goto Lf17a0
+ Lf18ec:
+  GUILayout.EndVertical()
+  GUILayout.EndHorizontal()
+  GUILayout.EndArea()
+  return
+public void SaveManager.NewGame()   // 0xcf19e0
+  PlayerPrefs.DeleteAll()
+  SaveManager.SetBool("C05_playedBefore", true, true)
+  t2 = LocationManager.instance.levelName
+  t3 = String.Concat(LocationManager.instance.levelName, "_hasSaveData")
+  SaveManager.SetBool(t3, true, true)
+  this.Continue()
+  return
+public void SaveManager.Continue()   // 0xcf1458
+  this.chosen = true
+  t1 = this.PickLevel()
+  if (!t1) goto Lf1478
+  return
+ Lf1478:
+  PlayerPrefs.DeleteAll()
+  this.PickLevel()
+  return
+private void SaveManager.ChooseSaveGame(int saveGameIndex)   // 0xcf191c
+  t1 = this.saveGames
+  this.chosen = true
+  SaveManager.SetOverrideString(t1[saveGameIndex].overrideString)
+  this.PickLevel(this.saveGames[saveGameIndex].levelIndex)
+  return
+private bool SaveManager.PickLevel()   // 0xcf1ab8
+  p3 = 4
+  p4 = this.levels
+ Lf1b2c:
+  if ((p3 - 4) >= p4.Length) { p9 = p4; goto Lf1c3c }
+  p5 = p1
+  p6 = p2
+  p7 = SaveManager
+  t9 = p4[0x0 + p3*8]
+  t10 = p4.Length
+  t11 = String.Concat(p4[0x0 + p3*8], "_COMPLETED", SaveManager.<overrideString>k__BackingField)
+  t12 = PlayerPrefs.GetInt(t11, 0)
+  if (t12 != 1) goto Lf1bbc
+  p3 = p3 + 1
+  p4 = this.levels
+  goto Lf1b2c
+ Lf1bbc:
+  t13 = LoadingManager.get_Instance()
+  t13.SetState(true)
+  p8 = SaveManager
+  t15 = this.regularMenuRoot
+  SaveManager.playingSession = true
+  t15.SetActive(false)
+  Application.LoadLevelAsync(this.levels[0x0 + p3*8])
+ Lf1c3c:
+  return ((p3 - 4) < p4.Length)
+private bool SaveManager.PickLevel(int index)   // 0xcf1c64
+  if (this.levels.Length <= index) return (this.levels.Length > index)
+  if (index < 1) { p7 = index; goto Lf1d7c }
+  p1 = index
+  p3 = 0
+ Lf1cf8:
+  p4 = p1
+  p5 = p2
+  p6 = SaveManager
+  t9 = this.levels[p3]
+  t10 = this.levels.Length
+  t11 = String.Concat(this.levels[p3], "_COMPLETED", SaveManager.<overrideString>k__BackingField)
+  PlayerPrefs.SetInt(t11, 1)
+  if (index != (p3 + 1)) { p3 = p3 + 1; goto Lf1cf8 }
+ Lf1d7c:
+  p9 = SaveManager
+  t14 = this.regularMenuRoot
+  t15 = this.levels.Length
+  SaveManager.playingSession = true
+  t14.SetActive(false)
+  t16 = LoadingManager.get_Instance()
+  t16.SetState(true)
+  Application.LoadLevelAsync(this.levels[index])
+  return (this.levels.Length > index)
+public static void SaveManager.SetOverrideString(string newOverrideString)   // 0xcecaa8
+  p3 = SaveManager
+  SaveManager.<overrideString>k__BackingField = newOverrideString
+  return
+public static bool SaveManager.GetBool(string id)   // 0xceb82c
+  p1 = SaveManager
+  p4 = SaveManager
+  p5 = SaveManager
+  t5 = SaveManager.boolsToApply
+  t6 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t7 = t5.ContainsKey(t6)
+  if (!t7) goto Leb984
+  p6 = SaveManager
+  p9 = SaveManager
+  p10 = SaveManager
+  t12 = SaveManager.boolsToApply
+  t13 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t14 = t12.get_Item(t13)
+  return t14
+ Leb984:
+  p13 = SaveManager
+  t17 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t18 = PlayerPrefs.GetInt(t17, 0)
+  return (t18 == 1)
+public static void SaveManager.SetBool(string id, bool value, bool immediate)   // 0xceb9f8
+  if (!immediate) goto Lebad0
+  p1 = value
+  p2 = immediate
+  p3 = SaveManager
+  t3 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  PlayerPrefs.SetInt(t3, value)
+  return
+ Lebad0:
+  p4 = SaveManager
+  p5 = value
+  p6 = immediate
+  p7 = SaveManager
+  p8 = SaveManager
+  t8 = SaveManager.boolsToApply
+  t9 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t10 = t8.ContainsKey(t9)
+  if (!t10) goto Lebbd4
+  p9 = SaveManager
+  p12 = SaveManager
+  p13 = SaveManager
+  t15 = SaveManager.boolsToApply
+  t16 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t15.set_Item(t16, value)
+  return
+ Lebbd4:
+  p14 = SaveManager
+  p17 = SaveManager
+  p18 = SaveManager
+  t21 = SaveManager.boolsToApply
+  t22 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t21.Add(t22, value)
+  return
+public static void SaveManager.SetBool(string id, bool value, bool immediate, string manualOverride)   // 0xceda30
+  if (!immediate) goto Ledabc
+  t1 = String.Concat(id, manualOverride)
+  PlayerPrefs.SetInt(t1, value)
+  return
+ Ledabc:
+  p1 = SaveManager
+  t3 = SaveManager.boolsToApply
+  t4 = String.Concat(id, manualOverride)
+  t5 = t3.ContainsKey(t4)
+  if (!t5) goto Ledb6c
+  p2 = SaveManager
+  t7 = SaveManager.boolsToApply
+  t8 = String.Concat(id, manualOverride)
+  t7.set_Item(t8, value)
+  return
+ Ledb6c:
+  p3 = SaveManager
+  t10 = SaveManager.boolsToApply
+  t11 = String.Concat(id, manualOverride)
+  t10.Add(t11, value)
+  return
+public static string SaveManager.GetString(string id)   // 0xced4b4
+  p1 = SaveManager
+  p4 = SaveManager
+  p5 = SaveManager
+  t5 = SaveManager.stringsToApply
+  t6 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t7 = t5.ContainsKey(t6)
+  if (!t7) goto Led618
+  p6 = SaveManager
+  p9 = SaveManager
+  p10 = SaveManager
+  t12 = SaveManager.stringsToApply
+  t13 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t14 = t12.get_Item(t13)
+  return t14
+ Led618:
+  p13 = SaveManager
+  t17 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t18 = PlayerPrefs.GetString(t17, "")
+  return t18
+public static void SaveManager.SetString(string id, string value, bool immediate)   // 0xcef0f0
+  if (!immediate) goto Lef1c8
+  p1 = value
+  p2 = immediate
+  p3 = SaveManager
+  t3 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  PlayerPrefs.SetString(t3, value)
+  return
+ Lef1c8:
+  p4 = SaveManager
+  p5 = value
+  p6 = immediate
+  p7 = SaveManager
+  p8 = SaveManager
+  t8 = SaveManager.stringsToApply
+  t9 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t10 = t8.ContainsKey(t9)
+  if (!t10) goto Lef2cc
+  p9 = SaveManager
+  p12 = SaveManager
+  p13 = SaveManager
+  t15 = SaveManager.stringsToApply
+  t16 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t15.set_Item(t16, value)
+  return
+ Lef2cc:
+  p14 = SaveManager
+  p17 = SaveManager
+  p18 = SaveManager
+  t21 = SaveManager.stringsToApply
+  t22 = String.Concat(id, SaveManager.<overrideString>k__BackingField)
+  t21.Add(t22, value)
+  return
+public static void SaveManager.SetString(string id, string value, bool immediate, string manualOverride)   // 0xcedbc0
+  if (!immediate) goto Ledc4c
+  t1 = String.Concat(id, manualOverride)
+  PlayerPrefs.SetString(t1, value)
+  return
+ Ledc4c:
+  p1 = SaveManager
+  t3 = SaveManager.stringsToApply
+  t4 = String.Concat(id, manualOverride)
+  t5 = t3.ContainsKey(t4)
+  if (!t5) goto Ledcfc
+  p2 = SaveManager
+  t7 = SaveManager.stringsToApply
+  t8 = String.Concat(id, manualOverride)
+  t7.set_Item(t8, value)
+  return
+ Ledcfc:
+  p3 = SaveManager
+  t10 = SaveManager.stringsToApply
+  t11 = String.Concat(id, manualOverride)
+  t10.Add(t11, value)
+  return
+public static void SaveManager.ApplySaveData()   // 0xcefd28
+  t1 = new List<string>
+  t1..ctor[List<string>]()
+  p1 = SaveManager
+  t3 = SaveManager.boolsToApply
+  t4 = SaveManager.boolsToApply.get_Keys()
+  t4.GetEnumerator()
+ Leff1c:
+  t5 = &sp-80.MoveNext()   // Dictionary<string,bool>
+  if (!t5) goto Leff8c
+  t6 = sp-70
+  t7 = t1
+  t1._version = t1._version + 1
+  if (t1._size >=u t7[0x18]) goto Leff74
+  t1._size = t1._size + 1
+  t7[t1._size] = t6
+  goto Leff1c
+ Leff74:
+  t1.AddWithResize(t6)
+  goto Leff1c
+ Leff8c:
+  &sp-80.Dispose()   // Dictionary<string,bool>
+  if (t1._size < 1) goto Lf0024
+  p2 = 0
+ Leffac:
+  t8 = t1.get_Item(p2)
+  p3 = SaveManager
+  t10 = SaveManager.boolsToApply
+  t11 = t1.get_Item(p2)
+  t12 = t10.get_Item(t11)
+  PlayerPrefs.SetInt(t8, t12)
+  if ((p2 + 1) < t1._size) { p2 = p2 + 1; goto Leffac }
+ Lf0024:
+  t13 = new List<string>
+  t13..ctor[List<string>]()
+  p6 = SaveManager
+  t15 = SaveManager.stringsToApply
+  t16 = SaveManager.stringsToApply.get_Keys()
+  t16.GetEnumerator()
+ Lf00a0:
+  t17 = &sp-a0.MoveNext()   // Dictionary<string,string>
+  if (!t17) goto Lf0110
+  t18 = sp-90
+  t19 = t13
+  t13._version = t13._version + 1
+  if (t13._size >=u t19[0x18]) goto Lf00f8
+  t13._size = t13._size + 1
+  t19[t13._size] = t18
+  goto Lf00a0
+ Lf00f8:
+  t13.AddWithResize(t18)
+  goto Lf00a0
+ Lf0110:
+  &sp-a0.Dispose()   // Dictionary<string,string>
+  if (t13._size < 1) goto Lf01b0
+  p7 = 0
+ Lf0138:
+  t20 = t13.get_Item(p7)
+  p8 = SaveManager
+  t22 = SaveManager.stringsToApply
+  t23 = t13.get_Item(p7)
+  t24 = t22.get_Item(t23)
+  PlayerPrefs.SetString(t20, t24)
+  if ((p7 + 1) < t13._size) { p7 = p7 + 1; goto Lf0138 }
+ Lf01b0:
+  p11 = SaveManager
+  SaveManager.boolsToApply.Clear()
+  SaveManager.stringsToApply.Clear()
+  return
+public static void SaveManager.ClearTemporarySaves()   // 0xcece18
+  p1 = SaveManager
+  SaveManager.boolsToApply.Clear()
+  SaveManager.stringsToApply.Clear()
+  return
+public static void SaveManager.ClearSaves()   // 0xcf148c
+  PlayerPrefs.DeleteAll()
+  return
+public void SaveManager..ctor()   // 0xcf1e34
+  this..ctor[MonoBehaviour]()
+  return
+private static void SaveManager..cctor()   // 0xcf1e3c
+  SaveManager.playingSession = false
+  t1 = new Dictionary<string,bool>
+  t1..ctor[Dictionary<string,bool>]()
+  SaveManager.boolsToApply = t1
+  t2 = new Dictionary<string,string>
+  t2..ctor[Dictionary<string,string>]()
+  SaveManager.stringsToApply = t2
+  return
+
+#### class SaveManager.SaveGameData : object   (typedef 4398)
+  public string overrideString;   // 0x10
+  public int levelIndex;   // 0x18
+public void SaveManager.SaveGameData..ctor()   // 0xcf1f30
+  this..ctor[Object]()
+  return
+
+#### class SaveManager.MainMenuMode : Enum   (typedef 4399)
+  public int value__;   // 0x10
+  public static const SaveManager.MainMenuMode Debug; = 0   // 0x0
+  public static const SaveManager.MainMenuMode Regular; = 1   // 0x0

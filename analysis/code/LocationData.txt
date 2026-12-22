@@ -1,0 +1,15 @@
+#### class LocationData : InclusiveBase   (typedef 4356)
+  public string locationName;   // 0x20
+  public InteractionData enterInteraction;   // 0x28
+  public InteractionData exitInteraction;   // 0x30
+  public InteractionData[] locationInteractions;   // 0x38
+public void LocationData.Initialize(int id, string locationName, InteractionData enterInteraction, InteractionData exitInteraction, InteractionData[] locationInteractions)   // 0xce9180
+  this.id = id
+  this.locationName = locationName
+  this.enterInteraction = enterInteraction
+  this.exitInteraction = exitInteraction
+  this.locationInteractions = locationInteractions
+  return
+public void LocationData..ctor()   // 0xce91e8
+  this..ctor[ScriptableObject]()
+  return

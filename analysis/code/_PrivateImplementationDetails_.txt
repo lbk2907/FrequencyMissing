@@ -1,0 +1,7 @@
+#### class <PrivateImplementationDetails> : object   (typedef 4421)
+  internal static <PrivateImplementationDetails>.__StaticArrayInitTypeSize=2872 4304E7D43606F708FEA1E0E2AE47137D9AA7AE5CCD62B781E880D193CDF56FA7;   // 0x0
+  internal static <PrivateImplementationDetails>.__StaticArrayInitTypeSize=6935 E8AD9361C83FFEAADCE796F1361F5A269C5AD3716823AFD1AAC834F2F470F4BE;   // 0xb38
+
+#### class <PrivateImplementationDetails>.__StaticArrayInitTypeSize=2872 : ValueType   (typedef 4419)
+
+#### class <PrivateImplementationDetails>.__StaticArrayInitTypeSize=6935 : ValueType   (typedef 4420)

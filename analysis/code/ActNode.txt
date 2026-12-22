@@ -1,0 +1,36 @@
+#### class ActNode : FlowNode   (typedef 4359)
+  public ActLineBehaviour[] lines;   // 0x30
+  public int sequenceNr;   // 0x38
+public override InteractionFlowNode ActNode.GetFlowNodeData()   // 0xce9214
+  t1 = new ActLine[] (length this.lines.Length)
+  if (t1.Length < 1) goto Le934c
+  p1 = 0
+ Le92b0:
+  t2 = ScriptableObject.CreateInstance<ActLine>()
+  if (t2 == null) goto Le92d4
+  t3 = klass(t1)[0x40]
+  t4 = isinst(t2, klass(t1)[0x40])
+  if (t4 == 0) goto Le93ec
+ Le92d4:
+  t1[p1] = t2
+  t1[p1].Initialize(this.lines[p1].id, this.lines[p1].character, this.lines[p1].textID, this.lines[p1].audioID)
+  if ((p1 + 1) < t1.Length) { p1 = p1 + 1; p2 = p1; goto Le92b0 }
+ Le934c:
+  t5 = ScriptableObject.CreateInstance<InteractionActNode>()
+  t9 = this.nextNode
+  t10 = this.id
+  t11 = Object.op_Equality(this.nextNode, null)
+  if (!t11) goto Le93a0
+  p3 = -1
+  goto Le93ac
+ Le93a0:
+  p3 = this.nextNode.id
+ Le93ac:
+  t5.Initialize(t10, p3, t1, this.sequenceNr)
+  return t5
+ Le93ec:
+  t12 = throw_cast(t4)
+  t13 = fn_bf55c8(t12, 0)
+public void ActNode..ctor()   // 0xce93f8
+  this..ctor[MonoBehaviour]()
+  return

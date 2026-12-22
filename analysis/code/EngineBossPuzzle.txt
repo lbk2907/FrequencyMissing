@@ -1,0 +1,126 @@
+#### class EngineBossPuzzle : BaseBossPuzzle   (typedef 4252)
+  public int[] buttonSequence;   // 0x20
+  public string finishedConditionID;   // 0x28
+  public AudioBase startAudio;   // 0x30
+  public AudioBase[] hoverAudio;   // 0x38
+  public string[] successInteractions;   // 0x40
+  private int currentID;   // 0x48
+  private int numberOfFails;   // 0x4c
+  private bool isPlaying;   // 0x50
+private void EngineBossPuzzle.Awake()   // 0xcda444
+  t1 = this.GetComponentsInChildren<InteractableEngineInteraction>(false)
+  if (t1.Length < 1) return
+  p1 = 4
+  p2 = t1.Length
+ Lda4a0:
+  (t1[0x0 + p1*8]).Initialize(this, p1 - 4, this.hoverAudio[0x0 + p1*8])   // InteractableEngineInteraction
+  if (((p1 + 1) - 4) < t1.Length) { p1 = p1 + 1; p2 = t1.Length; goto Lda4a0 }
+  return
+public override Coroutine EngineBossPuzzle.Play()   // 0xcda500
+  t1 = this.PlayRoutine()
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator EngineBossPuzzle.PlayRoutine()   // starts its coroutine, 0xcda520
+public void EngineBossPuzzle.SetFinished(int choice)   // 0xcda5b4
+  this.currentID = choice
+  return
+public void EngineBossPuzzle..ctor()   // 0xcda5bc
+  this.finishedConditionID = "enginePuzzleDone"
+  this.currentID = -1
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class EngineBossPuzzle.<PlayRoutine>d__10 : object   (typedef 4251)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public EngineBossPuzzle <>4__this;   // 0x20
+  private int <tempSuspended>5__2;   // 0x28
+  private int <sequenceNumber>5__3;   // 0x2c
+private virtual bool EngineBossPuzzle.<PlayRoutine>d__10.MoveNext()   // 0xcda620
+  if (this.<>1__state <= 1) goto Lda720
+  if (this.<>1__state == 2) goto Lda7a0
+  if (this.<>1__state == 3) goto Lda904
+  if (this.<>1__state != 4) { p12 = 0; goto Ldaa88 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  InputManager.set_suspended(InputManager.mSuspended - 1)
+  t2 = this.<sequenceNumber>5__3 + 1
+  this.<sequenceNumber>5__3 = this.<sequenceNumber>5__3 + 1
+  p1 = t2
+  goto Lda77c
+ Lda720:
+  if (this.<>1__state == 0) goto Lda988
+  if (this.<>1__state != 1) { p12 = 0; goto Ldaa88 }
+  t3 = this.<>4__this
+  this.<>1__state = -1
+  this.<tempSuspended>5__2 = InputManager.mSuspended
+  InputManager.set_suspended(0)
+  this.<sequenceNumber>5__3 = 0
+  p1 = 0
+ Lda77c:
+  if (p1 >= t1.buttonSequence.Length) { p4 = p1; p5 = t1.buttonSequence.Length; goto Lda89c }
+  t1.currentID = -1
+  goto Lda87c
+ Lda7a0:
+  t4 = this.<>4__this
+  this.<>1__state = -1
+  if (t4.currentID < 0) goto Lda87c
+  if (t4.currentID != t4.buttonSequence[this.<sequenceNumber>5__3]) { p4 = this.<sequenceNumber>5__3; p5 = t4.buttonSequence.Length; goto Lda89c }
+  InputManager.set_suspended(InputManager.mSuspended + 1)
+  t5 = CodeNodeTargetManager.instance
+  t6 = &sp-24.ToString()   // Int32
+  t7 = t5.Play(t6, "BossPuzzle")
+  this.<>2__current = t7
+  p2 = &this.<>2__current
+  p3 = 3
+  goto Lda890
+ Lda87c:
+  this.<>2__current = null
+  p2 = &this.<>2__current
+  p3 = 2
+ Lda890:
+  this.<>1__state = p3
+  p12 = 1
+  goto Ldaa88
+ Lda89c:
+  if (p4 >= p5) goto Ldaa10
+  t8 = AnalyticsManager.get_Instance()
+  t9 = LocationManager.instance.levelName
+  t10 = (&this.<sequenceNumber>5__3).ToString()   // Int32
+  String.Concat(t9, "_EngineBossPuzzleFailed-", t10)
+  t1.numberOfFails = t1.numberOfFails + 1
+  goto Ldaa7c
+ Lda904:
+  t11 = this.<>4__this
+  this.<>1__state = -1
+  t12 = LocationManager.instance
+  t13 = LocationManager.instance.PlayInteraction(t11.successInteractions[this.<sequenceNumber>5__3], "", false, "", true)
+  this.<>2__current = t13
+  this.<>1__state = 4
+  p12 = 1
+  goto Ldaa88
+ Lda988:
+  t14 = this.<>4__this
+  this.<>1__state = -1
+  if (t14.isPlaying) goto Lda9e0
+  t14.isPlaying = true
+  t15 = AnalyticsManager.get_Instance()
+  String.Concat(LocationManager.instance.levelName, "_EngineBossPuzzle")
+ Lda9e0:
+  t16 = t14.startAudio
+  t17 = t14.startAudio.Play()   // virtual AudioBase
+  this.<>2__current = t17
+  this.<>1__state = 1
+  p12 = 1
+  goto Ldaa88
+ Ldaa10:
+  LocationManager.instance.SetCondition(t1.finishedConditionID, true)
+  t18 = AnalyticsManager.get_Instance()
+  String.Concat(LocationManager.instance.levelName, "_EngineBossPuzzle")
+  (&t1.numberOfFails).ToString()   // Int32
+  t1.numberOfFails = 0
+ Ldaa7c:
+  InputManager.set_suspended(this.<tempSuspended>5__2)
+  p12 = 0
+ Ldaa88:
+  return p12

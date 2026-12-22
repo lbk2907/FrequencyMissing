@@ -1,0 +1,157 @@
+#### class DialogButton : InteractableBase   (typedef 4331)
+  public Text[] textLabels;   // 0x20
+  public Image spriteRenderer;   // 0x28
+  public AudioBase onHoverAudioBase;   // 0x30
+  public AudioBase onLoseHoverAudioBase;   // 0x38
+  public float buttonIndex0Pitch;   // 0x40
+  public float buttonPitchDifference;   // 0x44
+  public float scale;   // 0x48
+  private int buttonIndex;   // 0x4c
+  private int choiceIndex;   // 0x50
+  private DialogManager dialogManager;   // 0x58
+  private string hoverAudioID;   // 0x60
+  private static DialogButton.UpdateButtonID onUpdateButtonID;   // 0x0
+public static void DialogButton.add_onUpdateButtonID(DialogButton.UpdateButtonID value)   // 0xce42ec
+  p1 = DialogButton.onUpdateButtonID
+ Le4344:
+  t1 = Delegate.Combine(p1, value)
+  if (t1 == null) goto Le436c
+  if (t1 != DialogButton.UpdateButtonID) goto Le439c
+ Le436c:
+  t2 = CompareExchange(statics, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Le4344 }
+  return
+ Le439c:
+public static void DialogButton.remove_onUpdateButtonID(DialogButton.UpdateButtonID value)   // 0xce43a4
+  p1 = DialogButton.onUpdateButtonID
+ Le43fc:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Le4424
+  if (t1 != DialogButton.UpdateButtonID) goto Le4454
+ Le4424:
+  t2 = CompareExchange(statics, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Le43fc }
+  return
+ Le4454:
+public void DialogButton.Initialize(int buttonIndex, DialogManager dialogManager)   // 0xce445c
+  t1 = Screen.get_width()
+  t2 = Screen.get_height()
+  t3 = this.GetComponent<BoxCollider2D>()
+  t4 = this.scale
+  t5 = t3.get_size()
+  t3.set_size(Vector2((((float)t1) / ((float)t2)) * t4, t5.y))
+  t6 = this.get_gameObject()
+  t6.SetActive(false)
+  this.dialogManager = dialogManager
+  this.buttonIndex = buttonIndex
+  t9 = this.onHoverAudioBase
+  t10 = Object.op_Inequality(this.onHoverAudioBase, null)
+  if (!t10) return
+  t11 = this.onHoverAudioBase
+  t12 = this.onHoverAudioBase.GetComponent<AudioSource>()
+  t14 = Object.op_Inequality(t12, null)
+  if (!t14) return
+  t15 = this.onHoverAudioBase
+  t16 = this.onHoverAudioBase.GetComponent<AudioSource>()
+  t17 = this.buttonIndex0Pitch + (this.buttonPitchDifference * ((float)buttonIndex))
+  t16.set_pitch(t17)
+  return
+  return
+public void DialogButton.SetUp(string buttonText, string audioID, int choiceIndex)   // 0xce4614
+  t1 = this.get_gameObject()
+  t1.SetActive(true)
+  if (this.textLabels.Length < 1) goto Le469c
+  p5 = 0
+  p7 = this.textLabels.Length
+ Le4668:
+  t2 = this.textLabels
+  this.textLabels[p5].set_text(buttonText)   // virtual Text
+  if ((p5 + 1) < t2.Length) { p5 = p5 + 1; p7 = t2.Length; goto Le4668 }
+ Le469c:
+  this.hoverAudioID = audioID
+  t3 = this.spriteRenderer
+  this.choiceIndex = choiceIndex
+  t3.set_color(Color(1f, 1f, 1f, 1f))   // virtual Graphic
+  return
+public void DialogButton.Remove()   // 0xce46f0
+  t1 = this.get_gameObject()
+  t1.SetActive(false)
+  this.hoverAudioID = ""
+  return
+public override void DialogButton.Trigger()   // 0xce475c
+  t1 = AudioManager.instance
+  t2 = AudioManager.instance.ContainsAudio(this.hoverAudioID)
+  if (!t2) goto Le47f4
+  AudioManager.instance.Stop(this.hoverAudioID)
+  this.StopCoroutine("HoverAudioDelay")
+ Le47f4:
+  if (DialogButton.onUpdateButtonID == null) goto Le4820
+  DialogButton.onUpdateButtonID.Invoke(-1)
+ Le4820:
+  this.dialogManager.DoDialogChoice(this.choiceIndex)
+  return
+public override bool DialogButton.GetHover()   // 0xce48b4
+  if (DialogButton.onUpdateButtonID == null) goto Le4930
+  DialogButton.onUpdateButtonID.Invoke(this.buttonIndex)
+ Le4930:
+  this.spriteRenderer.set_color(Color(0.5f, 0.5f, 0.5f, 1f))   // virtual Graphic
+  t1 = AudioManager.instance
+  t2 = this.hoverAudioID
+  t3 = AudioManager.instance.ContainsAudio(this.hoverAudioID)
+  if (!t3) goto Le499c
+  this.StartCoroutine("HoverAudioDelay")
+ Le499c:
+  t6 = this.onHoverAudioBase
+  t7 = Object.op_Inequality(this.onHoverAudioBase, null)
+  if (!t7) return t7
+  this.onHoverAudioBase.Play()   // virtual AudioBase
+  return t7
+private IEnumerator DialogButton.HoverAudioDelay()   // starts its coroutine, 0xce49f0
+public override bool DialogButton.LoseHover()   // 0xce4a84
+  if (DialogButton.onUpdateButtonID == null) goto Le4b08
+  DialogButton.onUpdateButtonID.Invoke(-1)
+ Le4b08:
+  t1 = AudioManager.instance
+  t2 = AudioManager.instance.ContainsAudio(this.hoverAudioID)
+  if (!t2) goto Le4b54
+  AudioManager.instance.Stop(this.hoverAudioID)
+  this.StopCoroutine("HoverAudioDelay")
+ Le4b54:
+  this.spriteRenderer.set_color(Color(1f, 1f, 1f, 1f))   // virtual Graphic
+  t5 = this.onLoseHoverAudioBase
+  t6 = Object.op_Inequality(this.onLoseHoverAudioBase, null)
+  if (!t6) return t6
+  this.onLoseHoverAudioBase.Play()   // virtual AudioBase
+  return t6
+public void DialogButton..ctor()   // 0xce4bd8
+  this.buttonIndex0Pitch = 0.8f
+  this.buttonPitchDifference = -0.1f
+  this.scale = 6.5e+02f
+  this.buttonIndex = -1
+  this.choiceIndex = -1
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class DialogButton.UpdateButtonID : MulticastDelegate   (typedef 4329)
+  delegate void (int buttonID)
+
+#### class DialogButton.<HoverAudioDelay>d__20 : object   (typedef 4330)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public DialogButton <>4__this;   // 0x20
+private virtual bool DialogButton.<HoverAudioDelay>d__20.MoveNext()   // 0xce4d28
+  if (this.<>1__state == 0) goto Le4da4
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  t1 = this.<>1__state
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  AudioManager.instance.Play(t2.hoverAudioID)
+  return (this.<>1__state == 0)
+ Le4da4:
+  t3 = this.<>1__state
+  this.<>1__state = -1
+  t4 = new WaitForSeconds
+  t4..ctor[WaitForSeconds](0.1f)
+  this.<>2__current = t4
+  this.<>1__state = 1
+  return (this.<>1__state == 0)

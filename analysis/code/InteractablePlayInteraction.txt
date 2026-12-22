@@ -1,0 +1,98 @@
+#### class InteractablePlayInteraction : InteractableInteractionBase   (typedef 4339)
+  public string interactionName;   // 0x58
+  public string characterName;   // 0x60
+  public bool setTransitionAudio;   // 0x68
+  public string transitionAudioID;   // 0x70
+  private bool controlledByTutorial;   // 0x78
+  private bool isSubscribed;   // 0x79
+  private string location;   // 0x80
+public void InteractablePlayInteraction.Initialize(string location)   // 0xce74a0
+  this.location = location
+  return
+private void InteractablePlayInteraction.Start()   // 0xce74a8
+  t1 = this.location
+  t2 = LocationManager.instance
+  t3 = String.Concat(this.location, "/", this.interactionName)
+  t4 = t2.InteractionHasConditions(t3)
+  if (!t4) return
+  this.isSubscribed = true
+  t5 = new LocationManager.UpdateInteractionState
+  t5..ctor[LocationManager.UpdateInteractionState](this, method:InteractablePlayInteraction.UpdateState)
+  LocationManager.add_onUpdateInteraction(t5)
+  this.UpdateState()
+  return
+  return
+private void InteractablePlayInteraction.OnDestroy()   // 0xce7728
+  if (!this.isSubscribed) return
+  this.isSubscribed = false
+  t1 = new LocationManager.UpdateInteractionState
+  t1..ctor[LocationManager.UpdateInteractionState](this, method:InteractablePlayInteraction.UpdateState)
+  LocationManager.remove_onUpdateInteraction(t1)
+  return
+  return
+public override void InteractablePlayInteraction.Trigger()   // 0xce77b8
+  LocationManager.instance.PlayInteraction(this.interactionName, this.characterName, this.setTransitionAudio, this.transitionAudioID, false)
+  t1 = LocationManager.instance.levelName
+  t2 = this.interactionName
+  t3 = String.Concat(LocationManager.instance.levelName, "_", this.interactionName)
+  t5 = SaveManager.GetBool(t3)
+  t6 = AnalyticsManager.get_Instance()
+  if (!t5) goto Le789c
+  if (t6 != null) goto Le78f0
+  goto Le791c
+ Le789c:
+  t7 = LocationManager.instance.levelName
+  t8 = this.interactionName
+  t9 = String.Concat(LocationManager.instance.levelName, "_", this.interactionName)
+  SaveManager.SetBool(t9, true, false)
+ Le78f0:
+  this.LoseHover()   // virtual InteractableInteractionBase
+  this.highlightSubscriber.SetAlpha(0f)
+  return
+private void InteractablePlayInteraction.UpdateState()   // 0xce75ac
+  t1 = this.location
+  t2 = LocationManager.instance
+  t3 = String.Concat(this.location, "/", this.interactionName)
+  t4 = t2.EvaluateInteraction(t3)
+  if (this.controlledByTutorial) goto Le7650
+  this.<interactableCircCollider>k__BackingField.set_enabled(t4)
+ Le7650:
+  if (this.interactableSprites.Length < 1) { p9 = p1; p10 = p2; p11 = p3; p12 = p4; p13 = p5; p14 = p6; goto Le7698 }
+  p7 = 0
+  p8 = this.interactableSprites.Length
+ Le766c:
+  t5 = this.interactableSprites
+  this.interactableSprites[p7].set_enabled(t4)   // Renderer
+  if ((p7 + 1) < t5.Length) { p7 = p7 + 1; p8 = t5.Length; goto Le766c }
+ Le7698:
+  if (this.interactableAudio.Length < 1) goto Le7704
+  p15 = p9
+  p16 = p10
+  p17 = p11
+  p18 = p12
+  p19 = p13
+  p20 = 0
+  p21 = p14
+  p22 = this.interactableAudio.Length
+ Le76b8:
+  if (!t4) goto Le76d0
+  if (this.interactableAudio[p20] != null) goto Le76e4
+  goto Le7720
+ Le76d0:
+  t6 = this.interactableAudio[p20]
+  t7 = this.interactableAudio
+  this.interactableAudio[p20].Stop()   // virtual AudioBase
+ Le76e4:
+  t8 = this.interactableAudio
+  this.interactableAudio[p20].set_enabled(t4)
+  if ((p20 + 1) < t8.Length) { p20 = p20 + 1; p22 = t8.Length; goto Le76b8 }
+ Le7704:
+  this.<interactableState>k__BackingField = t4
+  return
+public void InteractablePlayInteraction.SetColliderControlledByTutorial()   // 0xce7920
+  this.controlledByTutorial = true
+  return
+public void InteractablePlayInteraction..ctor()   // 0xce792c
+  this.highlightedRadiusFactor = 1.25f
+  this..ctor[MonoBehaviour]()
+  return

@@ -1,0 +1,451 @@
+#### class WorldTutorialBossPuzzle : BaseBossPuzzle   (typedef 4270)
+  public WorldTutorialInteractionAct[] tutorialInteractions;   // 0x20
+  public WorldTutorialInteractionAct failInteraction;   // 0x28
+  private bool isPlaying;   // 0x38
+  private bool finishedSequence;   // 0x39
+  private bool hoverState;   // 0x3a
+  private bool isPressed;   // 0x3b
+private void WorldTutorialBossPuzzle.Awake()   // 0xcdce80
+  t1 = new InputManager.UpdateInputState
+  t1..ctor[InputManager.UpdateInputState](this, method:WorldTutorialBossPuzzle.HandleonUpdateInputState)
+  InputManager.add_onUpdateInputState(t1)
+  return
+private void WorldTutorialBossPuzzle.OnDestroy()   // 0xcdd054
+  t1 = new InputManager.UpdateInputState
+  t1..ctor[InputManager.UpdateInputState](this, method:WorldTutorialBossPuzzle.HandleonUpdateInputState)
+  InputManager.remove_onUpdateInputState(t1)
+  return
+private void WorldTutorialBossPuzzle.HandleonUpdateInputState(bool pressed, Vector2 position)   // 0xcdd188
+  this.isPressed = pressed
+  return
+public override Coroutine WorldTutorialBossPuzzle.Play()   // 0xcdd190
+  t1 = this.PlayRoutine()
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator WorldTutorialBossPuzzle.PlayRoutine()   // starts its coroutine, 0xcdd1b0
+private IEnumerator WorldTutorialBossPuzzle.SectionOne()   // starts its coroutine, 0xcdd244
+private IEnumerator WorldTutorialBossPuzzle.SectionTwo()   // starts its coroutine, 0xcdd2d8
+private IEnumerator WorldTutorialBossPuzzle.SectionThree()   // starts its coroutine, 0xcdd36c
+private IEnumerator WorldTutorialBossPuzzle.SectionFail()   // starts its coroutine, 0xcdd400
+private IEnumerator WorldTutorialBossPuzzle.PlayAudio(WorldTutorialInteractionAct act)   // starts its coroutine, 0xcdd494
+public void WorldTutorialBossPuzzle.SetHoverState(bool state)   // 0xcdd54c
+  this.hoverState = state
+  return
+public void WorldTutorialBossPuzzle.SetFinished()   // 0xcdd554
+  this.finishedSequence = true
+  return
+public void WorldTutorialBossPuzzle..ctor()   // 0xcdd560
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class WorldTutorialBossPuzzle.<PlayAudio>d__15 : object   (typedef 4264)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public WorldTutorialBossPuzzle <>4__this;   // 0x20
+  public WorldTutorialInteractionAct act;   // 0x28
+  private float <delayTimer>5__2;   // 0x38
+  private int <i>5__3;   // 0x3c
+  private AudioBase <dialogAudio>5__4;   // 0x40
+  private float <length>5__5;   // 0x48
+  private float <timer>5__6;   // 0x4c
+private virtual bool WorldTutorialBossPuzzle.<PlayAudio>d__15.MoveNext()   // 0xcdd56c
+  if (this.<>1__state == 2) goto Ldd620
+  if (this.<>1__state == 1) goto Ldd610
+  if (this.<>1__state != 0) goto Ldd630
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  this.<i>5__3 = 0
+  t1.isPlaying = true
+  p2 = 0
+  goto Ldd72c
+ Ldd610:
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  if (t2 != null) goto Ldd6dc
+  goto Ldd7f0
+ Ldd620:
+  t3 = this.<>4__this
+  this.<>1__state = -1
+  if (t3 != null) goto Ldd75c
+  goto Ldd7f0
+ Ldd630:
+  p3 = 0
+  goto Ldd7d8
+ Ldd638:
+  if (!t1.isPlaying) { p1 = p2; goto Ldd724 }
+  t4 = AudioManager.instance
+  t5 = AudioManager.instance.GetAudio((this.act + ((p2 << 3)))[0x20])
+  this.<dialogAudio>5__4 = t5
+  DialogManager.instance.SetSubtitle((this.act + ((this.<i>5__3 << 3)))[0x20])
+  t6 = this.<dialogAudio>5__4.GetLength()   // virtual AudioBase
+  t7 = this.<dialogAudio>5__4
+  this.<length>5__5 = t6
+  this.<timer>5__6 = 0f
+  t7.Play()   // virtual AudioBase
+ Ldd6dc:
+  if (!t2.isPlaying) goto Ldd6f0
+  if (this.<timer>5__6 < this.<length>5__5) goto Ldd7b0
+ Ldd6f0:
+  DialogManager.instance.SetSubtitle("")
+  if (!t2.isPlaying) goto Ldd744
+  this.<dialogAudio>5__4 = null
+  p1 = this.<i>5__3
+ Ldd724:
+  this.<i>5__3 = p1 + 1
+  p2 = p1 + 1
+ Ldd72c:
+  if (p2 < this.act.loopDelay) goto Ldd638
+  goto Ldd758
+ Ldd744:
+  this.<dialogAudio>5__4.Stop()   // virtual AudioBase
+ Ldd758:
+  this.<delayTimer>5__2 = 0f
+ Ldd75c:
+  if (!t3.isPlaying) goto Ldd7a4
+  if (this.<delayTimer>5__2 !< this.act.loopDelay) goto Ldd7a4
+  t8 = this.act.loopDelay
+  t9 = this.<delayTimer>5__2
+  t10 = Time.get_deltaTime()
+  this.<>2__current = null
+  this.<delayTimer>5__2 = t9 + t10
+  this.<>1__state = 2
+  p3 = 1
+  goto Ldd7d8
+ Ldd7a4:
+  t3.isPlaying = false
+  p3 = 0
+  goto Ldd7d8
+ Ldd7b0:
+  t11 = this.<length>5__5
+  t12 = this.<timer>5__6
+  t13 = Time.get_deltaTime()
+  this.<>2__current = null
+  this.<timer>5__6 = t12 + t13
+  this.<>1__state = 1
+  p3 = 1
+ Ldd7d8:
+  return p3
+
+#### class WorldTutorialBossPuzzle.<PlayRoutine>d__10 : object   (typedef 4265)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public WorldTutorialBossPuzzle <>4__this;   // 0x20
+  private int <tempSuspended>5__2;   // 0x28
+private virtual bool WorldTutorialBossPuzzle.<PlayRoutine>d__10.MoveNext()   // 0xcdd9b4
+  if (this.<>1__state > 2) goto Ldda24
+  if (this.<>1__state == 0) goto Ldda4c
+  if (this.<>1__state == 1) goto Lddb28
+  if (this.<>1__state != 2) { p3 = 0; goto Lddc68 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  if (t1.isPressed) goto Lddb44
+  goto Lddb7c
+ Ldda24:
+  if (this.<>1__state == 3) goto Lddb18
+  if (this.<>1__state == 4) goto Lddbd8
+  if (this.<>1__state != 5) { p3 = 0; goto Lddc68 }
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  if (t2 != null) goto Lddadc
+  goto Lddc78
+ Ldda4c:
+  t3 = this.<>4__this
+  this.<>1__state = -1
+  t3.finishedSequence = false
+  this.<tempSuspended>5__2 = InputManager.mSuspended
+  InputManager.set_suspended(0)
+  InputManager.autoSkip = false
+  InputManager.unskippable = true
+ Lddadc:
+  if (t2.isPressed) goto Lddb3c
+  t4 = t2.SectionOne()
+  t5 = t2.StartCoroutine(t4)
+  this.<>2__current = t5
+  this.<>1__state = 1
+  p3 = 1
+  goto Lddc68
+ Lddb18:
+  t6 = this.<>4__this
+  this.<>1__state = -1
+  if (t6 != null) goto Lddb7c
+  goto Lddc78
+ Lddb28:
+  t7 = this.<>4__this
+  this.<>1__state = -1
+  if (!t7.isPressed) goto Lddb7c
+ Lddb3c:
+  if (!t2.hoverState) goto Lddc04
+ Lddb44:
+  if (!t1.hoverState) goto Lddb7c
+  t8 = t1.SectionThree()
+  t9 = t1.StartCoroutine(t8)
+  this.<>2__current = t9
+  p1 = &this.<>2__current
+  p2 = 3
+  goto Lddc60
+ Lddb7c:
+  if (!t1.finishedSequence) goto Lddbe4
+  t10 = this.<tempSuspended>5__2
+  InputManager.unskippable = false
+  InputManager.autoSkip = false
+  InputManager.set_suspended(t10)
+  p3 = 0
+  goto Lddc68
+ Lddbd8:
+  this.<>1__state = -1
+  goto Lddbec
+ Lddbe4:
+  if (!t1.isPressed) goto Lddc34
+ Lddbec:
+  this.<>2__current = null
+  p1 = &this.<>2__current
+  p2 = 5
+  goto Lddc60
+ Lddc04:
+  t11 = t2.SectionTwo()
+  t12 = t2.StartCoroutine(t11)
+  this.<>2__current = t12
+  p1 = &this.<>2__current
+  p2 = 2
+  goto Lddc60
+ Lddc34:
+  t13 = t1.SectionFail()
+  t14 = t1.StartCoroutine(t13)
+  this.<>2__current = t14
+  p1 = &this.<>2__current
+  p2 = 4
+ Lddc60:
+  this.<>1__state = p2
+  p3 = 1
+ Lddc68:
+  return p3
+
+#### class WorldTutorialBossPuzzle.<SectionFail>d__14 : object   (typedef 4266)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public WorldTutorialBossPuzzle <>4__this;   // 0x20
+private virtual bool WorldTutorialBossPuzzle.<SectionFail>d__14.MoveNext()   // 0xcddd1c
+  if (this.<>1__state == 2) goto Ldddb4
+  if (this.<>1__state == 1) goto Lddd84
+  if (this.<>1__state != 0) { p4 = 0; goto Ldddd8 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = Input.GetMouseButton(0)
+  if (t2) goto Lddd8c
+  t3 = t1.PlayAudio(WorldTutorialInteractionAct(t1.failInteraction.lines, t1.failInteraction.loopDelay))
+  t1.StartCoroutine(t3)
+  goto Lddd90
+ Lddd84:
+  t4 = this.<>4__this
+  this.<>1__state = -1
+ Lddd8c:
+ Lddd90:
+  if (!t1.isPlaying) goto Ldddbc
+  t5 = Input.GetMouseButton(0)
+  if (!t5) goto Ldddac
+  t1.isPlaying = false
+ Ldddac:
+  p1 = 1
+  goto Ldddc0
+ Ldddb4:
+  p2 = 0
+  p3 = -1
+  goto Ldddd4
+ Ldddbc:
+  p1 = 2
+ Ldddc0:
+  this.<>2__current = null
+  p2 = 1
+  p3 = p1
+ Ldddd4:
+  this.<>1__state = p3
+  p4 = p2
+ Ldddd8:
+  return p4
+
+#### class WorldTutorialBossPuzzle.<SectionOne>d__11 : object   (typedef 4267)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public WorldTutorialBossPuzzle <>4__this;   // 0x20
+  private bool <sectionDone>5__2;   // 0x28
+private virtual bool WorldTutorialBossPuzzle.<SectionOne>d__11.MoveNext()   // 0xcdde34
+  if (this.<>1__state > 1) goto Ldde6c
+  if (this.<>1__state == 0) goto Ldde7c
+  if (this.<>1__state != 1) { p4 = 0; goto Lddf30 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  goto Lddea0
+ Ldde6c:
+  if (this.<>1__state == 2) goto Lddf28
+  if (this.<>1__state != 3) { p4 = 0; goto Lddf30 }
+ Ldde7c:
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  this.<sectionDone>5__2 = false
+  t3 = Input.GetMouseButton(0)
+  if (!t3) goto Lddea8
+  this.<sectionDone>5__2 = true
+ Lddea0:
+  if (t1 != null) goto Ldded8
+  goto Lddf44
+ Lddea8:
+  t4 = t2.PlayAudio(WorldTutorialInteractionAct(t2.tutorialInteractions[0].lines, t2.tutorialInteractions[0].loopDelay))
+  t2.StartCoroutine(t4)
+ Ldded8:
+  if (!t1.isPlaying) goto Lddf04
+  if (this.<sectionDone>5__2) goto Lddf08
+  t5 = Input.GetMouseButton(0)
+  if (!t5) { p1 = 1; goto Lddf10 }
+  this.<sectionDone>5__2 = true
+  p1 = 1
+  goto Lddf10
+ Lddf04:
+  if (!this.<sectionDone>5__2) goto Lddf3c
+ Lddf08:
+  t1.isPlaying = false
+  p1 = 2
+ Lddf10:
+  this.<>2__current = null
+  p2 = 1
+  p3 = p1
+  goto Lddf2c
+ Lddf28:
+  p2 = 0
+  p3 = -1
+ Lddf2c:
+  this.<>1__state = p3
+  p4 = p2
+ Lddf30:
+  return p4
+ Lddf3c:
+  p1 = 3
+  goto Lddf10
+
+#### class WorldTutorialBossPuzzle.<SectionThree>d__13 : object   (typedef 4268)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public WorldTutorialBossPuzzle <>4__this;   // 0x20
+private virtual bool WorldTutorialBossPuzzle.<SectionThree>d__13.MoveNext()   // 0xcddf98
+  if (this.<>1__state > 2) goto Lddfd8
+  if (this.<>1__state == 0) goto Lddff8
+  if (this.<>1__state == 1) goto Lde080
+  if (this.<>1__state != 2) { p6 = 0; goto Lde0d0 }
+  p1 = 3
+  p2 = -1
+  goto Lde0b4
+ Lddfd8:
+  if (this.<>1__state == 3) goto Lddff8
+  if (this.<>1__state == 4) goto Lde0ac
+  if (this.<>1__state != 5) { p6 = 0; goto Lde0d0 }
+  p4 = 0
+  p5 = -1
+  goto Lde0cc
+ Lddff8:
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = Input.GetMouseButton(0)
+  if (!t2) goto Lde070
+  if (!t1.hoverState) goto Lde074
+  if (t1.finishedSequence) goto Lde074
+  t3 = Input.GetMouseButton(0)
+  if (!t3) goto Lde08c
+  if (!t1.hoverState) goto Lde08c
+  t4 = t1.PlayAudio(WorldTutorialInteractionAct(t1.tutorialInteractions[2].loopDelay, t1.tutorialInteractions[3].lines+0x4))
+  t1.StartCoroutine(t4)
+  goto Lde08c
+ Lde070:
+ Lde074:
+  t1.isPlaying = false
+  p3 = 4
+  goto Lde0b8
+ Lde080:
+  t5 = this.<>4__this
+  this.<>1__state = -1
+ Lde08c:
+  if (!t1.isPlaying) goto Lde0a4
+  if (!t1.hoverState) goto Lde0a4
+  if (!t1.finishedSequence) goto Lde0dc
+ Lde0a4:
+  p3 = 2
+  goto Lde0b8
+ Lde0ac:
+  p1 = 5
+  p2 = -1
+ Lde0b4:
+  this.<>1__state = -1
+  p3 = p1
+ Lde0b8:
+  this.<>2__current = null
+  p4 = 1
+  p5 = p3
+ Lde0cc:
+  this.<>1__state = p5
+  p6 = p4
+ Lde0d0:
+  return p6
+ Lde0dc:
+  p3 = 1
+  goto Lde0b8
+
+#### class WorldTutorialBossPuzzle.<SectionTwo>d__12 : object   (typedef 4269)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public WorldTutorialBossPuzzle <>4__this;   // 0x20
+  private bool <sectionDone>5__2;   // 0x28
+private virtual bool WorldTutorialBossPuzzle.<SectionTwo>d__12.MoveNext()   // 0xcde138
+  if (this.<>1__state > 1) goto Lde170
+  if (this.<>1__state == 0) goto Lde188
+  if (this.<>1__state != 1) { p4 = 0; goto Lde26c }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  goto Lde208
+ Lde170:
+  if (this.<>1__state == 2) goto Lde198
+  if (this.<>1__state != 3) { p4 = 0; goto Lde26c }
+  p2 = 0
+  p3 = -1
+  goto Lde268
+ Lde188:
+  t2 = this.<>4__this
+  this.<sectionDone>5__2 = false
+  this.<>1__state = -1
+  goto Lde1a8
+ Lde198:
+  t3 = this.<>4__this
+  t4 = this.<sectionDone>5__2
+  this.<>1__state = -1
+  if (t4) goto Lde248
+ Lde1a8:
+  t5 = Input.GetMouseButton(0)
+  if (!t5) goto Lde248
+  t6 = Input.GetMouseButton(0)
+  if (!t6) goto Lde208
+  if (t2.hoverState) goto Lde20c
+  t7 = t2.PlayAudio(WorldTutorialInteractionAct(t2.tutorialInteractions[1].lines+0x4, t2.tutorialInteractions[2].lines))
+  t2.StartCoroutine(t7)
+  goto Lde20c
+ Lde208:
+ Lde20c:
+  if (!t2.isPlaying) goto Lde240
+  if (this.<sectionDone>5__2) goto Lde240
+  t8 = Input.GetMouseButton(0)
+  if (!t8) goto Lde240
+  if (!t2.hoverState) { p1 = 1; goto Lde254 }
+  this.<sectionDone>5__2 = true
+  p1 = 1
+  goto Lde254
+ Lde240:
+  p1 = 2
+  goto Lde254
+ Lde248:
+  t3.isPlaying = false
+  p1 = 3
+ Lde254:
+  this.<>2__current = null
+  p2 = 1
+  p3 = p1
+ Lde268:
+  this.<>1__state = p3
+  p4 = p2
+ Lde26c:
+  return p4

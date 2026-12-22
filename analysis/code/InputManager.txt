@@ -1,0 +1,492 @@
+#### class InputManager : MonoBehaviour   (typedef 4336)
+  public AudioBase pressAudio;   // 0x20
+  public AudioBase releaseAudio;   // 0x28
+  public AudioBase clickAudio;   // 0x30
+  public AudioBase hoverAudio;   // 0x38
+  public AudioBase loseHoverAudio;   // 0x40
+  public AudioBase suspendedAudio;   // 0x48
+  public LayerMask layerMask;   // 0x50
+  public Transform cursor;   // 0x58
+  public Camera defaultCamera;   // 0x60
+  public Canvas dialogCamera;   // 0x68
+  public float touchDownSuspendedModifier;   // 0x70
+  public float suspendedDistanceThreshold;   // 0x74
+  public float maxSuspendedVolume;   // 0x78
+  public float suspensionFalloffSpeed;   // 0x7c
+  private int currentTouchID;   // 0x80
+  private InteractableBase currentInteractable;   // 0x88
+  private InteractableBase lastInteractable;   // 0x90
+  private bool touchDown;   // 0x98
+  private bool touchUp;   // 0x99
+  private bool touch;   // 0x9a
+  private bool suppressTouchUp;   // 0x9b
+  private float touchDownFail;   // 0x9c
+  private Vector2 currentPosition;   // 0xa0
+  private Vector2 lastPosition;   // 0xa8
+  private Vector2[] failLastPos;   // 0xb0
+  private static int mSuspended;   // 0x0
+  private static bool skippableSetting;   // 0x4
+  private static bool groupSkipSetting;   // 0x5
+  private static bool firstTimeUnskippableSetting;   // 0x6
+  private static bool unskippable;   // 0x7
+  private static bool <isInDialog>k__BackingField;   // 0x8
+  private static bool forceSkip;   // 0x9
+  private static bool autoSkip;   // 0xa
+  private static InputManager.UpdateInputState onUpdateInputState;   // 0x10
+  private static InputManager.UpdateInputState onUpdatePixelInputState;   // 0x18
+  private static InputManager.UpdateSuspensionState onUpdateSuspensionState;   // 0x20
+  public static InputManager instance;   // 0x28
+public bool InputManager.get_isTouching()   // 0xce5c08
+  return this.touch
+public static int InputManager.get_suspended()   // 0xce5c10
+  return InputManager.mSuspended
+public static void InputManager.set_suspended(int value)   // 0xcdacfc
+  t1 = InputManager.mSuspended
+  InputManager.mSuspended = value
+  if (t1 == 0) goto Ldad84
+  if (value > 0) return
+  if (InputManager.onUpdateSuspensionState == null) { p1 = statics; goto Ldad70 }
+  InputManager.onUpdateSuspensionState.Invoke(false)
+  p1 = statics
+ Ldad70:
+  InputManager.instance.SuspensionBreak()
+  return
+ Ldad84:
+  if (value < 1) return
+  if (InputManager.onUpdateSuspensionState == null) { p2 = statics; goto Ldadb0 }
+  InputManager.onUpdateSuspensionState.Invoke(true)
+  p2 = statics
+ Ldadb0:
+  InputManager.instance.SuspensionInitiate()
+  return
+  return
+public static bool InputManager.get_isInDialog()   // 0xce5db0
+  return InputManager.<isInDialog>k__BackingField
+private static void InputManager.set_isInDialog(bool value)   // 0xce5df8
+  InputManager.<isInDialog>k__BackingField = value
+  return
+public static void InputManager.add_onUpdateInputState(InputManager.UpdateInputState value)   // 0xcdcf98
+  p1 = InputManager.onUpdateInputState
+ Ldcff0:
+  t1 = Delegate.Combine(p1, value)
+  if (t1 == null) goto Ldd018
+  if (t1 != InputManager.UpdateInputState) goto Ldd04c
+ Ldd018:
+  t2 = CompareExchange(&statics.m_CachedPtr, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Ldcff0 }
+  return
+ Ldd04c:
+public static void InputManager.remove_onUpdateInputState(InputManager.UpdateInputState value)   // 0xcdd0cc
+  p1 = InputManager.onUpdateInputState
+ Ldd124:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Ldd14c
+  if (t1 != InputManager.UpdateInputState) goto Ldd180
+ Ldd14c:
+  t2 = CompareExchange(&statics.m_CachedPtr, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Ldd124 }
+  return
+ Ldd180:
+public static void InputManager.add_onUpdatePixelInputState(InputManager.UpdateInputState value)   // 0xce5e48
+  p1 = InputManager.onUpdatePixelInputState
+ Le5ea0:
+  t1 = Delegate.Combine(p1, value)
+  if (t1 == null) goto Le5ec8
+  if (t1 != InputManager.UpdateInputState) goto Le5efc
+ Le5ec8:
+  t2 = CompareExchange(&statics.m_CancellationTokenSource, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Le5ea0 }
+  return
+ Le5efc:
+public static void InputManager.remove_onUpdatePixelInputState(InputManager.UpdateInputState value)   // 0xce5f04
+  p1 = InputManager.onUpdatePixelInputState
+ Le5f5c:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Le5f84
+  if (t1 != InputManager.UpdateInputState) goto Le5fb8
+ Le5f84:
+  t2 = CompareExchange(&statics.m_CancellationTokenSource, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Le5f5c }
+  return
+ Le5fb8:
+public static void InputManager.add_onUpdateSuspensionState(InputManager.UpdateSuspensionState value)   // 0xce5fc0
+  t1 = fn_1b34304(value)
+  return
+public static void InputManager.remove_onUpdateSuspensionState(InputManager.UpdateSuspensionState value)   // 0xce607c
+  p1 = InputManager.onUpdateSuspensionState
+ Le60d4:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Le60fc
+  if (t1 != InputManager.UpdateSuspensionState) goto Le6130
+ Le60fc:
+  t2 = CompareExchange(&statics.pressAudio, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Le60d4 }
+  return
+ Le6130:
+private void InputManager.Awake()   // 0xce6138
+  t3 = InputManager.instance
+  t4 = Object.op_Inequality(InputManager.instance, null)
+  if (!t4) goto Le6214
+  t5 = this.get_gameObject()
+  Object.Destroy(t5)
+  return
+ Le6214:
+  InputManager.instance = this
+  InputManager.mSuspended = 0
+  t7 = Resources.Load<AdventureSettings>("AdventureSettings")
+  InputManager.skippableSetting = t7.canSkip
+  InputManager.groupSkipSetting = t7.groupSkip<1 bytes from 0>
+  InputManager.firstTimeUnskippableSetting = t7.groupSkip<1 bytes from 1>
+  Application.set_targetFrameRate(60)
+  t9 = Screen.get_height()
+  this.suspendedDistanceThreshold = this.suspendedDistanceThreshold * ((float)t9)
+  return
+private void InputManager.OnDestroy()   // 0xce62bc
+  t3 = InputManager.instance
+  t4 = Object.op_Inequality(InputManager.instance, this)
+  if (!t4) goto Le6348
+  return
+ Le6348:
+  InputManager.instance = null
+  return
+private void InputManager.Update()   // 0xce6368
+  t1 = this.CalculateInput(false)
+  this.currentPosition.x = t1.x
+  this.currentPosition.y = t1.y
+  this.HandleInput()
+  t2 = this.suspendedAudio.GetVolume()   // virtual AudioBase
+  t3 = this.suspensionFalloffSpeed
+  t4 = this.touchDownFail
+  t5 = Time.get_deltaTime()
+  t6 = ((Abs(0f - (t2 + t4))) !<= (t3 * t5) ? (t2 + t4) + (((0f - (t2 + t4)) !>= 0f ? -(t3 * t5) : t3 * t5)) : 0f)
+  t7 = (t6 < 0f ? 0f : (t6 > this.maxSuspendedVolume ? this.maxSuspendedVolume : t6))
+  this.suspendedAudio.SetVolume(t7)   // virtual AudioBase
+  this.lastInteractable = this.currentInteractable
+  this.touchDown = false
+  this.touchUp = false
+  this.suppressTouchUp = false
+  this.touchDownFail = 0f
+  return
+private void InputManager.SuspensionInitiate()   // 0xce5c58
+  this.suppressTouchUp = true
+  t1 = Input.get_touches()
+  if (t1.Length < 1) return
+  p1 = &t1+0x20
+  p2 = 0
+  p3 = t1.Length
+ Le5cb0:
+  sp-90 = copy of p1 (68 bytes)
+  t2 = this.failLastPos
+  t3 = &sp-90.get_fingerId()   // Touch
+  t4 = &sp-90.get_position()   // Touch
+  t2[t3].x = t4.x
+  t2[t3].y = t4.y
+  if ((p2 + 1) < t1.Length) { p1 = p1 + 68; p2 = p2 + 1; p3 = t1.Length; goto Le5cb0 }
+  return
+private void InputManager.SuspensionBreak()   // 0xce5d34
+  InputManager.autoSkip = false
+  t1 = this.CalculateInput(true)
+  this.currentPosition.x = t1.x
+  this.currentPosition.y = t1.y
+  this.HandleInput()
+  this.lastInteractable = this.currentInteractable
+  this.touchDown = false
+  this.touchUp = false
+  this.suppressTouchUp = false
+  this.touchDownFail = 0f
+  return
+private void InputManager.HandleInput()   // 0xce68d4
+  if (!this.touch) goto Le69a4
+  if (!InputManager.<isInDialog>k__BackingField) goto Le69bc
+  p1 = (0,0,0,0)
+  p2 = this.currentPosition.x
+  p3 = this.currentPosition.y
+  goto Le69e0
+ Le69a4:
+  p12 = Vector3.zeroVector.x
+  p13 = Vector3.zeroVector.y
+  goto Le6bc0
+ Le69bc:
+  t1 = this.currentPosition.x
+  t2 = this.currentPosition.y
+  t3 = this.defaultCamera.ScreenToWorldPoint(Vector3(this.currentPosition.x, this.currentPosition.y, 0f))
+  p1 = t3.z
+  p2 = t3.x
+  p3 = t3.y
+ Le69e0:
+  t6 = this.cursor
+  t7 = Object.op_Inequality(this.cursor, null)
+  if (!t7) goto Le6a24
+  this.cursor.set_position(Vector3(p2, p3, p1))
+ Le6a24:
+  t8 = this.layerMask.m_Mask
+  t9 = LayerMask.op_Implicit(this.layerMask.m_Mask)
+  t11 = Physics2D.OverlapPoint(Vector2(p2, p3), t9)
+  t13 = Object.op_Inequality(t11, null)
+  if (!t13) goto Le6ab8
+  t14 = t11.GetComponent<InteractableBase>()
+  this.currentInteractable = t14
+  p6 = t14
+  goto Le6ac4
+ Le6ab8:
+  this.currentInteractable = null
+  p6 = null
+ Le6ac4:
+  t18 = this.currentInteractable
+  t19 = this.lastInteractable
+  t20 = Object.op_Inequality(this.currentInteractable, this.lastInteractable)
+  if (!t20) { p12 = p2; p13 = p3; goto Le6bc0 }
+  t23 = this.lastInteractable
+  t24 = Object.op_Inequality(this.lastInteractable, null)
+  if (!t24) goto Le6b6c
+  t25 = this.lastInteractable
+  t26 = this.lastInteractable.LoseHover()   // virtual InteractableBase
+  if (t26) goto Le6b6c
+  t29 = this.currentInteractable
+  t30 = Object.op_Equality(this.currentInteractable, null)
+  if (!t30) goto Le6b6c
+  this.loseHoverAudio.Play()   // virtual AudioBase
+ Le6b6c:
+  t33 = this.currentInteractable
+  t34 = Object.op_Inequality(this.currentInteractable, null)
+  if (!t34) { p12 = p2; p13 = p3; goto Le6bc0 }
+  t35 = this.currentInteractable
+  t36 = this.currentInteractable.GetHover()   // virtual InteractableBase
+  if (t36) { p12 = p2; p13 = p3; goto Le6bc0 }
+  this.hoverAudio.Play()   // virtual AudioBase
+  p12 = p2
+  p13 = p3
+ Le6bc0:
+  if (InputManager.onUpdateInputState == null) { p17 = p10; p18 = p11; p19 = p14; p20 = p15; p21 = p16; p22 = statics; goto Le6bf4 }
+  t37 = this.touch
+  InputManager.onUpdateInputState.Invoke(this.touch, Vector2(p12, p13))
+  p22 = statics
+ Le6bf4:
+  if (InputManager.onUpdatePixelInputState == null) { p23 = p19; p24 = p20; goto Le6c14 }
+  t38 = this.touch
+  InputManager.onUpdatePixelInputState.Invoke(this.touch, this.currentPosition)
+ Le6c14:
+  if (!this.touchDown) { p25 = p23; p26 = p24; goto Le6c58 }
+  t41 = this.currentInteractable
+  t42 = Object.op_Equality(this.currentInteractable, null)
+  if (!t42) goto Le6c58
+  this.pressAudio.Play()   // virtual AudioBase
+ Le6c58:
+  if (!this.touchUp) return
+  t45 = this.currentInteractable
+  t46 = Object.op_Inequality(this.currentInteractable, null)
+  if (!t46) goto Le6cd0
+  this.clickAudio.Play()   // virtual AudioBase
+  this.currentInteractable.Trigger()   // virtual InteractableBase
+  goto Le6d20
+  return
+ Le6cd0:
+  if (this.suppressTouchUp) goto Le6d20
+  t47 = AnalyticsManager.get_Instance()
+  this.releaseAudio.Play()   // virtual AudioBase
+ Le6d20:
+  this.currentInteractable = null
+  return
+private Vector2 InputManager.CalculateInput(bool fromSuspensionRemoval)   // 0xce6438
+  this.touch = false
+  t1 = Vector2.zeroVector.x
+  t2 = Vector2.zeroVector.y
+  this.lastPosition = this.currentPosition
+  t3 = Input.get_touches()
+  if (t3.Length < 1) { p15 = t1; p16 = t2; goto Le6894 }
+  p1 = t1
+  p2 = t2
+  p3 = &t3+0x20
+  p4 = 0
+  p5 = 0
+  p6 = t3.Length
+ Le6500:
+  sp-f0 = copy of p3 (68 bytes)
+  t4 = &sp-f0.get_phase()   // Touch
+  if (t4 != 0) goto Le657c
+  if (this.currentTouchID < 0) goto Le65c0
+ Le6530:
+  this.touchDownFail = this.touchDownFail + 1f
+  t5 = AnalyticsManager.get_Instance()
+  t6 = this.failLastPos
+  t7 = &sp-f0.get_fingerId()   // Touch
+  t8 = &sp-f0.get_position()   // Touch
+  t6[t7].x = t8.x
+  t6[t7].y = t8.y
+ Le657c:
+  if (!(p5 | (fromSuspensionRemoval ^ 1))) goto Le658c
+  p7 = 0
+  p8 = p5
+  goto Le6614
+ Le658c:
+  t9 = &sp-f0.get_phase()   // Touch
+  if (t9 == TouchPhase.Canceled) goto Le65b4
+  t10 = &sp-f0.get_phase()   // Touch
+  if (t10 != TouchPhase.Ended) goto Le65f8
+ Le65b4:
+  p7 = 0
+  p8 = 0
+  goto Le6614
+ Le65c0:
+  if (!InputManager.<isInDialog>k__BackingField) goto Le6858
+ Le65f8:
+  this.touchDown = true
+  t11 = &sp-f0.get_fingerId()   // Touch
+  this.currentTouchID = t11
+  p7 = 1
+  p8 = 1
+ Le6614:
+  t12 = &sp-f0.get_fingerId()   // Touch
+  if (t12 != this.currentTouchID) goto Le666c
+  t13 = &sp-f0.get_phase()   // Touch
+  if (t13 == TouchPhase.Canceled) goto Le6654
+  t14 = &sp-f0.get_phase()   // Touch
+  if (t14 != TouchPhase.Ended) goto Le67a8
+ Le6654:
+  this.touchUp = true
+  this.currentTouchID = -1
+  this.lastPosition.x = p1
+  this.lastPosition.y = p2
+  if (p7 != 0) { p10 = p1; p11 = p2; goto Le683c }
+  p12 = p1
+  p13 = p2
+  goto Le6840
+ Le666c:
+  t15 = this.failLastPos
+  t16 = &sp-f0.get_fingerId()   // Touch
+  t17 = t15[t16].x
+  t18 = t15[t16].y
+  t19 = &sp-f0.get_position()   // Touch
+  t21 = &sp-f0.get_phase()   // Touch
+  if (t21 == TouchPhase.Canceled) goto Le66fc
+  t22 = &sp-f0.get_phase()   // Touch
+  if (t22 == TouchPhase.Ended) goto Le66fc
+  t23 = AnalyticsManager.get_Instance()
+ Le66fc:
+  t24 = &sp-f0.get_phase()   // Touch
+  if (t24 == TouchPhase.Canceled) { p12 = p1; p13 = p2; goto Le6840 }
+  t25 = &sp-f0.get_phase()   // Touch
+  if (t25 == TouchPhase.Ended) { p12 = p1; p13 = p2; goto Le6840 }
+  t26 = ((t17 - t19.x) * (t17 - t19.x)) + ((t18 - t19.y) * (t18 - t19.y))
+  if (Sqrt(t26) !> this.suspendedDistanceThreshold) { p12 = p1; p13 = p2; goto Le6840 }
+  t27 = this.failLastPos
+  t28 = &sp-f0.get_fingerId()   // Touch
+  t29 = &sp-f0.get_position()   // Touch
+  t27[t28].x = t29.x
+  t27[t28].y = t29.y
+  t30 = this.touchDownFail
+  t31 = this.suspendedDistanceThreshold
+  t32 = this.touchDownSuspendedModifier
+  t33 = Time.get_deltaTime()
+  this.touchDownFail = t30 + (((Sqrt(t26) - t31) * t32) * t33)
+  p12 = p1
+  p13 = p2
+  goto Le6840
+ Le67a8:
+  if (InputManager.<isInDialog>k__BackingField) goto Le6820
+  p9 = statics
+  if (this.suspendedDistanceThreshold < ((float)InputManager.mSuspended)) goto Le6654
+ Le6820:
+  t34 = &sp-f0.get_position()   // Touch
+  this.touch = true
+  if (p7 == 0) { p12 = t34.x; p13 = t34.y; goto Le6840 }
+  p10 = t34.x
+  p11 = t34.y
+ Le683c:
+  this.lastPosition.x = p10
+  this.lastPosition.y = p11
+  p12 = p10
+  p13 = p11
+ Le6840:
+  if ((p4 + 1) < t3.Length) { p1 = p12; p2 = p13; p3 = p3 + 68; p4 = p4 + 1; p5 = p8; p6 = t3.Length; goto Le6500 }
+  p15 = p12
+  p16 = p13
+  goto Le6894
+ Le6858:
+  p14 = statics
+  if (InputManager.mSuspended >= 1) goto Le6530
+  goto Le65f8
+ Le6894:
+  return Vector2(p15, p16)
+private void InputManager.ResetInput()   // 0xce6d48
+  this.lastInteractable = this.currentInteractable
+  this.touchDown = false
+  this.touchUp = false
+  this.suppressTouchUp = false
+  this.touchDownFail = 0f
+  return
+public static void InputManager.SetDialogState(bool state)   // 0xce6d60
+  if (InputManager.onUpdateSuspensionState == null) goto Le6dbc
+  InputManager.onUpdateSuspensionState.Invoke(1 &~ state)
+ Le6dbc:
+  InputManager.<isInDialog>k__BackingField = state
+  if (!state) return
+  InputManager.instance.SuspensionBreak()
+  return
+  return
+public static bool InputManager.GetSkipInput(bool actlineUnseen)   // 0xce1a90
+  if (!InputManager.forceSkip) goto Le1af8
+  InputManager.forceSkip = false
+ Le1af0:
+  p1 = 1
+  goto Le1b1c
+ Le1af8:
+  if (!InputManager.firstTimeUnskippableSetting) goto Le1b10
+  if (!actlineUnseen) goto Le1b10
+  InputManager.autoSkip = false
+  p1 = 0
+  goto Le1b1c
+ Le1b10:
+  if (!InputManager.unskippable) goto Le1b34
+ Le1b18:
+  p1 = 0
+ Le1b1c:
+  return p1
+ Le1b34:
+  if (InputManager.autoSkip) goto Le1af0
+  if (!InputManager.skippableSetting) goto Le1b18
+  t1 = Input.get_touchCount()
+  if (t1 != 3) goto Le1b18
+  t2 = Input.get_touches()
+  if (t2.Length < 1) goto Le1b18
+  p2 = &t2+0x20
+  p3 = 0
+  p4 = 0
+  p5 = t2.Length
+ Le1b80:
+  sp-80 = copy of p2 (68 bytes)
+  t3 = &sp-80.get_phase()   // Touch
+  if (t3 != 0) { p6 = p3; goto Le1bc0 }
+  if (!InputManager.groupSkipSetting) { p6 = 1; goto Le1bc0 }
+  InputManager.autoSkip = true
+  p6 = 1
+ Le1bc0:
+  if ((p4 + 1) < t2.Length) { p2 = p2 + 68; p3 = p6; p4 = p4 + 1; p5 = t2.Length; goto Le1b80 }
+  p1 = p6
+  goto Le1b1c
+public static void InputManager.ForceSkipInput()   // 0xcdf048
+  InputManager.forceSkip = true
+  return
+public Vector2 InputManager.GetTouchDelta()   // 0xcdbea0
+  return Vector2(this.currentPosition - this.lastPosition, this.currentPosition - this.lastPosition)
+public void InputManager.SetUnskippable(bool value)   // 0xcddc7c
+  InputManager.unskippable = value
+  InputManager.autoSkip = false
+  return
+public void InputManager..ctor()   // 0xce6e14
+  this.touchDownSuspendedModifier = 0.2f
+  this.maxSuspendedVolume = 0.1f
+  this.suspensionFalloffSpeed = 0.3f
+  this.currentTouchID = -1
+  this.currentPosition = Vector2.zeroVector.x
+  this.lastPosition = Vector2.zeroVector.x
+  t1 = new Vector2[] (length 12)
+  this.failLastPos = t1
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class InputManager.UpdateInputState : MulticastDelegate   (typedef 4334)
+  delegate void (bool pressed, Vector2 position)
+
+#### class InputManager.UpdateSuspensionState : MulticastDelegate   (typedef 4335)
+  delegate void (bool state)

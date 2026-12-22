@@ -1,0 +1,7 @@
+#### class ActLineBehaviour : BaseBehaviour   (typedef 4366)
+  public string character;   // 0x28
+  public string textID;   // 0x30
+  public string audioID;   // 0x38
+public void ActLineBehaviour..ctor()   // 0xce9eec
+  this..ctor[MonoBehaviour]()
+  return

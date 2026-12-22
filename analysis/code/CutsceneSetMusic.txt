@@ -1,0 +1,12 @@
+#### class CutsceneSetMusic : CutsceneBase   (typedef 4300)
+  public string targetSettings;   // 0x28
+public override void CutsceneSetMusic.Initialize()   // 0xce091c
+  this.<length>k__BackingField = 1f
+  return
+public override void CutsceneSetMusic.Play()   // 0xce0928
+  t1 = MusicManager.get_Instance()
+  t1.SetMusicSettings(this.targetSettings)
+  return
+public void CutsceneSetMusic..ctor()   // 0xce0950
+  this..ctor[MonoBehaviour]()
+  return

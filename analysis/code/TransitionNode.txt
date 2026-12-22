@@ -1,0 +1,21 @@
+#### class TransitionNode : FlowNode   (typedef 4370)
+  public string targetLocation;   // 0x30
+public override InteractionFlowNode TransitionNode.GetFlowNodeData()   // 0xce9f74
+  t1 = ScriptableObject.CreateInstance<InteractionTransitionNode>()
+  t5 = this.nextNode
+  t6 = this.id
+  t7 = Object.op_Equality(this.nextNode, null)
+  if (!t7) goto Lea004
+  p1 = -1
+  goto Lea010
+ Lea004:
+  p1 = this.nextNode.id
+ Lea010:
+  t8 = this.targetLocation
+  t1.id = t6
+  t1.nextNode = p1
+  t1.targetLocation = t8
+  return t1
+public void TransitionNode..ctor()   // 0xcea040
+  this..ctor[MonoBehaviour]()
+  return

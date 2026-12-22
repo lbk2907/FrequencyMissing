@@ -1,0 +1,27 @@
+#### class ListernerPositionPoke : MonoBehaviour   (typedef 4231)
+  public Transform listener;   // 0x20
+  private Vector3 startPos;   // 0x28
+private void ListernerPositionPoke.Awake()   // 0xcd6464
+  this.startPos = 0
+  this.startPos.z = -6f
+  return
+private void ListernerPositionPoke.Update()   // 0xcd6474
+  t1 = Input.GetButton("Fire1")
+  if (!t1) goto Ld6518
+  t2 = this.listener
+  t3 = this.GetComponent<Camera>()
+  t4 = Input.get_mousePosition()
+  t5 = Input.get_mousePosition()
+  t6 = t3.ScreenToWorldPoint(Vector3(t4.x, t5.y, 1e+01f))
+  if (t2 != null) { p1 = t6.x; p2 = t6.y; p3 = t6.z; goto Ld6524 }
+  goto Ld653c
+ Ld6518:
+  p1 = this.startPos.x
+  p2 = this.startPos.y
+  p3 = this.startPos.z
+ Ld6524:
+  t2.set_position(Vector3(p1, p2, p3))
+  return
+public void ListernerPositionPoke..ctor()   // 0xcd6540
+  this..ctor[MonoBehaviour]()
+  return

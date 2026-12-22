@@ -1,0 +1,8 @@
+#### class LoadNextScene : MonoBehaviour   (typedef 4379)
+private void LoadNextScene.Awake()   // 0xceb4a4
+  t2 = Application.get_loadedLevel()
+  Application.LoadLevel(t2 + 1)
+  return
+public void LoadNextScene..ctor()   // 0xceb500
+  this..ctor[MonoBehaviour]()
+  return

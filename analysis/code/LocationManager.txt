@@ -1,0 +1,904 @@
+#### class LocationManager : MonoBehaviour   (typedef 4392)
+  public bool autoRun;   // 0x20
+  public string levelName;   // 0x28
+  public DataContainer dataContainer;   // 0x30
+  public string startLocation;   // 0x38
+  public Transform mainCameraTransform;   // 0x40
+  public Image fadeRenderer;   // 0x48
+  public string overrideString;   // 0x50
+  public LocationManager.OverrideSaveData[] overrideSaveData;   // 0x58
+  private string transitionAudioID;   // 0x60
+  private LocationData currentLocation;   // 0x68
+  private CharacterManager characterManager;   // 0x70
+  private bool canSave;   // 0x78
+  private string <language>k__BackingField;   // 0x80
+  private Dictionary<string,LocationBehaviour> locationDictionary;   // 0x88
+  private Dictionary<string,LocationData> locationData;   // 0x90
+  private Dictionary<string,InteractionData> interactionData;   // 0x98
+  private Dictionary<int,InteractionFlowNode> nodeDictionary;   // 0xa0
+  public static LocationManager instance;   // 0x0
+  private static LocationManager.UpdateInteractionState onUpdateInteraction;   // 0x8
+  private static LocationManager.UpdateConditionState onUpdateCondition;   // 0x10
+  private static LocationManager.UpdateNodeID onUpdateNodeID;   // 0x18
+public string LocationManager.get_language()   // 0xcebc60
+  return this.<language>k__BackingField
+private void LocationManager.set_language(string value)   // 0xcebc68
+  this.<language>k__BackingField = value
+  return
+public static void LocationManager.add_onUpdateInteraction(LocationManager.UpdateInteractionState value)   // 0xcebc70
+  p1 = LocationManager.onUpdateInteraction
+ Lebcc8:
+  t1 = Delegate.Combine(p1, value)
+  if (t1 == null) goto Lebcf0
+  if (t1 != LocationManager.UpdateInteractionState) goto Lebd24
+ Lebcf0:
+  t2 = CompareExchange(&statics+0x8, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Lebcc8 }
+  return
+ Lebd24:
+public static void LocationManager.remove_onUpdateInteraction(LocationManager.UpdateInteractionState value)   // 0xcebd2c
+  p1 = LocationManager.onUpdateInteraction
+ Lebd84:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Lebdac
+  if (t1 != LocationManager.UpdateInteractionState) goto Lebde0
+ Lebdac:
+  t2 = CompareExchange(&statics+0x8, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Lebd84 }
+  return
+ Lebde0:
+public static void LocationManager.add_onUpdateCondition(LocationManager.UpdateConditionState value)   // 0xcebde8
+  p1 = LocationManager.onUpdateCondition
+ Lebe40:
+  t1 = Delegate.Combine(p1, value)
+  if (t1 == null) goto Lebe68
+  if (t1 != LocationManager.UpdateConditionState) goto Lebe9c
+ Lebe68:
+  t2 = CompareExchange(&statics.m_CachedPtr, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Lebe40 }
+  return
+ Lebe9c:
+public static void LocationManager.remove_onUpdateCondition(LocationManager.UpdateConditionState value)   // 0xcebea4
+  p1 = LocationManager.onUpdateCondition
+ Lebefc:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Lebf24
+  if (t1 != LocationManager.UpdateConditionState) goto Lebf58
+ Lebf24:
+  t2 = CompareExchange(&statics.m_CachedPtr, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Lebefc }
+  return
+ Lebf58:
+public static void LocationManager.add_onUpdateNodeID(LocationManager.UpdateNodeID value)   // 0xcebf60
+  p1 = LocationManager.onUpdateNodeID
+ Lebfb8:
+  t1 = Delegate.Combine(p1, value)
+  if (t1 == null) goto Lebfe0
+  if (t1 != LocationManager.UpdateNodeID) goto Lec014
+ Lebfe0:
+  t2 = CompareExchange(&statics.m_CancellationTokenSource, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Lebfb8 }
+  return
+ Lec014:
+public static void LocationManager.remove_onUpdateNodeID(LocationManager.UpdateNodeID value)   // 0xcec01c
+  p1 = LocationManager.onUpdateNodeID
+ Lec074:
+  t1 = Delegate.Remove(p1, value)
+  if (t1 == null) goto Lec09c
+  if (t1 != LocationManager.UpdateNodeID) goto Lec0d0
+ Lec09c:
+  t2 = CompareExchange(&statics.m_CancellationTokenSource, t1, p1)
+  if (t2 != p1) { p1 = t2; goto Lec074 }
+  return
+ Lec0d0:
+private void LocationManager.Awake()   // 0xcec0d8
+  t3 = LocationManager.instance
+  t4 = Object.op_Inequality(LocationManager.instance, null)
+  if (!t4) goto Lec250
+  t5 = this.get_gameObject()
+  Object.Destroy(t5)
+  return
+ Lec250:
+  t7 = Resources.Load<AdventureSettings>("AdventureSettings")
+  this.<language>k__BackingField = t7.language
+  t8 = this.levelName
+  t9 = String.Concat(this.levelName, "_", this.<language>k__BackingField)
+  t10 = Resources.Load<TextAsset>(t9)
+  Localization.Load(t10)
+  LocationManager.instance = this
+  t12 = this.overrideString
+  t13 = String.IsNullOrEmpty(this.overrideString)
+  if (t13) goto Lec32c
+  SaveManager.SetOverrideString(this.overrideString)
+ Lec32c:
+  p3 = p1
+  p4 = p2
+  p5 = SaveManager
+  p6 = p3
+  p7 = p4
+  if (SaveManager.<overrideString>k__BackingField == null) goto Lec4ac
+  if (this.overrideSaveData == null) goto Lec4ac
+  p8 = p6
+  p9 = p7
+  p10 = 0
+  p12 = this.overrideSaveData
+ Lec394:
+  if (p10 >= p12.Length) goto Lec4ac
+  p13 = p8
+  p14 = p9
+  p15 = SaveManager
+  t23 = p12[p10].name
+  t24 = SaveManager.<overrideString>k__BackingField
+  t25 = String.op_Equality(p12[p10].name, SaveManager.<overrideString>k__BackingField)
+  if (t25) goto Lec41c
+  p10 = p10 + 1
+  p11 = p10
+  p12 = this.overrideSaveData
+  goto Lec394
+ Lec41c:
+  p18 = SaveManager
+  this.ApplySaveSettings(this.overrideSaveData[p10].saveData.currentLocation, this.overrideSaveData[p10].saveData.conditions, (this.overrideSaveData[p10].saveData.completed != false), SaveManager.<overrideString>k__BackingField)
+ Lec4ac:
+  t37 = this.GetComponentsInChildren<LocationBehaviour>(true)
+  if (t37.Length < 1) goto Lec5d0
+  p19 = 0
+  p21 = t37.Length
+ Lec4ec:
+  t38 = t37[p19]
+  t39 = this.locationDictionary
+  t40 = t37[p19].get_gameObject()   // Component
+  t41 = t40.get_name()
+  t39.Add(t41, t38)
+  t42 = t38.GetComponentsInChildren<InteractablePlayInteraction>()   // Component
+  if (t42.Length < 1) { p24 = p20; goto Lec5a4 }
+  p22 = 0
+  p23 = t42.Length
+ Lec55c:
+  t43 = t42[p22]
+  t44 = t38.get_gameObject()   // Component
+  t45 = t44.get_name()
+  t43[0x80] = t45
+  if ((p22 + 1) < t42.Length) { p22 = p22 + 1; p23 = t42.Length; goto Lec55c }
+  p24 = p22 + 1
+ Lec5a4:
+  t46 = t38.get_gameObject()   // Component
+  t46.SetActive(false)
+  if ((p19 + 1) < t37.Length) { p19 = p19 + 1; p20 = p24; p21 = t37.Length; goto Lec4ec }
+  p27 = p24
+ Lec5d0:
+  t48 = Object.FindObjectOfType<CharacterManager>()
+  this.characterManager = t48
+  t49 = this.dataContainer.worldData
+  t50 = Object.op_Equality(this.dataContainer.worldData, null)
+  if (t50) return
+  p28 = 0
+  p29 = p27
+  p30 = t49.locations
+ Lec654:
+  if (p28 >= p30.Length) goto Leca50
+  t51 = p30[p28].locationName
+  t52 = p30[p28]
+  this.locationData.Add(p30[p28].locationName, p30[p28])
+  t55 = t49.locations[p28].enterInteraction
+  t56 = Object.op_Inequality(t49.locations[p28].enterInteraction, null)
+  if (!t56) goto Lec7c4
+  t57 = t49.locations[p28].locationName
+  t58 = this.interactionData
+  t59 = String.Concat(t49.locations[p28].locationName, "/", t49.locations[p28].enterInteraction.interactionName)
+  t60 = t49.locations[p28].enterInteraction
+  t58.Add(t59, t49.locations[p28].enterInteraction)
+  p33 = 0
+  p34 = t49.locations
+ Lec758:
+  if (p33 >= p34[p28].enterInteraction.flowNodes.Length) { p35 = p31; p36 = p32; p37 = p34; goto Lec7c8 }
+  t61 = p34[p28].enterInteraction.flowNodes[p33].id
+  t62 = p34[p28].enterInteraction.flowNodes[p33]
+  this.nodeDictionary.Add(p34[p28].enterInteraction.flowNodes[p33].id, p34[p28].enterInteraction.flowNodes[p33])
+  if (t49.locations != null) { p33 = p33 + 1; p34 = t49.locations; goto Lec758 }
+  goto Lec418
+ Lec7c4:
+  p37 = t49.locations
+ Lec7c8:
+  t65 = p37[p28].exitInteraction
+  t66 = Object.op_Inequality(p37[p28].exitInteraction, null)
+  if (!t66) goto Lec8f8
+  t67 = t49.locations[p28].locationName
+  t68 = this.interactionData
+  t69 = String.Concat(t49.locations[p28].locationName, "/", t49.locations[p28].exitInteraction.interactionName)
+  t68.Add(t69, t49.locations[p28].exitInteraction)
+  p38 = 0
+  p39 = t49.locations
+ Lec88c:
+  if (p38 >= p39[p28].exitInteraction.flowNodes.Length) { p40 = p39; goto Lec8fc }
+  this.nodeDictionary.Add(p39[p28].exitInteraction.flowNodes[p38].id, p39[p28].exitInteraction.flowNodes[p38])
+  if (t49.locations != null) { p38 = p38 + 1; p39 = t49.locations; goto Lec88c }
+  goto Lec418
+ Lec8f8:
+  p40 = t49.locations
+ Lec8fc:
+  p41 = 0
+  p42 = p40
+ Lec90c:
+  if ((?w29) >= p42[p28].locationInteractions.Length) goto Leca48
+  t70 = p42[p28].locationName
+  t71 = this.interactionData
+  t72 = String.Concat(p42[p28].locationName, "/", p42[p28].locationInteractions[p41].interactionName)
+  t71.Add(t72, t49.locations[p28].locationInteractions[p41])
+  p43 = 0
+  p44 = t49.locations
+ Lec9b4:
+  if (p43 >= p44[p28].locationInteractions[p41].flowNodes.Length) goto Leca38
+  this.nodeDictionary.Add(p44[p28].locationInteractions[p41].flowNodes[p43].id, p44[p28].locationInteractions[p41].flowNodes[p43])
+  if (t49.locations != null) { p43 = p43 + 1; p44 = t49.locations; goto Lec9b4 }
+  goto Lec418
+ Leca38:
+  if (p28 <u p44.Length) { p41 = p41 + 1; p42 = p44; goto Lec90c }
+  goto Lecaa4
+ Leca48:
+  p28 = p28 + 1
+  p29 = p28
+  p30 = p42
+  goto Lec654
+ Leca50:
+  if (!this.autoRun) return
+  t73 = this.Run()
+  this.StartCoroutine(t73)
+  return
+  return
+private void LocationManager.OnDestroy()   // 0xcecd3c
+  t3 = LocationManager.instance
+  t4 = Object.op_Inequality(LocationManager.instance, this)
+  if (!t4) goto Lecdd4
+  return
+ Lecdd4:
+  LocationManager.instance = null
+  SaveManager.ClearTemporarySaves()
+  return
+public IEnumerator LocationManager.Run()   // starts its coroutine, 0xceccd0
+public void LocationManager.SetTransitionAudio(string transitionAudioID)   // 0xcecee4
+  this.transitionAudioID = transitionAudioID
+  return
+public Coroutine LocationManager.ChangeLocation(string location)   // 0xce8dd4
+  t3 = this.currentLocation
+  t4 = Object.op_Inequality(this.currentLocation, null)
+  if (!t4) goto Le8e6c
+  t5 = this.currentLocation.locationName
+  t6 = String.op_Equality(this.currentLocation.locationName, location)
+  if (t6) return null
+ Le8e6c:
+  t7 = String.IsNullOrEmpty(location)
+  if (t7) goto Le8e9c
+  t8 = this.locationData
+  t9 = this.locationData.ContainsKey(location)
+  if (!t9) return null
+ Le8e9c:
+  t10 = this.StartCoroutine("ChangeLocationRoutine", location)
+  return t10
+  return null
+private IEnumerator LocationManager.ChangeLocationRoutine(string location)   // starts its coroutine, 0xceceec
+public Coroutine LocationManager.PlayInteraction(string interaction, string characterName, bool setAudio, string transitionAudioID, bool overrideSaves)   // 0xcecf9c
+  t3 = this.currentLocation
+  t4 = Object.op_Equality(this.currentLocation, null)
+  if (t4) return null
+  t5 = this.currentLocation.locationName
+  t6 = String.Concat(this.currentLocation.locationName, "/", interaction)
+  t7 = this.interactionData
+  t8 = this.interactionData.ContainsKey(t6)
+  if (!t8) return null
+  if (!setAudio) goto Led09c
+  this.transitionAudioID = transitionAudioID
+ Led09c:
+  t9 = this.interactionData
+  t10 = this.interactionData.get_Item(t6)
+  t11 = this.PlayInteractionRoutine(t10, characterName, overrideSaves)
+  t12 = this.StartCoroutine(t11)
+  return t12
+  return null
+private IEnumerator LocationManager.PlayInteractionRoutine(InteractionData interaction, string characterName, bool overrideSaves)   // 0xced110
+  t1 = new LocationManager.<PlayInteractionRoutine>d__41
+  t1..ctor[Object]()
+  t1.<>1__state = 0
+  t1.<>4__this = this
+  t1.interaction = interaction
+  t1.characterName = characterName
+  t1.overrideSaves = overrideSaves
+  return t1
+public string LocationManager.GetCurrentLocationName()   // 0xced1e8
+  t3 = this.currentLocation
+  t4 = Object.op_Inequality(this.currentLocation, null)
+  if (!t4) goto Led260
+  p1 = &this.currentLocation.locationName
+  goto Led268
+ Led260:
+  p1 = &str
+ Led268:
+  return p1
+public void LocationManager.UpdateInteractions()   // 0xce8ca0
+  if (LocationManager.onUpdateInteraction == null) return
+  LocationManager.onUpdateInteraction.Invoke()
+  return
+  return
+public void LocationManager.SetCondition(string condition, bool state)   // 0xce87b8
+  t1 = this.levelName
+  t2 = String.Concat(this.levelName, "_", condition)
+  SaveManager.SetBool(t2, state, false)
+  if (LocationManager.onUpdateCondition == null) return
+  LocationManager.onUpdateCondition.Invoke(condition, state)
+  return
+  return
+public bool LocationManager.GetCondition(string condition)   // 0xce8728
+  t1 = this.levelName
+  t2 = String.Concat(this.levelName, "_", condition)
+  t4 = SaveManager.GetBool(t2)
+  return t4
+public bool LocationManager.InteractionHasConditions(string interaction)   // 0xced27c
+  t1 = this.interactionData
+  t2 = this.interactionData.ContainsKey(interaction)
+  if (!t2) goto Led310
+  t3 = this.interactionData
+  t4 = this.interactionData.get_Item(interaction)
+  p1 = (t4.conditions.Length != 0)
+  goto Led314
+ Led310:
+  p1 = 0
+ Led314:
+  return p1
+public bool LocationManager.EvaluateInteraction(string interaction)   // 0xced324
+  t1 = this.InteractionHasConditions(interaction)
+  if (!t1) return true
+  t2 = this.interactionData
+  t3 = this.interactionData.get_Item(interaction)
+  t4 = t3.EvaluateCondition()
+  return t4
+  return true
+public void LocationManager.SetActiveNodeID(int nodeID)   // 0xced3a4
+  if (LocationManager.onUpdateNodeID == null) return
+  LocationManager.onUpdateNodeID.Invoke(nodeID)
+  return
+  return
+private string LocationManager.GetStartLocation()   // 0xced410
+  t1 = this.levelName
+  t2 = String.Concat(this.levelName, "_LOCATION")
+  t4 = SaveManager.GetString(t2)
+  t5 = String.IsNullOrEmpty(t4)
+  if (!t5) { p1 = t4; goto Led4a0 }
+  p1 = this.startLocation
+ Led4a0:
+  return p1
+public void LocationManager.ApplySaveSettings(string currentLocation, Dictionary<string,bool> conditions, bool completed, string overrideString)   // 0xced688
+  t1 = this.levelName
+  t2 = String.Concat(this.levelName, "_COMPLETED")
+  SaveManager.SetBool(t2, completed, true, overrideString)
+  t4 = this.levelName
+  t5 = String.Concat(this.levelName, "_LOCATION")
+  SaveManager.SetString(t5, currentLocation, true, overrideString)
+  if (conditions == null) return
+  t6 = new List<string>
+  t6..ctor[List<string>]()
+  t7 = conditions.get_Keys()
+  t7.GetEnumerator()
+ Led880:
+  t8 = &sp-80.MoveNext()   // Dictionary<string,bool>
+  if (!t8) goto Led8f0
+  t9 = sp-70
+  t10 = t6
+  t6._version = t6._version + 1
+  if (t6._size >=u t10[0x18]) goto Led8d8
+  t6._size = t6._size + 1
+  t10[t6._size] = t9
+  goto Led880
+ Led8d8:
+  t6.AddWithResize(t9)
+  goto Led880
+ Led8f0:
+  &sp-80.Dispose()   // Dictionary<string,bool>
+  if (t6._size < 1) return
+  p1 = 0
+ Led928:
+  t11 = this.levelName
+  t12 = t6.get_Item(p1)
+  t13 = String.Concat(t11, "_", t12)
+  t14 = t6.get_Item(p1)
+  t15 = conditions.get_Item(t14)
+  SaveManager.SetBool(t13, t15, true, overrideString)
+  if ((p1 + 1) < t6._size) { p1 = p1 + 1; goto Led928 }
+  return
+public void LocationManager.ApplySaveSettings(string currentLocation, SaveData.SaveCondition[] conditions, bool completed, string overrideString)   // 0xcecb38
+  t1 = this.levelName
+  t2 = String.Concat(this.levelName, "_COMPLETED")
+  SaveManager.SetBool(t2, completed, true, overrideString)
+  t4 = this.levelName
+  t5 = String.Concat(this.levelName, "_LOCATION")
+  SaveManager.SetString(t5, currentLocation, true, overrideString)
+  if (conditions == null) return
+  if (conditions.Length < 1) return
+  p1 = 0
+  p2 = conditions.Length
+ Lecc38:
+  t6 = this.levelName
+  t7 = conditions[p1].id
+  t8 = String.Concat(this.levelName, "_", conditions[p1].id)
+  SaveManager.SetBool(t8, (conditions[p1].state != false), true, overrideString)
+  if ((p1 + 1) < conditions.Length) { p1 = p1 + 1; p2 = conditions.Length; goto Lecc38 }
+  return
+public void LocationManager.CreateOverrideSettings(string currentLocation, Dictionary<string,bool> conditions, bool completed, string overrideString)   // 0xcedd50
+  t1 = String.IsNullOrEmpty(overrideString)
+  if (t1) return
+  p3 = 4
+  p4 = this.overrideSaveData
+ Lede00:
+  if ((p3 - 4) >= p4.Length) goto Lede44
+  t2 = (p4[0x0 + p3*8])[0x10]
+  t3 = String.op_Equality((p4[0x0 + p3*8])[0x10], overrideString)
+  if (t3) goto Ledf50
+  p3 = p3 + 1
+  p4 = this.overrideSaveData
+  goto Lede00
+ Lede44:
+  t4 = new List<LocationManager.OverrideSaveData>
+  t4..ctor[List<LocationManager.OverrideSaveData>](p4)
+  t5 = new LocationManager.OverrideSaveData
+  t5..ctor[Object]()
+  t5.name = overrideString
+  t6 = ScriptableObject.CreateInstance<SaveData>()
+  t5.saveData = t6
+  t7 = t5.saveData
+  t5.saveData.currentLocation = currentLocation
+  t8 = t5.saveData
+  t9 = (&t5.saveData.currentLocation).GetConditionsFromDictionary(conditions)   // LocationManager
+  t8.conditions = t9
+  t5.saveData.completed = completed
+  t10 = t4
+  t4._version = t4._version + 1
+  if (t4._size >=u t10[0x18]) goto Lee084
+  t4._size = t4._size + 1
+  t10[t4._size] = t5
+  goto Lee09c
+ Ledf50:
+  t13 = (this.overrideSaveData[0x0 + p3*8])[0x18]
+  t14 = Object.op_Equality((this.overrideSaveData[0x0 + p3*8])[0x18], null)
+  if (!t14) goto Ledfd8
+  t15 = this.overrideSaveData[0x0 + p3*8]
+  t16 = ScriptableObject.CreateInstance<SaveData>()
+  t15[0x18] = t16
+ Ledfd8:
+  t17 = (this.overrideSaveData[0x0 + p3*8])[0x18]
+  ((this.overrideSaveData[0x0 + p3*8])[0x18])[0x18] = currentLocation
+  t18 = ((this.overrideSaveData[0x0 + p3*8])[0x18]) + 24
+  t19 = (this.overrideSaveData[0x0 + p3*8])[0x18]
+  t20 = (((this.overrideSaveData[0x0 + p3*8])[0x18]) + 24).GetConditionsFromDictionary(conditions)   // LocationManager
+  t19[0x20] = t20
+  ((this.overrideSaveData[0x0 + p3*8])[0x18])[0x28] = completed
+  return
+ Lee084:
+  t4.AddWithResize(t5)
+ Lee09c:
+  t21 = t4.ToArray()
+  this.overrideSaveData = t21
+  return
+public SaveData.SaveCondition[] LocationManager.GetConditionsFromDictionary(Dictionary<string,bool> conditions)   // 0xcee0d8
+  t1 = new List<string>
+  t1..ctor[List<string>]()
+  t2 = conditions.get_Keys()
+  t2.GetEnumerator()
+ Lee288:
+  t3 = &sp-80.MoveNext()   // Dictionary<string,bool>
+  if (!t3) goto Lee2f8
+  t4 = sp-70
+  t5 = t1
+  t1._version = t1._version + 1
+  if (t1._size >=u t5[0x18]) goto Lee2e0
+  t1._size = t1._size + 1
+  t5[t1._size] = t4
+  goto Lee288
+ Lee2e0:
+  t1.AddWithResize(t4)
+  goto Lee288
+ Lee2f8:
+  &sp-80.Dispose()   // Dictionary<string,bool>
+  t6 = new List<SaveData.SaveCondition>
+  t6..ctor[List<SaveData.SaveCondition>]()
+  if (t1._size < 1) goto Lee404
+  p1 = 0
+ Lee32c:
+  t7 = t1.get_Item(p1)
+  t8 = t1.get_Item(p1)
+  t9 = conditions.get_Item(t8)
+  t10 = new SaveData.SaveCondition
+  t10..ctor[Object]()
+  t10.id = t7
+  t10.state = t9
+  t11 = t6
+  t6._version = t6._version + 1
+  if (t6._size >=u t11[0x18]) goto Lee3dc
+  t6._size = t6._size + 1
+  t11[t6._size] = t10
+  goto Lee3f4
+ Lee3dc:
+  t6.AddWithResize(t10)
+ Lee3f4:
+  if ((p1 + 1) < t1._size) { p1 = p1 + 1; goto Lee32c }
+ Lee404:
+  t12 = t6.ToArray()
+  return t12
+public Coroutine LocationManager.EndChapter()   // 0xcee4e0
+  t1 = this.EndChapterRoutine()
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator LocationManager.EndChapterRoutine()   // starts its coroutine, 0xcee500
+public void LocationManager.SetCanSave(bool state)   // 0xcee594
+  this.canSave = state
+  return
+public void LocationManager..ctor()   // 0xcee59c
+  this.autoRun = true
+  this.levelName = "C01"
+  this.transitionAudioID = ""
+  this.canSave = true
+  t1 = new Dictionary<string,LocationBehaviour>
+  t1..ctor[Dictionary<string,LocationBehaviour>]()
+  this.locationDictionary = t1
+  t2 = new Dictionary<string,LocationData>
+  t2..ctor[Dictionary<string,LocationData>]()
+  this.locationData = t2
+  t3 = new Dictionary<string,InteractionData>
+  t3..ctor[Dictionary<string,InteractionData>]()
+  this.interactionData = t3
+  t4 = new Dictionary<int,InteractionFlowNode>
+  t4..ctor[Dictionary<int,InteractionFlowNode>]()
+  this.nodeDictionary = t4
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class LocationManager.OverrideSaveData : object   (typedef 4383)
+  public string name;   // 0x10
+  public SaveData saveData;   // 0x18
+public void LocationManager.OverrideSaveData..ctor()   // 0xcee49c
+  this..ctor[Object]()
+  return
+
+#### class LocationManager.UpdateInteractionState : MulticastDelegate   (typedef 4384)
+  delegate void ()
+
+#### class LocationManager.UpdateConditionState : MulticastDelegate   (typedef 4385)
+  delegate void (string condition, bool state)
+
+#### class LocationManager.UpdateNodeID : MulticastDelegate   (typedef 4386)
+  delegate void (int id)
+
+#### class LocationManager.<>c__DisplayClass41_0 : object   (typedef 4387)
+  public int nextNodeID;   // 0x10
+  public Action<int> <>9__0;   // 0x18
+public void LocationManager.<>c__DisplayClass41_0..ctor()   // 0xceea9c
+  this..ctor[Object]()
+  return
+internal void LocationManager.<>c__DisplayClass41_0.<PlayInteractionRoutine>b__0(int newID)   // 0xceeaa4
+  this.nextNodeID = newID
+  return
+
+#### class LocationManager.<ChangeLocationRoutine>d__39 : object   (typedef 4388)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public LocationManager <>4__this;   // 0x20
+  public string location;   // 0x28
+  private float <lerpValue>5__2;   // 0x30
+  private bool <targetValid>5__3;   // 0x34
+private virtual bool LocationManager.<ChangeLocationRoutine>d__39.MoveNext()   // 0xceeab0
+  if (this.<>1__state <= 1) goto Leeb7c
+  if (this.<>1__state == 2) goto Leec9c
+  if (this.<>1__state == 3) goto Leed1c
+  if (this.<>1__state != 4) { p7 = 0; goto Lef0d4 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  goto Lef05c
+ Leeb7c:
+  if (this.<>1__state == 0) goto Leed28
+  if (this.<>1__state != 1) { p7 = 0; goto Lef0d4 }
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  InputManager.set_suspended(InputManager.mSuspended - 1)
+  t3 = this.location
+  t4 = String.IsNullOrEmpty(this.location)
+  this.<targetValid>5__3 = 1 &~ t4
+  t5 = t2.transitionAudioID
+  t6 = String.IsNullOrEmpty(t2.transitionAudioID)
+  if (t6) goto Leec20
+  t7 = t2.transitionAudioID
+  AudioManager.instance.Play(t2.transitionAudioID)
+ Leec20:
+  t10 = t2.currentLocation
+  t11 = Object.op_Inequality(t2.currentLocation, null)
+  if (!t11) goto Leee18
+  t2.fadeRenderer.set_enabled(true)
+  AudioManager.instance.FadeMixerGroup(t2.currentLocation.locationName, 0f, 1f)
+  goto Leeca4
+ Leec9c:
+  t12 = this.<>4__this
+  this.<>1__state = -1
+ Leeca4:
+  if (this.<lerpValue>5__2 !< 1f) goto Leeda8
+  t13 = this.<lerpValue>5__2
+  t14 = Time.get_deltaTime()
+  this.<lerpValue>5__2 = t13 + t14
+  t15 = ((t13 + t14) < 0f ? 0f : (((t13 + t14) > 1f ? 1f : t13 + t14)) + 0f)
+  t2.fadeRenderer.set_color(Color(0f, 0f, 0f, t15))   // virtual Graphic
+  this.<>2__current = null
+  p5 = &this.<>2__current
+  p6 = 2
+  goto Leef38
+ Leed1c:
+  t16 = this.<>4__this
+  this.<>1__state = -1
+  goto Leeec4
+ Leed28:
+  t17 = this.<>4__this
+  this.<lerpValue>5__2 = 0f
+  this.<>1__state = -1
+  InputManager.set_suspended(InputManager.mSuspended + 1)
+  t18 = t17.characterManager
+  t19 = t17.characterManager.Hide(false)
+  this.<>2__current = t19
+  this.<>1__state = 1
+  p7 = 1
+  goto Lef0d4
+ Leeda8:
+  this.<lerpValue>5__2 = 0f
+  t20 = t2.locationDictionary
+  t21 = t2.locationDictionary.ContainsKey(t2.currentLocation.locationName)
+  if (!t21) goto Leee18
+  t22 = t2.locationDictionary
+  t23 = t2.locationDictionary.get_Item(t2.currentLocation.locationName)
+  t24 = t23.get_gameObject()
+  t24.SetActive(false)
+ Leee18:
+  if (!this.<targetValid>5__3) goto Lef04c
+  t25 = t2.locationDictionary
+  t26 = t2.locationDictionary.get_Item(this.location)
+  t27 = t26.get_gameObject()
+  t27.SetActive(true)
+  t28 = t2.locationDictionary
+  t29 = t2.mainCameraTransform
+  t30 = t2.locationDictionary.get_Item(this.location)
+  t31 = t30.get_transform()
+  t32 = t31.get_position()
+  t29.set_position(t32)
+  AudioManager.instance.FadeMixerGroup(this.location, 1f, 1f)
+ Leeec4:
+  if (this.<lerpValue>5__2 !< 1f) goto Leef44
+  t33 = this.<lerpValue>5__2
+  t34 = Time.get_deltaTime()
+  this.<lerpValue>5__2 = t33 + t34
+  t35 = ((t33 + t34) < 0f ? 1f : 1f - (((t33 + t34) > 1f ? 1f : t33 + t34)))
+  t16.fadeRenderer.set_color(Color(0f, 0f, 0f, t35))   // virtual Graphic
+  this.<>2__current = null
+  p5 = &this.<>2__current
+  p6 = 3
+ Leef38:
+  this.<>1__state = p6
+  p7 = 1
+  goto Lef0d4
+ Leef44:
+  t16.fadeRenderer.set_enabled(false)
+  t36 = t16.locationData
+  t37 = t16.locationData.get_Item(this.location)
+  t16.currentLocation = t37
+  (&t16.currentLocation).SetActiveNodeID(t16.currentLocation.id)   // LocationManager
+  t38 = t16.levelName
+  t39 = String.Concat(t16.levelName, "_LOCATION")
+  SaveManager.SetString(t39, this.location, false)
+  t42 = t16.locationData
+  t43 = t16.locationData.get_Item(this.location)
+  t44 = t16.PlayInteractionRoutine(t43.enterInteraction, "", true)
+  t45 = t16.StartCoroutine(t44)
+  this.<>2__current = t45
+  this.<>1__state = 4
+  p7 = 1
+  goto Lef0d4
+ Lef04c:
+  t2.currentLocation = null
+ Lef05c:
+  if (!this.<targetValid>5__3) goto Lef0d0
+  t46 = t1.locationDictionary
+  t47 = t1.locationDictionary.get_Item(this.location)
+  t48 = t47.HasBeenActivated()
+  if (t48) goto Lef0d0
+  t49 = AnalyticsManager.get_Instance()
+  t50 = t1.levelName
+  t51 = String.Concat(t1.levelName, "_", this.location)
+  t49.LogCritPath(t51)
+ Lef0d0:
+  p7 = 0
+ Lef0d4:
+  return p7
+
+#### class LocationManager.<EndChapterRoutine>d__55 : object   (typedef 4389)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public LocationManager <>4__this;   // 0x20
+private virtual bool LocationManager.<EndChapterRoutine>d__55.MoveNext()   // 0xcef39c
+  if (this.<>1__state == 2) goto Lef590
+  if (this.<>1__state == 1) goto Lef538
+  if (this.<>1__state != 0) goto Lef5c4
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = AnalyticsManager.get_Instance()
+  t3 = t1.levelName
+  t4 = String.Concat(t1.levelName, "_COMPLETED")
+  t2.LogCritPath(t4)
+  t5 = t1.levelName
+  t6 = String.Concat(t1.levelName, "_COMPLETED")
+  SaveManager.SetBool(t6, true, true)
+  LocationManager.instance.transitionAudioID = ""
+  t8 = MusicManager.get_Instance()
+  t8.SetMusicSettings("ChapterEnd")
+  t9 = LocationManager.instance
+  t10 = LocationManager.instance.ChangeLocation("")
+  this.<>2__current = t10
+  this.<>1__state = 1
+  p1 = 1
+  goto Lef5c8
+ Lef538:
+  this.<>1__state = -1
+  t11 = LoadingManager.get_Instance()
+  t11.SetState(true)
+  t12 = new WaitForSeconds
+  t12..ctor[WaitForSeconds](1f)
+  this.<>2__current = t12
+  this.<>1__state = 2
+  p1 = 1
+  goto Lef5c8
+ Lef590:
+  this.<>1__state = -1
+  Application.LoadLevel("SplashScreen")
+ Lef5c4:
+  p1 = 0
+ Lef5c8:
+  return p1
+
+#### class LocationManager.<PlayInteractionRoutine>d__41 : object   (typedef 4390)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public string characterName;   // 0x20
+  public LocationManager <>4__this;   // 0x28
+  private LocationManager.<>c__DisplayClass41_0 <>8__1;   // 0x30
+  public InteractionData interaction;   // 0x38
+  public bool overrideSaves;   // 0x40
+private virtual bool LocationManager.<PlayInteractionRoutine>d__41.MoveNext()   // 0xcef91c
+  if (this.<>1__state > 1) goto Lef9cc
+  if (this.<>1__state == 0) goto Lef9e8
+  if (this.<>1__state != 1) { p14 = 0; goto Lefd04 }
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  goto Lefa6c
+ Lef9cc:
+  if (this.<>1__state == 2) goto Lefa9c
+  if (this.<>1__state != 3) { p14 = 0; goto Lefd04 }
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  goto Lefbf8
+ Lef9e8:
+  t3 = this.<>4__this
+  this.<>1__state = -1
+  t4 = new LocationManager.<>c__DisplayClass41_0
+  t4..ctor[Object]()
+  this.<>8__1 = t4
+  InputManager.set_suspended(InputManager.mSuspended + 1)
+  t5 = this.characterName
+  t6 = String.IsNullOrEmpty(this.characterName)
+  if (!t6) goto Lefcd4
+ Lefa6c:
+  if (this.interaction.flowNodes == null) goto Lefaa8
+  if (this.interaction.flowNodes.Length == 0) goto Lefaa8
+  p2 = this.interaction.flowNodes[0].id
+  goto Lefaac
+ Lefa9c:
+  t7 = this.<>4__this
+  this.<>1__state = -1
+  goto Lefab4
+ Lefaa8:
+  p2 = -1
+ Lefaac:
+  this.<>8__1.nextNodeID = p2
+  p3 = p1
+ Lefab4:
+  p4 = p3
+ Lefad4:
+  if (this.<>8__1.nextNodeID < 0) goto Lefba4
+  t8 = t7.nodeDictionary
+  t9 = this.<>8__1.nextNodeID
+  t10 = t7.nodeDictionary.ContainsKey(this.<>8__1.nextNodeID)
+  if (!t10) goto Lefba8
+  t10.SetActiveNodeID(this.<>8__1.nextNodeID)   // LocationManager
+  t11 = t7.nodeDictionary
+  t12 = this.<>8__1.nextNodeID
+  t13 = t7.nodeDictionary.get_Item(this.<>8__1.nextNodeID)
+  if (this.<>8__1.<>9__0 != null) { p9 = this.<>8__1.<>9__0; goto Lefb6c }
+  t14 = this.<>8__1
+  t15 = new Action<int>
+  t15..ctor[Action<int>](t14, method:LocationManager.<>c__DisplayClass41_0.<PlayInteractionRoutine>b__0)
+  t14.<>9__0 = t15
+  p9 = t15
+ Lefb6c:
+  t16 = t13.Play(t7, p9)   // virtual InteractionFlowNode
+  if (t16 == null) goto Lefad4
+  this.<>2__current = t16
+  p12 = &this.<>2__current
+  p13 = 2
+  goto Lefcc8
+ Lefba4:
+  p10 = this.<>8__1.nextNodeID
+  p11 = p4
+ Lefba8:
+  t19 = t7.currentLocation
+  t20 = Object.op_Inequality(t7.currentLocation, null)
+  if (!t20) goto Lefbe8
+  t20.SetActiveNodeID(t7.currentLocation.id)   // LocationManager
+ Lefbe8:
+  t21 = this.characterName
+  t22 = String.IsNullOrEmpty(this.characterName)
+  if (!t22) goto Lefca0
+ Lefbf8:
+  InputManager.set_suspended(InputManager.mSuspended - 1)
+  if (InputManager.mSuspended > 0) goto Lefc98
+  if (this.overrideSaves) goto Lefc98
+  if (!t2.canSave) goto Lefc98
+  SaveManager.ApplySaveData()
+ Lefc98:
+  p14 = 0
+  goto Lefd04
+ Lefca0:
+  t24 = t7.characterManager
+  t25 = t7.characterManager.Hide(false)
+  this.<>2__current = t25
+  p12 = &this.<>2__current
+  p13 = 3
+ Lefcc8:
+  this.<>1__state = p13
+  p14 = 1
+  goto Lefd04
+ Lefcd4:
+  t26 = t3.characterManager
+  t27 = t3.characterManager.Show(this.characterName)
+  this.<>2__current = t27
+  this.<>1__state = 1
+  p14 = 1
+ Lefd04:
+  return p14
+
+#### class LocationManager.<Run>d__36 : object   (typedef 4391)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public LocationManager <>4__this;   // 0x20
+private virtual bool LocationManager.<Run>d__36.MoveNext()   // 0xcf0324
+  if (this.<>1__state == 2) goto Lf0494
+  if (this.<>1__state == 1) goto Lf038c
+  if (this.<>1__state != 0) goto Lf04dc
+  this.<>2__current = null
+  this.<>1__state = -1
+  this.<>1__state = 1
+  p1 = 1
+  goto Lf04e0
+ Lf038c:
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = AnalyticsManager.get_Instance()
+  t3 = t1.levelName
+  t4 = String.Concat(t1.levelName, "_LOADED")
+  t2.LogCritPath(t4)
+  t1.fadeRenderer.set_enabled(true)
+  t1.fadeRenderer.set_color(Color(0f, 0f, 0f, 1f))   // virtual Graphic
+  InputManager.set_suspended(InputManager.mSuspended + 1)
+  t5 = LoadingManager.get_Instance()
+  t5.SetState(false)
+  t6 = t1.GetStartLocation()
+  t7 = t1.ChangeLocation(t6)
+  this.<>2__current = t7
+  this.<>1__state = 2
+  p1 = 1
+  goto Lf04e0
+ Lf0494:
+  this.<>1__state = -1
+  InputManager.set_suspended(InputManager.mSuspended - 1)
+ Lf04dc:
+  p1 = 0
+ Lf04e0:
+  return p1

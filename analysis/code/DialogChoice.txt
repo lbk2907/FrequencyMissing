@@ -1,0 +1,15 @@
+#### class DialogChoice : InclusiveBase   (typedef 4352)
+  public string textID;   // 0x20
+  public string audioID;   // 0x28
+  public int targetNode;   // 0x30
+  public Condition[] conditions;   // 0x38
+public void DialogChoice.Initialize(int id, string textID, string audioID, int targetNode, Condition[] conditions)   // 0xce8fe0
+  this.id = id
+  this.textID = textID
+  this.audioID = audioID
+  this.conditions = conditions
+  this.targetNode = targetNode
+  return
+public void DialogChoice..ctor()   // 0xce903c
+  this..ctor[ScriptableObject]()
+  return

@@ -1,0 +1,13 @@
+#### class OffsetAnimationOnEnable : MonoBehaviour   (typedef 4411)
+  public Animator animator;   // 0x20
+  public float offset;   // 0x28
+  public float speed;   // 0x2c
+  public string animationState;   // 0x30
+private void OffsetAnimationOnEnable.OnEnable()   // 0xcf3414
+  this.animator.set_speed(this.speed)
+  this.animator.Play(this.animationState, 0, this.offset)
+  return
+public void OffsetAnimationOnEnable..ctor()   // 0xcf3454
+  this.speed = 1f
+  this..ctor[MonoBehaviour]()
+  return

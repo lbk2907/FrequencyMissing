@@ -1,0 +1,22 @@
+#### class Character : MonoBehaviour   (typedef 4319)
+  public string characterName;   // 0x20
+  private Transform ownTransform;   // 0x28
+private void Character.Awake()   // 0xce336c
+  t1 = this.get_transform()
+  this.ownTransform = t1
+  return
+public void Character.SetPosition(Vector3 position)   // 0xce3390
+  if (this.ownTransform == null) goto Le33a0
+  this.ownTransform.set_position(position)
+  return
+ Le33a0:
+  t1 = fn_bf5704(this.ownTransform)
+public Vector3 Character.GetPosition()   // 0xce33a8
+  if (this.ownTransform == null) goto Le33b8
+  t1 = this.ownTransform.get_position()
+  return Vector3(t1.x, t1.y, t1.z)
+ Le33b8:
+  t2 = fn_bf5704(this.ownTransform)
+public void Character..ctor()   // 0xce33c0
+  this..ctor[MonoBehaviour]()
+  return

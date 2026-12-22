@@ -1,0 +1,54 @@
+#### class ConditionSubscriber : MonoBehaviour   (typedef 4327)
+  public ConditionSubscriber.ConditionSubscriberInfo[] conditions;   // 0x20
+  private bool <isInitialized>k__BackingField;   // 0x28
+public bool ConditionSubscriber.get_isInitialized()   // 0xce4064
+  return this.<isInitialized>k__BackingField
+private void ConditionSubscriber.set_isInitialized(bool value)   // 0xce406c
+  this.<isInitialized>k__BackingField = value
+  return
+private void ConditionSubscriber.Awake()   // 0xce4074
+  t1 = new LocationManager.UpdateConditionState
+  t1..ctor[LocationManager.UpdateConditionState](this, method:ConditionSubscriber.HandleOnUpdateCondition)
+  LocationManager.add_onUpdateCondition(t1)
+  return
+private void ConditionSubscriber.Start()   // 0xce40f4
+  this.HandleOnUpdateCondition(?x1, false)
+  this.<isInitialized>k__BackingField = true
+  return
+public void ConditionSubscriber.OnDestroy()   // 0xce417c
+  t1 = new LocationManager.UpdateConditionState
+  t1..ctor[LocationManager.UpdateConditionState](this, method:ConditionSubscriber.HandleOnUpdateCondition)
+  LocationManager.remove_onUpdateCondition(t1)
+  return
+private void ConditionSubscriber.HandleOnUpdateCondition(string condition, bool state)   // 0xce4140
+  t1 = this.Evaluate()
+  t2 = this.get_gameObject()
+  t2.SetActive(t1)
+  return
+public bool ConditionSubscriber.Evaluate()   // 0xce41fc
+  p1 = 0
+  p2 = this.conditions
+ Le4214:
+  if (p1 >= p2.Length) return (p1 >= p2.Length)
+  t1 = p2[p1]
+  t2 = p2.Length
+  t3 = p2[p1].Evaluate()
+  if (!t3) return (p1 >= p2.Length)
+  p1 = p1 + 1
+  p2 = this.conditions
+  goto Le4214
+  return (p1 >= p2.Length)
+public void ConditionSubscriber..ctor()   // 0xce42d4
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class ConditionSubscriber.ConditionSubscriberInfo : object   (typedef 4326)
+  public string conditionID;   // 0x10
+  public bool evaluationState;   // 0x18
+public bool ConditionSubscriber.ConditionSubscriberInfo.Evaluate()   // 0xce4264
+  t1 = LocationManager.instance
+  t2 = LocationManager.instance.GetCondition(this.conditionID)
+  return (this.evaluationState == t2)
+public void ConditionSubscriber.ConditionSubscriberInfo..ctor()   // 0xce42dc
+  this..ctor[Object]()
+  return

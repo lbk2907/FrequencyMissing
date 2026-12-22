@@ -1,0 +1,66 @@
+#### class CutsceneShakeTransform : CutsceneBase   (typedef 4303)
+  public Transform targetTransform;   // 0x28
+  public float animationTime;   // 0x30
+  public AnimationCurve animationCurve;   // 0x38
+public override void CutsceneShakeTransform.Initialize()   // 0xce09cc
+  this.<length>k__BackingField = this.animationTime
+  return
+public override void CutsceneShakeTransform.Play()   // 0xce09d8
+  t1 = this.CurveRoutine()
+  this.StartCoroutine(t1)
+  return
+private IEnumerator CutsceneShakeTransform.CurveRoutine()   // starts its coroutine, 0xce09f8
+public void CutsceneShakeTransform..ctor()   // 0xce0a8c
+  this.animationTime = 0.5f
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CutsceneShakeTransform.<CurveRoutine>d__5 : object   (typedef 4302)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CutsceneShakeTransform <>4__this;   // 0x20
+  private float <animationValue>5__2;   // 0x28
+  private Vector3 <position>5__3;   // 0x2c
+private virtual bool CutsceneShakeTransform.<CurveRoutine>d__5.MoveNext()   // 0xce0aa0
+  if (this.<>1__state == 1) goto Le0af8
+  if (this.<>1__state != 0) goto Le0c38
+  t1 = this.<>4__this
+  this.<animationValue>5__2 = 0f
+  this.<>1__state = -1
+  t2 = t1.targetTransform.get_localPosition()
+  this.<position>5__3.x = t2.x
+  this.<position>5__3.y = t2.y
+  this.<position>5__3.z = t2.z
+  goto Le0b04
+ Le0af8:
+  t3 = this.<>4__this
+  this.<>1__state = -1
+ Le0b04:
+  if (this.<animationValue>5__2 !< t1.animationTime) goto Le0bbc
+  t4 = t1.animationTime
+  t5 = this.<animationValue>5__2
+  t6 = Time.get_deltaTime()
+  t7 = this.<position>5__3.z
+  t8 = t1.targetTransform
+  this.<animationValue>5__2 = t5 + t6
+  t9 = this.<animationValue>5__2
+  t10 = Vector3.rightVector.z
+  t11 = Vector3.rightVector.x
+  t12 = t1.animationCurve.Evaluate(this.<animationValue>5__2)
+  t8.set_localPosition(Vector3(this.<position>5__3 + (t11 * t12), this.<position>5__3 + (t11 * t12), t7 + (t10 * t12)))
+  this.<>2__current = null
+  this.<>1__state = 1
+  p1 = 1
+  goto Le0c3c
+ Le0bbc:
+  t15 = this.<animationValue>5__2
+  t16 = Vector3.rightVector.z
+  t17 = Vector3.rightVector.x
+  t18 = this.<position>5__3.z
+  t19 = t1.targetTransform
+  t20 = t1.animationCurve.Evaluate(this.<animationValue>5__2)
+  t19.set_localPosition(Vector3(this.<position>5__3 + (t17 * t20), this.<position>5__3 + (t17 * t20), t18 + (t16 * t20)))
+ Le0c38:
+  p1 = 0
+ Le0c3c:
+  return p1

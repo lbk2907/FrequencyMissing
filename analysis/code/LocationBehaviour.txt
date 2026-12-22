@@ -1,0 +1,17 @@
+#### class LocationBehaviour : MonoBehaviour   (typedef 4382)
+public bool LocationBehaviour.HasBeenActivated()   // 0xceb6c0
+  t1 = LocationManager.instance.levelName
+  t2 = this.get_gameObject()
+  t3 = t2.get_name()
+  t4 = String.Concat(t1, "_", t3, "_VISITED")
+  t6 = SaveManager.GetBool(t4)
+  if (t6) return t6
+  t7 = LocationManager.instance.levelName
+  t8 = this.get_gameObject()
+  t9 = t8.get_name()
+  t10 = String.Concat(t7, "_", t9, "_VISITED")
+  SaveManager.SetBool(t10, true, false)
+  return t6
+public void LocationBehaviour..ctor()   // 0xcebc58
+  this..ctor[MonoBehaviour]()
+  return

@@ -58,6 +58,9 @@ unity
     (the controls) and Assets\Editor\Port (the build), and the recovered scenes, sounds and pictures.
 docs
     DIVERGENCES.md: every difference from the original, and how the port was checked.
+analysis
+    analysis\code: the original's code, listed class by class with its own names, as the rewrite was made from.
+    tools\decompile.py makes it again from the .apks.
 tools
     The Python tools the port was made and checked with (see "How the project was made").
 
@@ -74,8 +77,6 @@ Made while building or by the tools (delete them to clean the folder):
     build\ripped      the scenes, sounds and pictures as AssetRipper recovered them; tools\assemble.py makes the
                       unity folder from them, so only delete it once the unity folder is no longer to be remade
     build\compare     the results of tools\compare.py
-    analysis\code     the original's code, listed class by class with its own names, as the rewrite was made from
-                      (tools\decompile.py)
     unity\Library     Unity's own working files, made again on the next build (it takes about 4 minutes then)
 
 

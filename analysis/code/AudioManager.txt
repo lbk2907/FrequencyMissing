@@ -1,0 +1,210 @@
+#### class AudioManager : MonoBehaviour   (typedef 4317)
+  public bool preloadActLines;   // 0x20
+  public Transform dialogRoot;   // 0x28
+  public AudioSource dialogAudio;   // 0x30
+  public GameObject[] mixerGroupRoots;   // 0x38
+  private Dictionary<string,AudioBase> audioDictionary;   // 0x40
+  private Dictionary<string,AudioManager.AudioMixerGroup> audioMixerGroupDictionary;   // 0x48
+  public static AudioManager instance;   // 0x0
+private void AudioManager.Awake()   // 0xce2670
+  t3 = AudioManager.instance
+  t4 = Object.op_Inequality(AudioManager.instance, null)
+  if (!t4) goto Le2748
+  t5 = this.get_gameObject()
+  Object.Destroy(t5)
+  return
+ Le2748:
+  AudioManager.instance = this
+  t7 = this.GetComponentsInChildren<AudioBase>()
+  if (t7.Length < 1) return
+  p1 = 0
+  p2 = t7.Length
+ Le279c:
+  t8 = t7[p1]
+  t9 = this.audioDictionary
+  t10 = t7[p1].get_gameObject()   // Component
+  t11 = t10.get_name()
+  t9.Add(t11, t8)
+  if ((p1 + 1) < t7.Length) { p1 = p1 + 1; p2 = t7.Length; goto Le279c }
+  return
+private void AudioManager.Start()   // 0xce280c
+  if (this.mixerGroupRoots.Length < 1) return
+  p1 = 0
+  p2 = this.mixerGroupRoots.Length
+ Le2894:
+  t1 = this.mixerGroupRoots[p1]
+  t2 = this.mixerGroupRoots
+  t3 = this.mixerGroupRoots[p1].GetComponentsInChildren<AudioBase>(true)
+  t4 = this.audioMixerGroupDictionary
+  t5 = t1.get_name()
+  t6 = new AudioManager.AudioMixerGroup
+  t6..ctor[AudioManager.AudioMixerGroup](t3, 0f)
+  t4.Add(t5, t6)
+  if ((p1 + 1) < t2.Length) { p1 = p1 + 1; p2 = t2.Length; goto Le2894 }
+  return
+private void AudioManager.OnDestroy()   // 0xce2980
+  t3 = AudioManager.instance
+  t4 = Object.op_Inequality(AudioManager.instance, this)
+  if (!t4) goto Le2a0c
+  return
+ Le2a0c:
+  AudioManager.instance = null
+  return
+public Coroutine AudioManager.Play(string audioID)   // 0xce2a34
+  t1 = this.audioDictionary
+  t2 = this.audioDictionary.ContainsKey(audioID)
+  if (!t2) goto Le2adc
+  t3 = this.audioDictionary
+  t4 = this.audioDictionary.get_Item(audioID)
+  t4.Play()   // virtual AudioBase
+  return
+ Le2adc:
+  t5 = String.Concat(audioID, " is missing from audio dictionary!")
+  Debug.LogWarning(t5)
+  return null
+public Coroutine AudioManager.Stop(string audioID)   // 0xce2b34
+  t1 = this.audioDictionary
+  t2 = this.audioDictionary.ContainsKey(audioID)
+  if (!t2) goto Le2bdc
+  t3 = this.audioDictionary
+  t4 = this.audioDictionary.get_Item(audioID)
+  t4.Stop()   // virtual AudioBase
+  return
+ Le2bdc:
+  t5 = String.Concat(audioID, " is missing from audio dictionary!")
+  Debug.LogWarning(t5)
+  return null
+public bool AudioManager.ContainsAudio(string audioID)   // 0xce2c34
+  t1 = String.IsNullOrEmpty(audioID)
+  if (!t1) goto Le2c84
+  return false
+ Le2c84:
+  t2 = this.audioDictionary
+  t3 = this.audioDictionary.ContainsKey(audioID)
+  return t3
+public AudioBase AudioManager.GetAudio(string audioID)   // 0xcdd7f8
+  t1 = this.ContainsAudio(audioID)
+  if (!t1) return null
+  t2 = this.audioDictionary
+  t3 = this.audioDictionary.get_Item(audioID)
+  return t3
+  return null
+public string AudioManager.GetID(string audioID)   // 0xce2cac
+  t1 = this.ContainsAudio(audioID)
+  if (!t1) return audioID
+  t2 = this.audioDictionary
+  t3 = this.audioDictionary.get_Item(audioID)
+  t3.GetID()   // virtual AudioBase
+  return
+  return audioID
+public AudioClip AudioManager.GetClip(string audioID)   // 0xcdcda8
+  t1 = this.ContainsAudio(audioID)
+  if (!t1) return null
+  t2 = this.audioDictionary
+  t3 = this.audioDictionary.get_Item(audioID)
+  t3.GetClip()   // virtual AudioBase
+  return
+  return null
+public Coroutine AudioManager.FadeMixerGroup(string mixerGroup, float volume, float fadeTime)   // 0xce2d38
+  t1 = this.FadeMixerGroupRoutine(mixerGroup, volume, fadeTime)
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator AudioManager.FadeMixerGroupRoutine(string mixerGroup, float volume, float fadeTime)   // 0xce2d58
+  t1 = new AudioManager.<FadeMixerGroupRoutine>d__18
+  t1..ctor[Object]()
+  t1.<>1__state = 0
+  t1.<>4__this = this
+  t1.mixerGroup = mixerGroup
+  t1.fadeTime = fadeTime
+  t1.volume = volume
+  return t1
+public void AudioManager..ctor()   // 0xce2e1c
+  t1 = new Dictionary<string,AudioBase>
+  t1..ctor[Dictionary<string,AudioBase>]()
+  this.audioDictionary = t1
+  t2 = new Dictionary<string,AudioManager.AudioMixerGroup>
+  t2..ctor[Dictionary<string,AudioManager.AudioMixerGroup>]()
+  this.audioMixerGroupDictionary = t2
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class AudioManager.AudioMixerGroup : object   (typedef 4315)
+  private AudioBase[] audioBases;   // 0x10
+  private float mixerGroupVolume;   // 0x18
+public void AudioManager.AudioMixerGroup..ctor(AudioBase[] audioBases, float startVolume)   // 0xce2934
+  this..ctor[Object]()
+  this.audioBases = audioBases
+  this.mixerGroupVolume = startVolume
+  this.SetMixerGroupVolume(startVolume)
+  return
+public void AudioManager.AudioMixerGroup.SetMixerGroupVolume(float volume)   // 0xce2ef8
+  p5 = 0
+  p7 = this.audioBases
+ Le2f18:
+  if (p5 >= p7.Length) goto Le2f58
+  p7[p5].SetMixerGroupVolume(volume)   // virtual AudioBase
+  p5 = p5 + 1
+  p7 = this.audioBases
+  goto Le2f18
+ Le2f58:
+  this.mixerGroupVolume = volume
+  return
+public float AudioManager.AudioMixerGroup.GetMixerGroupVolume()   // 0xce2f70
+  return this.mixerGroupVolume
+
+#### class AudioManager.<FadeMixerGroupRoutine>d__18 : object   (typedef 4316)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public AudioManager <>4__this;   // 0x20
+  public string mixerGroup;   // 0x28
+  public float fadeTime;   // 0x30
+  public float volume;   // 0x34
+  private float <lerpValue>5__2;   // 0x38
+  private float <startVolume>5__3;   // 0x3c
+private virtual bool AudioManager.<FadeMixerGroupRoutine>d__18.MoveNext()   // 0xce2f7c
+  if (this.<>1__state == 1) goto Le3058
+  if (this.<>1__state != 0) goto Le3174
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = t1.audioMixerGroupDictionary
+  t3 = t1.audioMixerGroupDictionary.ContainsKey(this.mixerGroup)
+  if (!t3) goto Le30f8
+  if (this.fadeTime !> 0f) goto Le314c
+  t4 = t1.audioMixerGroupDictionary
+  this.<lerpValue>5__2 = 0f
+  t5 = t4.get_Item(this.mixerGroup)
+  t6 = t5.mixerGroupVolume
+  this.<startVolume>5__3 = t5.mixerGroupVolume
+  p1 = t6
+  goto Le3060
+ Le3058:
+  t7 = this.<>4__this
+  this.<>1__state = -1
+ Le3060:
+  if (this.<lerpValue>5__2 !< 1f) goto Le3174
+  t8 = this.<lerpValue>5__2
+  t9 = Time.get_deltaTime()
+  this.<lerpValue>5__2 = t8 + (t9 / this.fadeTime)
+  t10 = t8 + (t9 / this.fadeTime)
+  t11 = t1.audioMixerGroupDictionary
+  t12 = t1.audioMixerGroupDictionary.get_Item(this.mixerGroup)
+  t13 = (this.<lerpValue>5__2 < 0f ? 0f : (this.<lerpValue>5__2 > 1f ? 1f : this.<lerpValue>5__2))
+  t14 = this.<startVolume>5__3 + ((this.volume - this.<startVolume>5__3) * t13)
+  t12.SetMixerGroupVolume(t14)
+  this.<>2__current = null
+  this.<>1__state = 1
+  p2 = 1
+  goto Le3178
+ Le30f8:
+  t15 = this.mixerGroup
+  t16 = String.Concat("Mixer Group ", this.mixerGroup, " missing")
+  Debug.LogWarning(t16)
+  goto Le3174
+ Le314c:
+  t18 = t1.audioMixerGroupDictionary
+  t19 = t1.audioMixerGroupDictionary.get_Item(this.mixerGroup)
+  t19.SetMixerGroupVolume(this.volume)
+ Le3174:
+  p2 = 0
+ Le3178:
+  return p2

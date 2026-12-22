@@ -1,0 +1,24 @@
+#### class SetConditionNode : FlowNode   (typedef 4365)
+  public string condition;   // 0x30
+  public bool state;   // 0x38
+public override InteractionFlowNode SetConditionNode.GetFlowNodeData()   // 0xce9e0c
+  t1 = ScriptableObject.CreateInstance<InteractionSetConditionNode>()
+  t5 = this.nextNode
+  t6 = this.id
+  t7 = Object.op_Equality(this.nextNode, null)
+  if (!t7) goto Le9e9c
+  p1 = -1
+  goto Le9ea8
+ Le9e9c:
+  p1 = this.nextNode.id
+ Le9ea8:
+  t8 = this.condition
+  t9 = this.state
+  t1.id = t6
+  t1.nextNode = p1
+  t1.condition = t8
+  t1.state = t9
+  return t1
+public void SetConditionNode..ctor()   // 0xce9ee4
+  this..ctor[MonoBehaviour]()
+  return

@@ -1,0 +1,222 @@
+#### class AudioRandomMulti : AudioBase   (typedef 4241)
+  public bool exclusive;   // 0x34
+  public bool loop;   // 0x35
+  public AudioSource[] audioSources;   // 0x38
+  private int lastID;   // 0x40
+  private bool isPlaying;   // 0x44
+public override void AudioRandomMulti.Initialize()   // 0xcd8a84
+  if (this.audioSources.Length == 0) return
+  t1 = this.audioSources[0].get_volume()
+  this.volume = t1
+  return
+private void AudioRandomMulti.OnEnable()   // 0xcd8ac4
+  t1 = this.playAutomatically
+  this.isPlaying = false
+  if (!t1) return
+  this.Play()   // virtual AudioRandomMulti
+  return
+  return
+public override Coroutine AudioRandomMulti.Play()   // 0xcd8ae0
+  if (this.audioSources.Length == 0) return null
+  t1 = this.get_enabled()
+  if (!t1) return null
+  if (!this.exclusive) goto Ld8b4c
+  if (!this.isPlaying) goto Ld8b4c
+  return null
+ Ld8b4c:
+  t2 = this.StartCoroutine("PlayRoutine")
+  return t2
+private IEnumerator AudioRandomMulti.PlayRoutine()   // starts its coroutine, 0xcd8b70
+private int AudioRandomMulti.PickAudioClip()   // 0xcd8c04
+  if (this.audioSources.Length == 0) goto Ld8c30
+  if (this.audioSources.Length != 1) goto Ld8c38
+  p5 = 0
+  goto Ld8d20
+ Ld8c30:
+  p6 = -1
+  goto Ld8d24
+ Ld8c38:
+  p1 = 0
+  p2 = this.audioSources
+ Ld8c3c:
+  if (p1 >= p2.Length) goto Ld8cdc
+  if (p1 == this.lastID) { p3 = p2; goto Ld8c78 }
+  t1 = p2[p1]
+  t2 = p2[p1].get_isPlaying()
+  if (!t2) { p4 = this.audioSources; goto Ld8c88 }
+  p3 = this.audioSources
+ Ld8c78:
+  p1 = p1 + 1
+  p2 = p3
+  goto Ld8c3c
+ Ld8c84:
+  p4 = this.audioSources
+ Ld8c88:
+  t3 = Random.Range(0, p4.Length)
+  if (t3 == this.lastID) goto Ld8c84
+  t4 = this.audioSources[t3]
+  t5 = this.audioSources[t3].get_isPlaying()
+  if (t5) goto Ld8c84
+  p5 = t3
+  goto Ld8d20
+ Ld8cdc:
+  t6 = Random.Range(0, p2.Length)
+  if (t6 != this.lastID) { p5 = t6; goto Ld8d20 }
+ Ld8cf8:
+  t7 = Random.Range(0, this.audioSources.Length)
+  if (t7 == this.lastID) goto Ld8cf8
+  p5 = t7
+ Ld8d20:
+  this.lastID = p5
+  p6 = p5
+ Ld8d24:
+  return p6
+public override Coroutine AudioRandomMulti.Stop()   // 0xcd8d38
+  this.StopCoroutine("PlayRoutine")
+  t1 = this.audioSources
+  this.isPlaying = false
+  p1 = 0
+  p2 = t1
+ Ld8d8c:
+  if (p1 >= p2.Length) return null
+  p2[p1].Stop()
+  p1 = p1 + 1
+  p2 = this.audioSources
+  goto Ld8d8c
+  return null
+public override void AudioRandomMulti.SetVolume(float volume)   // 0xcd8dd8
+  t1 = this.audioSources
+  this.volume = volume
+  p1 = 0
+  p2 = t1
+ Ld8df4:
+  if (p1 >= p2.Length) return
+  p2[p1].set_volume(this.mixerGroupVolume * this.volume)
+  p1 = p1 + 1
+  p2 = this.audioSources
+  goto Ld8df4
+  return
+public override void AudioRandomMulti.SetMixerGroupVolume(float mixerGroupVolume)   // 0xcd8e44
+  t1 = this.audioSources
+  this.mixerGroupVolume = mixerGroupVolume
+  p1 = 0
+  p2 = t1
+ Ld8e60:
+  if (p1 >= p2.Length) return
+  p2[p1].set_volume(this.mixerGroupVolume * this.volume)
+  p1 = p1 + 1
+  p2 = this.audioSources
+  goto Ld8e60
+  return
+public override void AudioRandomMulti.SetPitch(float pitch)   // 0xcd8eb0
+  p1 = 0
+  p2 = this.audioSources
+ Ld8ed0:
+  if (p1 >= p2.Length) return
+  p2[p1].set_pitch(pitch)
+  p1 = p1 + 1
+  p2 = this.audioSources
+  goto Ld8ed0
+  return
+public override float AudioRandomMulti.GetPitch()   // 0xcd8f20
+  t1 = this.GetComponent<AudioSource>()
+  t2 = t1.get_pitch()
+  return t2
+public override float AudioRandomMulti.GetLength()   // 0xcd8f78
+  p1 = (0,0,0,0)
+  p2 = 0
+  p4 = this.audioSources
+ Ld8f98:
+  if (p2 >= p4.Length) return p1
+  t1 = p4[p2]
+  t2 = p4[p2].get_clip()
+  t3 = t2.get_length()
+  t4 = this.audioSources[p2].get_pitch()
+  if ((t3 / t4) !> p1) { p5 = p1; goto Ld906c }
+  t5 = this.audioSources[p2]
+  t6 = this.audioSources[p2].get_clip()
+  t7 = t6.get_length()
+  t8 = this.audioSources[p2].get_pitch()
+  p5 = t7 / t8
+ Ld906c:
+  p1 = p5
+  p2 = p2 + 1
+  p3 = p2
+  p4 = this.audioSources
+  goto Ld8f98
+  return p1
+public override bool AudioRandomMulti.IsPlaying()   // 0xcd9094
+  t1 = this.GetComponent<AudioSource>()
+  t2 = t1.get_isPlaying()
+  return t2
+public void AudioRandomMulti..ctor()   // 0xcd90ec
+  this.lastID = -1
+  this.volume = 1f
+  this.mixerGroupVolume = 1f
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class AudioRandomMulti.<PlayRoutine>d__8 : object   (typedef 4240)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public AudioRandomMulti <>4__this;   // 0x20
+  private int <audioIndex>5__2;   // 0x28
+private virtual bool AudioRandomMulti.<PlayRoutine>d__8.MoveNext()   // 0xcd9108
+  if (this.<>1__state > 1) goto Ld9198
+  if (this.<>1__state == 0) goto Ld91d8
+  if (this.<>1__state != 1) { p5 = 0; goto Ld92d0 }
+  t1 = this.<>4__this
+  t2 = this.<audioIndex>5__2
+  this.<>1__state = -1
+  if (t2 < 0) goto Ld928c
+  t1.audioSources[t2].Play()
+  goto Ld9244
+ Ld9198:
+  if (this.<>1__state == 2) goto Ld9238
+  if (this.<>1__state != 3) { p5 = 0; goto Ld92d0 }
+  t3 = this.<>4__this
+  this.<>1__state = -1
+  t4 = t3.loop
+  t3.isPlaying = false
+  if (!t4) goto Ld91d0
+  t3.Play()   // virtual AudioRandomMulti
+ Ld91d0:
+  p5 = 0
+  goto Ld92d0
+ Ld91d8:
+  t5 = this.<>4__this
+  this.<>1__state = -1
+  t5.isPlaying = true
+  t6 = t5.PickAudioClip()
+  t7 = t5.preDelay
+  this.<audioIndex>5__2 = t6
+  t8 = new WaitForSeconds
+  t8..ctor[WaitForSeconds](t7)
+  this.<>2__current = t8
+  this.<>1__state = 1
+  p5 = 1
+  goto Ld92d0
+ Ld9238:
+  t9 = this.<>4__this
+  this.<>1__state = -1
+ Ld9244:
+  t10 = t1.audioSources[this.<audioIndex>5__2]
+  t11 = t1.audioSources[this.<audioIndex>5__2].get_isPlaying()
+  if (!t11) goto Ld9290
+  this.<>2__current = null
+  p3 = &this.<>2__current
+  p4 = 2
+  goto Ld92c8
+ Ld928c:
+ Ld9290:
+  t12 = t1.postDelay
+  t13 = new WaitForSeconds
+  t13..ctor[WaitForSeconds](t12)
+  this.<>2__current = t13
+  p3 = &this.<>2__current
+  p4 = 3
+ Ld92c8:
+  this.<>1__state = p4
+  p5 = 1
+ Ld92d0:
+  return p5

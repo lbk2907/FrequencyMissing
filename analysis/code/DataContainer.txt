@@ -1,0 +1,5 @@
+#### class DataContainer : MonoBehaviour   (typedef 4328)
+  public WorldData worldData;   // 0x20
+public void DataContainer..ctor()   // 0xce42e4
+  this..ctor[MonoBehaviour]()
+  return

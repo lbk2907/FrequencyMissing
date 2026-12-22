@@ -1,0 +1,82 @@
+#### class RandomAmbience : MonoBehaviour   (typedef 4248)
+  public AudioClip[] clips;   // 0x20
+  public float minTimeInterval;   // 0x28
+  public float maxTimeInterval;   // 0x2c
+  public float minPanInterval;   // 0x30
+  public float maxPanInterval;   // 0x34
+  public float minVolInterval;   // 0x38
+  public float maxVolInterval;   // 0x3c
+  public float minPitchInterval;   // 0x40
+  public float maxPitchInterval;   // 0x44
+  private float playTimer;   // 0x48
+  private float panLevel;   // 0x4c
+  private float volLevel;   // 0x50
+  private float pitchLevel;   // 0x54
+  private AudioClip intervalClip;   // 0x58
+private void RandomAmbience.OnEnable()   // 0xcd9f7c
+  this.StartCoroutine("PlayInterval")
+  return
+public AudioClip RandomAmbience.PickSound()   // 0xcd9fc8
+  t1 = this.clips
+  t2 = Random.Range(0, this.clips.Length)
+  return t1[t2]
+private IEnumerator RandomAmbience.PlayInterval()   // starts its coroutine, 0xcda008
+public void RandomAmbience..ctor()   // 0xcda09c
+  this.maxPitchInterval = 1f
+  this.minPanInterval = -1f
+  this.maxPanInterval = 1f
+  this.maxVolInterval = 1f
+  this.minPitchInterval = 1f
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class RandomAmbience.<PlayInterval>d__16 : object   (typedef 4247)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public RandomAmbience <>4__this;   // 0x20
+private virtual bool RandomAmbience.<PlayInterval>d__16.MoveNext()   // 0xcda0c4
+  if (this.<>1__state == 0) goto Lda14c
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  t1 = this.<>4__this
+  t2 = this.<>1__state
+  this.<>1__state = -1
+  t1.StartCoroutine("PlayInterval")
+  return (this.<>1__state == 0)
+ Lda14c:
+  t3 = this.<>4__this
+  t4 = this.<>1__state
+  this.<>1__state = -1
+  t5 = t3.PickSound()
+  t3.intervalClip = t5
+  t6 = t3.minTimeInterval
+  t7 = Random.Range(t3.minTimeInterval, t3.maxTimeInterval)
+  t8 = t3.intervalClip.get_length()
+  t9 = t3.minPanInterval
+  t10 = t3.maxPanInterval
+  t3.playTimer = t7 + t8
+  t11 = Random.Range(t9, t10)
+  t12 = t3.maxVolInterval
+  t13 = t3.minVolInterval
+  t3.panLevel = t11
+  t14 = Random.Range(t13, t12)
+  t15 = t3.maxPitchInterval
+  t16 = t3.minPitchInterval
+  t3.volLevel = t14
+  t17 = Random.Range(t16, t15)
+  t3.pitchLevel = t17
+  t18 = t3.GetComponent<AudioSource>()
+  t18.set_clip(t3.intervalClip)
+  t19 = t3.GetComponent<AudioSource>()
+  t19.set_panStereo(t3.panLevel)
+  t20 = t3.GetComponent<AudioSource>()
+  t20.set_volume(t3.volLevel)
+  t21 = t3.GetComponent<AudioSource>()
+  t21.set_pitch(t3.pitchLevel)
+  t22 = t3.GetComponent<AudioSource>()
+  t22.Play()
+  t23 = t3.playTimer
+  t24 = new WaitForSeconds
+  t24..ctor[WaitForSeconds](t23)
+  this.<>2__current = t24
+  this.<>1__state = 1
+  return (this.<>1__state == 0)

@@ -1,0 +1,74 @@
+#### class InteractionDialogNode : InteractionFlowNode   (typedef 4344)
+  public DialogChoice[] choices;   // 0x20
+  public int sequenceNr;   // 0x28
+  private int dialogChoice;   // 0x2c
+public void InteractionDialogNode.Initialize(int id, int nextNode, DialogChoice[] choices, int sequenceNr)   // 0xce80cc
+  this.choices = choices
+  this.id = id
+  this.nextNode = nextNode
+  this.sequenceNr = sequenceNr
+  return
+public override string InteractionDialogNode.GetNodeName()   // 0xce8100
+  return "InteractionDialogNode"
+public override Coroutine InteractionDialogNode.Play(MonoBehaviour proxy, Action<int> onResume)   // 0xce8140
+  onResume.Invoke(this.nextNode)
+  t1 = this.PlayRoutine(onResume)
+  t2 = proxy.StartCoroutine(t1)
+  return t2
+public IEnumerator InteractionDialogNode.PlayRoutine(Action<int> onResume)   // starts its coroutine, 0xce8198
+private void InteractionDialogNode.OnDialogChoice(int dialogChoice)   // 0xce8248
+  this.dialogChoice = dialogChoice
+  return
+public void InteractionDialogNode..ctor()   // 0xce8250
+  this.dialogChoice = -1
+  this..ctor[InteractionFlowNode]()
+  return
+
+#### class InteractionDialogNode.<PlayRoutine>d__6 : object   (typedef 4343)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public InteractionDialogNode <>4__this;   // 0x20
+  public Action<int> onResume;   // 0x28
+private virtual bool InteractionDialogNode.<PlayRoutine>d__6.MoveNext()   // 0xce8264
+  if (this.<>1__state == 1) goto Le836c
+  if (this.<>1__state != 0) goto Le8524
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = DialogManager.instance
+  t3 = t1.choices
+  t4 = new Action<int>
+  t4..ctor[Action<int>](t1, method:InteractionDialogNode.OnDialogChoice)
+  t2.SetUpDialog(t3, t4)
+  t1.dialogChoice = -1
+  InputManager.SetDialogState(true)
+  goto Le8378
+ Le836c:
+  t5 = this.<>4__this
+  this.<>1__state = -1
+ Le8378:
+  if (t1.dialogChoice < 0) goto Le843c
+  InputManager.SetDialogState(false)
+  t6 = LocationManager.instance.levelName
+  t7 = (&t1.choices[t1.dialogChoice].targetNode).ToString()   // Int32
+  t8 = String.Concat(t6, "_", t7, "_CHOSEN")
+  t10 = SaveManager.GetBool(t8)
+  t11 = AnalyticsManager.get_Instance()
+  if (!t10) goto Le8458
+  if (t11 != null) goto Le84e4
+  goto Le853c
+ Le843c:
+  this.<>2__current = null
+  this.<>1__state = 1
+  p6 = 1
+  goto Le8528
+ Le8458:
+  t12 = LocationManager.instance.levelName
+  t13 = (&t1.choices[t1.dialogChoice].targetNode).ToString()   // Int32
+  t14 = String.Concat(t12, "_", t13, "_CHOSEN")
+  SaveManager.SetBool(t14, true, false)
+ Le84e4:
+  this.onResume.Invoke(t1.choices[t1.dialogChoice].targetNode)
+ Le8524:
+  p6 = 0
+ Le8528:
+  return p6

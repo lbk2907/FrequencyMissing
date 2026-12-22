@@ -1,0 +1,118 @@
+#### class AudioDialogButton : AudioBase   (typedef 4314)
+  public string overrideID;   // 0x38
+  public bool appendixNode;   // 0x40
+public override Coroutine AudioDialogButton.Play()   // 0xce1e00
+  t1 = this.StartCoroutine("PlayRoutine")
+  return t1
+private IEnumerator AudioDialogButton.PlayRoutine()   // starts its coroutine, 0xce1e4c
+public override Coroutine AudioDialogButton.Stop()   // 0xce1ee0
+  this.StopCoroutine("PlayRoutine")
+  AudioManager.instance.dialogAudio.Stop()
+  return null
+public override float AudioDialogButton.GetLength()   // 0xce1f74
+  t1 = new string[] (length 5)
+  t1[0] = LocationManager.instance.levelName
+  t1[1] = "/"
+  t2 = LocationManager.instance
+  t3 = LocationManager.instance.GetCurrentLocationName()
+  t1[2] = t3
+  t1[3] = "/"
+  t4 = this.get_gameObject()
+  t5 = t4.get_name()
+  t1[4] = t5
+  t6 = String.Concat(t1)
+  t7 = Resources.Load(t6)
+  if (t7 == null) goto Le2104
+  if (t7 != AudioClip) goto Le2168
+  p1 = AudioClip
+ Le2104:
+  t9 = Object.op_Inequality(t7, null)
+  if (!t9) return 1f
+  t10 = t7.get_length()   // AudioClip
+  return t10
+  return 1f
+ Le2168:
+public override string AudioDialogButton.GetID()   // 0xce2170
+  t1 = this.overrideID
+  t2 = String.IsNullOrEmpty(this.overrideID)
+  if (!t2) return this.overrideID
+  t3 = this.get_gameObject()
+  t4 = t3.get_name()
+  return t4
+  return this.overrideID
+public void AudioDialogButton..ctor()   // 0xce21b4
+  this.volume = 1f
+  this.mixerGroupVolume = 1f
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class AudioDialogButton.<PlayRoutine>d__3 : object   (typedef 4313)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public AudioDialogButton <>4__this;   // 0x20
+private virtual bool AudioDialogButton.<PlayRoutine>d__3.MoveNext()   // 0xce21c8
+  if (this.<>1__state == 0) goto Le226c
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  p6 = -1
+  goto Le25f4
+ Le226c:
+  t1 = this.<>4__this
+  t2 = this.<>1__state
+  this.<>1__state = -1
+  t3 = t1.overrideID
+  t4 = String.IsNullOrEmpty(t1.overrideID)
+  if (!t4) goto Le2388
+  if (!t1.appendixNode) goto Le23c0
+  t5 = new string[] (length 5)
+  t5[0] = LocationManager.instance.<language>k__BackingField
+  t5[1] = "/"
+  t5[2] = LocationManager.instance.levelName
+  t5[3] = "/"
+  t6 = t1.get_gameObject()
+  t7 = t6.get_name()
+  t5[4] = t7
+  p1 = t5
+  goto Le24f8
+ Le2388:
+  t8 = LocationManager.instance.<language>k__BackingField
+  t9 = String.Concat(LocationManager.instance.<language>k__BackingField, "/", t1.overrideID)
+  p2 = t9
+  goto Le2508
+ Le23c0:
+  t10 = new string[] (length 7)
+  t10[0] = LocationManager.instance.<language>k__BackingField
+  t10[1] = "/"
+  t10[2] = LocationManager.instance.levelName
+  t10[3] = "/"
+  t11 = LocationManager.instance
+  t12 = LocationManager.instance.GetCurrentLocationName()
+  t10[4] = t12
+  t10[5] = "/"
+  t13 = t1.get_gameObject()
+  t14 = t13.get_name()
+  t10[6] = t14
+  p1 = t10
+ Le24f8:
+  t15 = String.Concat(p1)
+  p2 = t15
+ Le2508:
+  t16 = Resources.Load(p2)
+  if (t16 == null) goto Le2530
+  if (t16 != AudioClip) goto Le2620
+ Le2530:
+  AudioManager.instance.dialogAudio.set_clip(t16)
+  AudioManager.instance.dialogAudio.Play()
+  t18 = Object.op_Inequality(t16, null)
+  if (!t18) { p3 = 1f; goto Le25c0 }
+  t19 = t16.get_length()   // AudioClip
+  p3 = t19
+ Le25c0:
+  t20 = new WaitForSeconds
+  t20..ctor[WaitForSeconds](p3)
+  this.<>2__current = t20
+  p6 = 1
+ Le25f4:
+  t21 = this.<>1__state
+  this.<>1__state = p6
+  return (this.<>1__state == 0)
+ Le2620:

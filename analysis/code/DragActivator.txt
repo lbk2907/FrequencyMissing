@@ -1,0 +1,101 @@
+#### class DragActivator : MonoBehaviour   (typedef 4404)
+  public bool deactivateHighlights;   // 0x20
+  public float timeThreshold;   // 0x24
+  public float distanceThreshold;   // 0x28
+  public GameObject targetAudioGO;   // 0x30
+  public InteractablePlayInteraction targetCollider;   // 0x38
+  private float currentTime;   // 0x40
+  private float currentDistance;   // 0x44
+  private Vector2 lastPosition;   // 0x48
+  private bool lastTouched;   // 0x50
+private void DragActivator.Awake()   // 0xcf2674
+  t1 = new InputManager.UpdateInputState
+  t1..ctor[InputManager.UpdateInputState](this, method:DragActivator.AddDragDelta)
+  InputManager.add_onUpdateInputState(t1)
+  return
+private void DragActivator.Start()   // 0xcf26f4
+  if (!this.deactivateHighlights) return
+  t1 = this.GetComponentsInChildren<HighlightSubscriber>(true)
+  if (t1.Length < 1) return
+  p1 = 0
+  p2 = t1.Length
+ Lf275c:
+  t2 = t1[p1]
+  t3 = t1[p1].get_gameObject()   // Component
+  t3.SetActive(false)
+  if ((p1 + 1) < t1.Length) { p1 = p1 + 1; p2 = t1.Length; goto Lf275c }
+  return
+private void DragActivator.OnDestroy()   // 0xcf27a8
+  t1 = new InputManager.UpdateInputState
+  t1..ctor[InputManager.UpdateInputState](this, method:DragActivator.AddDragDelta)
+  InputManager.remove_onUpdateInputState(t1)
+  return
+private void DragActivator.AddDragDelta(bool inputState, Vector2 position)   // 0xcf2828
+  t1 = this.get_gameObject()
+  t2 = t1.get_activeInHierarchy()
+  if (!t2) return
+  if (!inputState) goto Lf28f0
+  t3 = this.currentTime
+  t4 = Time.get_deltaTime()
+  t5 = this.lastTouched
+  this.currentTime = t3 + t4
+  if (!t5) goto Lf2900
+  t13 = (position.x - this.lastPosition.x) * (position.x - this.lastPosition.x)
+  t14 = (position.y - this.lastPosition.y) * (position.y - this.lastPosition.y)
+  t15 = this.currentTime
+  t16 = this.currentDistance + (Sqrt((t13 + t14)))
+  this.currentDistance = this.currentDistance + (Sqrt((t13 + t14)))
+  p1 = t15
+  p2 = t16
+  goto Lf2908
+ Lf28f0:
+  this.currentTime = 0f
+  this.currentDistance = 0f
+  p1 = 0f
+  p2 = (0,0,0,0)
+  goto Lf2908
+ Lf2900:
+  this.currentDistance = 0f
+  p1 = t3 + t4
+  p2 = (0,0,0,0)
+ Lf2908:
+  if (p1 >= this.timeThreshold) goto Lf291c
+  p3 = 0
+  goto Lf2928
+ Lf291c:
+  p3 = (p2 >= this.distanceThreshold)
+ Lf2928:
+  this.SetState(p3)
+  this.lastPosition.x = position.x
+  this.lastPosition.y = position.y
+  this.lastTouched = inputState
+  return
+private void DragActivator.SetState(bool state)   // 0xcf2954
+  t3 = this.targetAudioGO
+  t4 = Object.op_Inequality(this.targetAudioGO, null)
+  if (!t4) goto Lf29d8
+  this.targetAudioGO.SetActive(state)
+ Lf29d8:
+  if (!state) goto Lf2a14
+  if (!this.targetCollider.<interactableState>k__BackingField) goto Lf2a18
+  t5 = this.targetCollider.<interactableCircCollider>k__BackingField
+  CodeNodeStartAct.inputTouching = true
+  p1 = t5
+  p2 = 1
+  goto Lf2a40
+ Lf2a14:
+ Lf2a18:
+  if (!this.targetCollider.<interactableState>k__BackingField) goto Lf2a34
+  t6 = this.targetCollider
+  CodeNodeStartAct.inputTouching = false
+ Lf2a34:
+  p1 = this.targetCollider.<interactableCircCollider>k__BackingField
+  p2 = 0
+ Lf2a40:
+  p1.set_enabled(p2)
+  return
+public void DragActivator..ctor()   // 0xcf2a58
+  this.timeThreshold = 0.25f
+  this.distanceThreshold = 0.1f
+  this..ctor[MonoBehaviour]()
+  return

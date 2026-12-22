@@ -1,0 +1,40 @@
+#### class InteractableEngineInteraction : InteractableBase   (typedef 4405)
+  public SpriteRenderer spriteRenderer;   // 0x20
+  public Sprite downSprite;   // 0x28
+  public Sprite upSprite;   // 0x30
+  public AudioBase onLoseHoverAudioBase;   // 0x38
+  public float scale;   // 0x40
+  private int buttonID;   // 0x44
+  private EngineBossPuzzle bossPuzzle;   // 0x48
+  private AudioBase hoverAudio;   // 0x50
+public void InteractableEngineInteraction.Initialize(EngineBossPuzzle bossPuzzle, int buttonID, AudioBase hoverAudio)   // 0xcf2a6c
+  t1 = Screen.get_width()
+  t2 = Screen.get_height()
+  t3 = this.GetComponent<BoxCollider2D>()
+  t4 = this.scale
+  t5 = t3.get_size()
+  t3.set_size(Vector2((((float)t1) / ((float)t2)) * t4, t5.y))
+  this.bossPuzzle = bossPuzzle
+  this.hoverAudio = hoverAudio
+  this.buttonID = buttonID
+  return
+public override void InteractableEngineInteraction.Trigger()   // 0xcf2b48
+  this.spriteRenderer.set_sprite(this.upSprite)
+  this.bossPuzzle.currentID = this.buttonID
+  return
+public override bool InteractableEngineInteraction.GetHover()   // 0xcf2b80
+  this.hoverAudio.Play()   // virtual AudioBase
+  this.spriteRenderer.set_sprite(this.downSprite)
+  return true
+public override bool InteractableEngineInteraction.LoseHover()   // 0xcf2bc0
+  t1 = this.upSprite
+  this.spriteRenderer.set_sprite(this.upSprite)
+  t4 = this.onLoseHoverAudioBase
+  t5 = Object.op_Inequality(this.onLoseHoverAudioBase, null)
+  if (!t5) return t5
+  this.onLoseHoverAudioBase.Play()   // virtual AudioBase
+  return t5
+public void InteractableEngineInteraction..ctor()   // 0xcf2c5c
+  this.scale = 6.5e+02f
+  this..ctor[InteractableBase]()
+  return

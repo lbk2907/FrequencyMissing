@@ -1,0 +1,27 @@
+#### class World : BaseBehaviour   (typedef 4373)
+  public Location[] locations;   // 0x28
+public WorldData World.GetWorldData()   // 0xcea470
+  t1 = new LocationData[] (length this.locations.Length)
+  if (t1.Length < 1) goto Lea55c
+  p1 = 0
+ Lea4e8:
+  t2 = this.locations[p1]
+  t3 = this.locations[p1].GetLocationData()
+  if (t3 == null) goto Lea52c
+  t4 = klass(t1)[0x40]
+  t5 = isinst(t3, klass(t1)[0x40])
+  if (t5 == 0) goto Lea5a8
+ Lea52c:
+  t1[p1] = t3
+  if ((p1 + 1) < t1.Length) { p1 = p1 + 1; p2 = p1; goto Lea4e8 }
+ Lea55c:
+  t6 = ScriptableObject.CreateInstance<WorldData>()
+  t6.id = this.id
+  t6.locations = t1
+  return t6
+ Lea5a8:
+  t7 = throw_cast(t5)
+  t8 = fn_bf55c8(t7, 0)
+public void World..ctor()   // 0xcea5b4
+  this..ctor[MonoBehaviour]()
+  return

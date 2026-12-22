@@ -1,0 +1,42 @@
+#### class AudioBase : MonoBehaviour   (typedef 4312)
+  public bool playAutomatically;   // 0x20
+  public float preDelay;   // 0x24
+  public float postDelay;   // 0x28
+  protected float volume;   // 0x2c
+  protected float mixerGroupVolume;   // 0x30
+private void AudioBase.Awake()   // 0xce1d88
+  this.Initialize()   // virtual AudioBase
+  return
+public virtual void AudioBase.Initialize()   // 0xcd9a98
+  return
+public virtual Coroutine AudioBase.Play()   // 0xce1d94
+  return null
+public virtual Coroutine AudioBase.Stop()   // 0xce1d9c
+  return null
+public virtual void AudioBase.SetVolume(float volume)   // 0xce1da4
+  this.volume = volume
+  return
+public virtual float AudioBase.GetVolume()   // 0xce1dac
+  return this.volume
+public virtual void AudioBase.SetMixerGroupVolume(float mixerGroupVolume)   // 0xce1db4
+  this.mixerGroupVolume = mixerGroupVolume
+  return
+public virtual void AudioBase.SetPitch(float pitch)   // 0xce1dbc
+  return
+public virtual float AudioBase.GetPitch()   // 0xce1dc0
+  return 1f
+public virtual float AudioBase.GetLength()   // 0xce1dc8
+  return 0f
+public virtual string AudioBase.GetID()   // 0xce1dd0
+  t1 = this.get_gameObject()
+  t2 = t1.get_name()
+  return t2
+public virtual AudioClip AudioBase.GetClip()   // 0xce1df0
+  return null
+public virtual bool AudioBase.IsPlaying()   // 0xce1df8
+  return false
+public void AudioBase..ctor()   // 0xcd8250
+  this.volume = 1f
+  this.mixerGroupVolume = 1f
+  this..ctor[MonoBehaviour]()
+  return

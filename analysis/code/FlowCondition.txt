@@ -1,0 +1,24 @@
+#### class FlowCondition : InclusiveBase   (typedef 4353)
+  public Condition[] conditions;   // 0x20
+  public int targetNode;   // 0x28
+public void FlowCondition.Initialize(int id, Condition[] conditions, int targetNode)   // 0xce9044
+  this.conditions = conditions
+  this.id = id
+  this.targetNode = targetNode
+  return
+public bool FlowCondition.Evaluate()   // 0xce89cc
+  p1 = 0
+  p2 = this.conditions
+ Le89e4:
+  if (p1 >= p2.Length) return (p1 >= p2.Length)
+  t1 = p2[p1]
+  t2 = p2.Length
+  t3 = p2[p1].Evaluate()
+  if (!t3) return (p1 >= p2.Length)
+  p1 = p1 + 1
+  p2 = this.conditions
+  goto Le89e4
+  return (p1 >= p2.Length)
+public void FlowCondition..ctor()   // 0xce9078
+  this..ctor[ScriptableObject]()
+  return

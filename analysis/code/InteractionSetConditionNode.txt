@@ -1,0 +1,32 @@
+#### class InteractionSetConditionNode : InteractionFlowNode   (typedef 4348)
+  public string condition;   // 0x20
+  public bool state;   // 0x28
+public void InteractionSetConditionNode.Initialize(int id, int nextNode, string condition, bool state)   // 0xce8a3c
+  this.condition = condition
+  this.id = id
+  this.nextNode = nextNode
+  this.state = state
+  return
+public override string InteractionSetConditionNode.GetNodeName()   // 0xce8a70
+  return "InteractionSetConditionNode"
+public override Coroutine InteractionSetConditionNode.Play(MonoBehaviour proxy, Action<int> onResume)   // 0xce8ab0
+  t1 = AnalyticsManager.get_Instance()
+  t2 = new string[] (length 5)
+  t2[0] = LocationManager.instance.levelName
+  t2[1] = "_"
+  t2[2] = this.condition
+  t2[3] = "-"
+  if (mem[0x1d3c638][0xe4] != 0) goto Le8bf0
+  t3 = new mem[0x1d3c638] (length "-")
+ Le8bf0:
+  t4 = (&this.state).ToString()   // Boolean
+  t2[4] = t4
+  t5 = String.Concat(t2)
+  t1.LogCritPath(t5)
+  LocationManager.instance.SetCondition(this.condition, this.state)
+  onResume.Invoke(this.nextNode)
+  (?x0).UpdateInteractions()   // LocationManager
+  return null
+public void InteractionSetConditionNode..ctor()   // 0xce8d04
+  this..ctor[ScriptableObject]()
+  return

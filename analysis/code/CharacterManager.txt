@@ -1,0 +1,222 @@
+#### class CharacterManager : MonoBehaviour   (typedef 4322)
+  public float characterShowTime;   // 0x20
+  public float characterSwitchTime;   // 0x24
+  public SpriteRenderer fadeRenderer;   // 0x28
+  public float fadeOutAlpha;   // 0x30
+  public Vector3 outsidePosition;   // 0x34
+  public Vector3 insidePosition;   // 0x40
+  public AnimationCurve showAnimationCurve;   // 0x50
+  public AnimationCurve hideAnimationCurve;   // 0x58
+  private Dictionary<string,Character> characterDictionary;   // 0x60
+  private Character currentCharacter;   // 0x68
+private void CharacterManager.Awake()   // 0xce33c8
+  t1 = this.get_transform()
+  t2 = t1.get_root()
+  t3 = t2.GetComponentsInChildren<Character>()
+  if (t3.Length < 1) return
+  p1 = 0
+  p2 = t3.Length
+ Le3458:
+  t4 = t3[p1]
+  this.characterDictionary.Add(t3[p1][0x20], t3[p1])
+  t5 = t4.get_gameObject()   // Component
+  t5.SetActive(false)
+  if ((p1 + 1) < t3.Length) { p1 = p1 + 1; p2 = t3.Length; goto Le3458 }
+  return
+public Coroutine CharacterManager.Show(string character)   // 0xce0d40
+  t1 = this.characterDictionary
+  t2 = this.characterDictionary.ContainsKey(character)
+  if (!t2) return null
+  t3 = this.ShowRoutine(character)
+  t4 = this.StartCoroutine(t3)
+  return t4
+  return null
+private IEnumerator CharacterManager.ShowRoutine(string character)   // starts its coroutine, 0xce34c8
+public Coroutine CharacterManager.Hide(bool showingCharacter)   // 0xce0724
+  t3 = this.currentCharacter
+  t4 = Object.op_Equality(this.currentCharacter, null)
+  if (!t4) goto Le079c
+  return null
+ Le079c:
+  t5 = this.HideRoutine(showingCharacter)
+  t6 = this.StartCoroutine(t5)
+  return t6
+private IEnumerator CharacterManager.HideRoutine(bool showingCharacter)   // starts its coroutine, 0xce3578
+public void CharacterManager..ctor()   // 0xce3620
+  this.insidePosition.z = 0f
+  this.characterShowTime = 0.5f
+  this.characterSwitchTime = 0.25f
+  this.fadeOutAlpha = 0.5f
+  this.outsidePosition.x = 1e+01f
+  this.outsidePosition.y = -2f
+  this.outsidePosition.z = 0f
+  this.insidePosition = -2.000000476837158d
+  t1 = new Dictionary<string,Character>
+  t1..ctor[Dictionary<string,Character>]()
+  this.characterDictionary = t1
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CharacterManager.<HideRoutine>d__14 : object   (typedef 4320)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public bool showingCharacter;   // 0x20
+  public CharacterManager <>4__this;   // 0x28
+  private float <lerpValue>5__2;   // 0x30
+private virtual bool CharacterManager.<HideRoutine>d__14.MoveNext()   // 0xce36d4
+  if (this.<>1__state == 1) goto Le3734
+  if (this.<>1__state != 0) goto Le397c
+  t1 = this.<>4__this
+  this.<lerpValue>5__2 = 0f
+  this.<>1__state = -1
+  p1 = 0f
+  goto Le374c
+ Le3734:
+  t2 = this.<lerpValue>5__2
+  t3 = this.<>4__this
+  this.<>1__state = -1
+  if (t2 !< 1f) goto Le390c
+  p1 = t2
+ Le374c:
+  t4 = Time.get_deltaTime()
+  if (!this.showingCharacter) goto Le3768
+  p2 = &t1.characterSwitchTime
+  goto Le3770
+ Le3768:
+  p2 = &t1.characterShowTime
+ Le3770:
+  t5 = t1.currentCharacter
+  this.<lerpValue>5__2 = p1 + (t4 / p2)
+  t7 = Object.op_Inequality(t5, null)
+  if (!t7) goto Le3844
+  t8 = t1.currentCharacter
+  t9 = t1.get_transform()
+  t10 = this.<lerpValue>5__2
+  t11 = t1.outsidePosition.z
+  t12 = t1.insidePosition.z
+  t13 = t1.hideAnimationCurve.Evaluate(this.<lerpValue>5__2)
+  t14 = (t1.outsidePosition - t1.insidePosition) * ((t13 < 0f ? 0f : (t13 > 1f ? 1f : t13)))
+  t15 = t1.insidePosition + t14
+  t16 = t9.TransformPoint(Vector3(t1.insidePosition + t14, t1.insidePosition + t14, t12 + ((t11 - t12) * ((t13 < 0f ? 0f : (t13 > 1f ? 1f : t13))))))
+  t8.ownTransform.set_position(t16)
+ Le3844:
+  t19 = t1.fadeRenderer
+  t20 = Object.op_Inequality(t1.fadeRenderer, null)
+  if (!t20) goto Le38f0
+  if (this.showingCharacter) goto Le38f0
+  t21 = t1.fadeRenderer
+  t22 = t1.fadeRenderer.get_color()
+  t23 = t1.fadeRenderer.get_color()
+  t24 = t1.fadeRenderer.get_color()
+  t25 = (this.<lerpValue>5__2 < 0f ? 0f : (this.<lerpValue>5__2 > 1f ? 1f : this.<lerpValue>5__2))
+  t21.set_color(Color(t22.r, t23.g, t24.b, t1.fadeOutAlpha + ((0f - t1.fadeOutAlpha) * t25)))
+ Le38f0:
+  this.<>2__current = null
+  this.<>1__state = 1
+  p5 = 1
+  goto Le3980
+ Le390c:
+  t26 = t3.currentCharacter
+  t27 = t3.currentCharacter.get_gameObject()
+  t27.SetActive(false)
+  t28 = t3.currentCharacter
+  t29 = t3.get_transform()
+  t30 = t3.outsidePosition.x
+  t31 = t3.outsidePosition.y
+  t32 = t3.outsidePosition.z
+  t33 = t29.TransformPoint(t3.outsidePosition)
+  t28.ownTransform.set_position(t33)
+  t3.currentCharacter = null
+ Le397c:
+  p5 = 0
+ Le3980:
+  return p5
+
+#### class CharacterManager.<ShowRoutine>d__12 : object   (typedef 4321)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CharacterManager <>4__this;   // 0x20
+  public string character;   // 0x28
+  private bool <showingCharacter>5__2;   // 0x30
+  private float <lerpValue>5__3;   // 0x34
+private virtual bool CharacterManager.<ShowRoutine>d__12.MoveNext()   // 0xce39e8
+  if (this.<>1__state == 2) goto Le3b50
+  if (this.<>1__state == 1) goto Le3ab0
+  if (this.<>1__state != 0) goto Le3b84
+  t1 = this.<>4__this
+  this.<showingCharacter>5__2 = false
+  this.<>1__state = -1
+  t4 = t1.currentCharacter
+  t5 = Object.op_Inequality(t1.currentCharacter, null)
+  if (!t5) goto Le3abc
+  this.<showingCharacter>5__2 = true
+  t6 = t1.Hide(true)
+  this.<>2__current = t6
+  p3 = 1
+  goto Le3cfc
+ Le3ab0:
+  t7 = this.<>4__this
+  this.<>1__state = -1
+ Le3abc:
+  t8 = t1.characterDictionary
+  t9 = t1.characterDictionary.get_Item(this.character)
+  t1.currentCharacter = t9
+  t10 = t1.currentCharacter
+  t11 = t1.currentCharacter.get_gameObject()
+  t11.SetActive(true)
+  t12 = t1.currentCharacter
+  t13 = t1.get_transform()
+  t14 = t1.outsidePosition.x
+  t15 = t1.outsidePosition.y
+  t16 = t1.outsidePosition.z
+  t17 = t13.TransformPoint(t1.outsidePosition)
+  t12.ownTransform.set_position(t17)
+  this.<lerpValue>5__3 = 0f
+  p1 = 0f
+  goto Le3b68
+ Le3b50:
+  t18 = this.<lerpValue>5__3
+  t19 = this.<>4__this
+  this.<>1__state = -1
+  if (t18 !< 1f) goto Le3b84
+  p1 = t18
+ Le3b68:
+  t20 = Time.get_deltaTime()
+  if (!this.<showingCharacter>5__2) goto Le3b8c
+  p2 = &t1.characterSwitchTime
+  goto Le3b94
+ Le3b84:
+  p4 = 0
+  goto Le3d04
+ Le3b8c:
+  p2 = &t1.characterShowTime
+ Le3b94:
+  t21 = t1.currentCharacter
+  this.<lerpValue>5__3 = p1 + (t20 / p2)
+  t22 = t1.get_transform()
+  t23 = this.<lerpValue>5__3
+  t24 = t1.insidePosition.z
+  t25 = t1.outsidePosition.z
+  t26 = t1.showAnimationCurve.Evaluate(this.<lerpValue>5__3)
+  t27 = (t1.insidePosition - t1.outsidePosition) * ((t26 < 0f ? 0f : (t26 > 1f ? 1f : t26)))
+  t28 = t1.outsidePosition + t27
+  t29 = t22.TransformPoint(Vector3(t1.outsidePosition + t27, t1.outsidePosition + t27, t25 + ((t24 - t25) * ((t26 < 0f ? 0f : (t26 > 1f ? 1f : t26))))))
+  t21.ownTransform.set_position(t29)
+  t32 = t1.fadeRenderer
+  t33 = Object.op_Inequality(t1.fadeRenderer, null)
+  if (!t33) goto Le3ce8
+  if (this.<showingCharacter>5__2) goto Le3ce8
+  t34 = t1.fadeRenderer
+  t35 = t1.fadeRenderer.get_color()
+  t36 = t1.fadeRenderer.get_color()
+  t37 = t1.fadeRenderer.get_color()
+  t38 = (this.<lerpValue>5__3 < 0f ? 0f : (this.<lerpValue>5__3 > 1f ? 1f : this.<lerpValue>5__3))
+  t34.set_color(Color(t35.r, t36.g, t37.b, (t1.fadeOutAlpha * t38) + 0f))
+ Le3ce8:
+  this.<>2__current = null
+  p3 = 2
+ Le3cfc:
+  this.<>1__state = p3
+  p4 = 1
+ Le3d04:
+  return p4

@@ -1,0 +1,16 @@
+#### class RotateTransform : MonoBehaviour   (typedef 4413)
+  public Vector3 rotationSpeed;   // 0x20
+private void RotateTransform.LateUpdate()   // 0xcf34b8
+  t1 = this.get_transform()
+  t2 = this.rotationSpeed.z
+  t3 = this.rotationSpeed.y
+  t4 = this.rotationSpeed.x
+  t5 = Time.get_deltaTime()
+  t1.Rotate(Vector3(t4 * t5, t3 * t5, t2 * t5))
+  return
+public void RotateTransform..ctor()   // 0xcf3514
+  t1 = Vector3.forwardVector.z * 0.5f
+  this.rotationSpeed = Vector3.forwardVector.x * 0.5f
+  this.rotationSpeed.z = t1
+  this..ctor[MonoBehaviour]()
+  return

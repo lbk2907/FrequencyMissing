@@ -1,0 +1,18 @@
+#### class PlayAnimationOnAwake : MonoBehaviour   (typedef 4412)
+  public Animator animator;   // 0x20
+  public float animationLength;   // 0x28
+  public string animationID;   // 0x30
+  public float crossfadeTime;   // 0x38
+private void PlayAnimationOnAwake.OnEnable()   // 0xcf3464
+  this.Play()
+  return
+public void PlayAnimationOnAwake.Play()   // 0xcf3468
+  if (this.crossfadeTime <= 0f) goto Lf3494
+  this.animator.CrossFade(this.animationID, this.crossfadeTime)
+  return
+ Lf3494:
+  this.animator.Play(this.animationID)
+  return
+public void PlayAnimationOnAwake..ctor()   // 0xcf34b0
+  this..ctor[MonoBehaviour]()
+  return

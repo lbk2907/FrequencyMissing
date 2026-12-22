@@ -1,0 +1,170 @@
+#### class DialogManager : MonoBehaviour   (typedef 4332)
+  public DialogButton dialogButtonPrefab;   // 0x20
+  public Transform[] dialogButtonPositions;   // 0x28
+  public Text[] subtitleTextMeshes;   // 0x30
+  public Image subtitleBoxRenderer;   // 0x38
+  private DialogButton[] dialogButtons;   // 0x40
+  public static DialogManager instance;   // 0x0
+  private Action<int> onDialogChoice;   // 0x48
+private void DialogManager.Awake()   // 0xce4e48
+  t3 = DialogManager.instance
+  t4 = Object.op_Inequality(DialogManager.instance, null)
+  if (!t4) goto Le4f80
+  t5 = this.get_gameObject()
+  Object.Destroy(t5)
+  return
+ Le4f80:
+  t7 = new DialogButton[] (length this.dialogButtonPositions.Length)
+  this.dialogButtons = t7
+  p1 = 0
+  p2 = this.dialogButtonPositions
+ Le4fec:
+  if (p1 >= p2.Length) goto Le53b4
+  t8 = this.dialogButtonPrefab
+  t9 = this.dialogButtons
+  t10 = this.dialogButtonPrefab.get_gameObject()
+  t11 = this.dialogButtonPositions[sp-94].get_position()
+  t12 = this.dialogButtonPositions[sp-94].get_rotation()
+  t14 = Object.Instantiate<GameObject>(t10, t11, t12)
+  t15 = t14.GetComponent<DialogButton>()
+  if (t15 == null) goto Le50f0
+  t16 = klass(t9)[0x40]
+  t17 = isinst(t15, klass(t9)[0x40])
+  if (t17 == 0) goto Le541c
+ Le50f0:
+  t9[p1] = t15
+  t18 = this.dialogButtons[sp-94]
+  t19 = this.dialogButtons[sp-94].get_transform()
+  t20 = this.dialogButtonPositions[sp-94]
+  t21 = this.dialogButtonPositions[sp-94].get_parent()
+  t19.SetParent(t21, true)
+  t22 = this.dialogButtons[sp-94]
+  t23 = this.dialogButtons[sp-94].get_transform()
+  t24 = this.dialogButtonPositions[sp-94].get_localPosition()
+  t23.set_localPosition(t24)
+  t25 = this.dialogButtons[sp-94]
+  t26 = this.dialogButtons[sp-94].get_transform()
+  t27 = this.dialogButtonPositions[sp-94]
+  t28 = this.dialogButtonPositions[sp-94].GetSiblingIndex()
+  t26.SetSiblingIndex(t28)
+  t29 = this.dialogButtons[sp-94]
+  t30 = this.dialogButtons[sp-94].get_transform()
+  t30.set_localScale(Vector3.oneVector)
+  t31 = this.dialogButtonPrefab
+  t32 = this.dialogButtons[sp-94]
+  t33 = this.dialogButtonPrefab.get_gameObject()
+  t34 = t33.get_name()
+  t35 = &sp-94.ToString("00")   // Int32
+  t36 = String.Concat(t34, "_", t35)
+  t32.set_name(t36)
+  this.dialogButtons[sp-94].Initialize(sp-94, this)
+  t37 = this.dialogButtonPositions[sp-94]
+  t38 = this.dialogButtonPositions[sp-94].get_gameObject()
+  Object.Destroy(t38)
+  p1 = sp-94 + 1
+  p2 = this.dialogButtonPositions
+  goto Le4fec
+ Le53b4:
+  this.subtitleBoxRenderer.set_enabled(false)
+  DialogManager.instance = this
+  return
+ Le541c:
+  t39 = throw_cast(t17)
+  t40 = fn_bf55c8(t39, 0)
+private void DialogManager.OnDestroy()   // 0xce5428
+  t3 = DialogManager.instance
+  t4 = Object.op_Inequality(DialogManager.instance, this)
+  if (!t4) goto Le54b4
+  return
+ Le54b4:
+  DialogManager.instance = null
+  return
+public void DialogManager.SetUpDialog(DialogChoice[] choices, Action<int> onDialogChoice)   // 0xce54dc
+  this.onDialogChoice = onDialogChoice
+  if (choices.Length < 1) goto Le55dc
+  p1 = onDialogChoice
+  p2 = onDialogChoice
+  p3 = 0
+  p4 = 0
+  p5 = choices.Length
+ Le5550:
+  p6 = p1
+  p7 = p2
+  p8 = 0
+ Le5560:
+  if (p8 >= choices[p4].conditions.Length) goto Le55b0
+  t1 = choices[p4].conditions[p8]
+  t2 = choices[p4].conditions[p8].Evaluate()
+  if (!t2) { p11 = p3; goto Le55b4 }
+  if (p4 <u choices.Length) { p8 = p8 + 1; goto Le5560 }
+  goto Le5714
+ Le55b0:
+  p9 = p6
+  p10 = p7
+  p11 = p3 + 1
+ Le55b4:
+  if ((p4 + 1) < choices.Length) { p1 = p9; p2 = p10; p3 = p11; p4 = p4 + 1; p5 = choices.Length; goto Le5550 }
+  if (((choices.Length > 0)) != 0) { p12 = p9; p13 = p10; p14 = 4 - p11; p15 = choices.Length; goto Le55e8 }
+  return
+ Le55dc:
+  return
+ Le55e8:
+  p16 = p12
+  p17 = p13
+  p18 = 0
+  p19 = p14
+  p20 = p15
+ Le55fc:
+  p21 = p16
+  p22 = p17
+  p23 = 0
+  p24 = p20
+ Le560c:
+  if (p23 >= choices[p18].conditions.Length) goto Le565c
+  t3 = choices[p18].conditions[p23]
+  t4 = choices[p18].conditions[p23].Evaluate()
+  if (!t4) { p27 = p19; goto Le56e8 }
+  if (p18 <u choices.Length) { p23 = p23 + 1; p24 = choices.Length; goto Le560c }
+  goto Le5714
+ Le565c:
+  t8 = choices[p18].audioID
+  t9 = this.dialogButtons[p19]
+  t10 = Localization.Get(choices[p18].audioID)
+  t11 = AudioManager.instance
+  t12 = AudioManager.instance.GetID(choices[p18].audioID)
+  t9.SetUp(t10, t12, p18)
+  p27 = p19 + 1
+ Le56e8:
+  if ((p18 + 1) < choices.Length) { p16 = p25; p17 = p26; p18 = p18 + 1; p19 = p27; p20 = choices.Length; goto Le55fc }
+  return
+public void DialogManager.DoDialogChoice(int choice)   // 0xce483c
+  p5 = 0
+  p6 = this.dialogButtons
+ Le4858:
+  if (p5 >= p6.Length) goto Le488c
+  p6[p5].Remove()
+  p5 = p5 + 1
+  p6 = this.dialogButtons
+  goto Le4858
+ Le488c:
+  this.onDialogChoice.Invoke(choice)
+  return
+public void DialogManager.SetSubtitle(string subtitleText)   // 0xcdd870
+  t1 = String.IsNullOrEmpty(subtitleText)
+  if (t1) { p1 = subtitleText; goto Ldd8d8 }
+  t3 = Localization.Get(subtitleText)
+  p1 = t3
+ Ldd8d8:
+  t4 = String.IsNullOrEmpty(p1)
+  this.subtitleBoxRenderer.set_enabled(1 &~ t4)
+  if (this.subtitleTextMeshes.Length < 1) return
+  p6 = 0
+  p8 = this.subtitleTextMeshes.Length
+ Ldd91c:
+  t5 = this.subtitleTextMeshes
+  this.subtitleTextMeshes[p6].set_text(p1)   // virtual Text
+  if ((p6 + 1) < t5.Length) { p6 = p6 + 1; p8 = t5.Length; goto Ldd91c }
+  return
+public void DialogManager..ctor()   // 0xce5718
+  this..ctor[MonoBehaviour]()
+  return

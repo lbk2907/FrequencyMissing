@@ -1,0 +1,274 @@
+#### [RequireComponent] class MusicManager : MonoBehaviour   (typedef 4395)
+  public MusicManager.MusicSettings[] musicSettings;   // 0x20
+  private string currentMusicID;   // 0x28
+  private Dictionary<string,MusicManager.MusicSettings> musicSettingsDictionary;   // 0x30
+  private static MusicManager instance;   // 0x0
+public static MusicManager MusicManager.get_Instance()   // 0xcef5e0
+  t3 = MusicManager.instance
+  t4 = Object.op_Inequality(MusicManager.instance, null)
+  if (t4) return MusicManager.instance
+  t5 = Resources.Load("MusicManager")
+  if (t5 != null) goto Lef73c
+  goto Lef754
+ Lef73c:
+  if (t5 != GameObject) goto Lef840
+ Lef754:
+  t17 = Object.Instantiate<GameObject>(t5, Vector3.zeroVector, Quaternion.identityQuaternion)
+  t18 = t17.GetComponent<MusicManager>()
+  MusicManager.instance = t18
+  MusicManager.instance.Initialize()
+  t19 = MusicManager.instance
+  t20 = MusicManager.instance.get_gameObject()
+  Object.DontDestroyOnLoad(t20)
+  t21 = MusicManager.instance
+  t22 = MusicManager.instance.get_gameObject()
+  t22.set_name("MusicManager")
+  return MusicManager.instance
+ Lef840:
+private void MusicManager.Awake()   // 0xcf0604
+  t3 = MusicManager.instance
+  t4 = Object.op_Inequality(MusicManager.instance, null)
+  if (!t4) return
+  t5 = this.get_gameObject()
+  Object.Destroy(t5)
+  return
+  return
+public void MusicManager.Initialize()   // 0xcf0538
+  if (this.musicSettings.Length < 1) goto Lf05cc
+  p1 = 0
+  p2 = this.musicSettings.Length
+ Lf0598:
+  t1 = this.musicSettings
+  this.musicSettingsDictionary.Add(this.musicSettings[p1].name, this.musicSettings[p1])
+  if ((p1 + 1) < t1.Length) { p1 = p1 + 1; p2 = t1.Length; goto Lf0598 }
+ Lf05cc:
+  t2 = this.GetComponent<AudioSource>()
+  t2.set_loop(true)
+  return
+private void MusicManager.OnDestroy()   // 0xcf06cc
+  t3 = MusicManager.instance
+  t4 = Object.op_Inequality(MusicManager.instance, null)
+  if (!t4) return
+  t7 = MusicManager.instance
+  t8 = Object.op_Equality(MusicManager.instance, this)
+  if (!t8) return
+  MusicManager.instance = null
+  return
+  return
+public Coroutine MusicManager.SetMusicSettings(string musicID)   // 0xcef848
+  t1 = String.op_Equality(musicID, this.currentMusicID)
+  if (!t1) goto Lef89c
+  return null
+ Lef89c:
+  this.StopCoroutine("SetMusicSettingsRoutine")
+  t2 = this.StartCoroutine("SetMusicSettingsRoutine", musicID)
+  return t2
+private IEnumerator MusicManager.SetMusicSettingsRoutine(string musicID)   // starts its coroutine, 0xcf07b0
+public void MusicManager..ctor()   // 0xcf0860
+  t1 = new Dictionary<string,MusicManager.MusicSettings>
+  t1..ctor[Dictionary<string,MusicManager.MusicSettings>]()
+  this.musicSettingsDictionary = t1
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class MusicManager.MusicSettings : object   (typedef 4393)
+  public string name;   // 0x10
+  public AudioClip musicClip;   // 0x18
+  public float volume;   // 0x20
+  public float fadeTime;   // 0x24
+  public bool savePlayTime;   // 0x28
+  public bool bypassEffects;   // 0x29
+  private float <stopTime>k__BackingField;   // 0x2c
+public float MusicManager.MusicSettings.get_stopTime()   // 0xcf08e8
+  return this.<stopTime>k__BackingField
+private void MusicManager.MusicSettings.set_stopTime(float value)   // 0xcf08f0
+  this.<stopTime>k__BackingField = value
+  return
+public void MusicManager.MusicSettings.SetStopTime(float stopTime)   // 0xcf08f8
+  if (!this.savePlayTime) return
+  this.<stopTime>k__BackingField = stopTime
+  return
+public void MusicManager.MusicSettings..ctor()   // 0xcf0908
+  this.fadeTime = 1f
+  this.savePlayTime = true
+  this..ctor[Object]()
+  return
+
+#### class MusicManager.<SetMusicSettingsRoutine>d__11 : object   (typedef 4394)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public MusicManager <>4__this;   // 0x20
+  public string musicID;   // 0x28
+  private bool <isValid>5__2;   // 0x30
+  private MusicManager.MusicSettings <musicSettings>5__3;   // 0x38
+  private bool <useSameClip>5__4;   // 0x40
+  private float <fadeStages>5__5;   // 0x44
+  private float <lerpValue>5__6;   // 0x48
+  private float <startVolume>5__7;   // 0x4c
+private virtual bool MusicManager.<SetMusicSettingsRoutine>d__11.MoveNext()   // 0xcf0924
+  if (this.<>1__state == 2) goto Lf0a2c
+  if (this.<>1__state == 1) goto Lf09f4
+  if (this.<>1__state != 0) goto Lf0f08
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = t1.musicSettingsDictionary
+  t3 = t1.musicSettingsDictionary.ContainsKey(this.musicID)
+  this.<isValid>5__2 = t3
+  if (!t3) goto Lf0ab4
+  t4 = t1.musicSettingsDictionary
+  t5 = t1.musicSettingsDictionary.get_Item(this.musicID)
+  p2 = t5
+  goto Lf0ab8
+ Lf09f4:
+  t6 = this.<>4__this
+  this.<>1__state = -1
+ Lf09fc:
+  if (this.<lerpValue>5__6 !< 1f) goto Lf0a38
+  t7 = this.<lerpValue>5__6
+  t8 = Time.get_deltaTime()
+  if (!this.<isValid>5__2) goto Lf0fc8
+  p7 = this.<musicSettings>5__3.fadeTime
+  goto Lf0fcc
+ Lf0a2c:
+  t9 = this.<>4__this
+  this.<>1__state = -1
+  goto Lf0e5c
+ Lf0a38:
+  t10 = t6.GetComponent<AudioSource>()
+  t10.set_volume(0f)
+  if (this.<useSameClip>5__4) goto Lf0ccc
+  t11 = t6.musicSettingsDictionary
+  t12 = t6.musicSettingsDictionary.get_Item(t6.currentMusicID)
+  t13 = t6.GetComponent<AudioSource>()
+  t14 = t13.get_time()
+  if (!t12.savePlayTime) goto Lf0ccc
+  t12.<stopTime>k__BackingField = t14
+  goto Lf0ccc
+ Lf0ab4:
+  p2 = null
+ Lf0ab8:
+  this.<musicSettings>5__3 = p2
+  if (!this.<isValid>5__2) goto Lf0c00
+  t15 = t1.GetComponent<AudioSource>()
+  t16 = t15.get_clip()
+  t17 = t1.musicSettingsDictionary
+  t18 = this.musicID
+  t19 = t1.musicSettingsDictionary.get_Item(this.musicID)
+  t22 = Object.op_Equality(t16, t19.musicClip)
+  this.<useSameClip>5__4 = t22
+  if (!this.<isValid>5__2) { p3 = 1f; p4 = &this.<useSameClip>5__4; goto Lf0c0c }
+  t23 = t1.musicSettingsDictionary
+  t24 = this.musicID
+  t25 = t1.musicSettingsDictionary.get_Item(this.musicID)
+  t28 = t25.musicClip
+  t29 = Object.op_Inequality(t25.musicClip, null)
+  if (!t29) { p3 = 1f; p4 = &this.<useSameClip>5__4; goto Lf0c0c }
+  t30 = t1.GetComponent<AudioSource>()
+  t31 = t30.get_clip()
+  t33 = Object.op_Inequality(t31, null)
+  if (!t33) { p3 = 1f; p4 = &this.<useSameClip>5__4; goto Lf0c0c }
+  p3 = (this.<useSameClip>5__4 == false ? 2f : 1f)
+  p4 = &this.<useSameClip>5__4
+  goto Lf0c0c
+ Lf0c00:
+  this.<useSameClip>5__4 = false
+  p3 = 1f
+  p4 = &this.<useSameClip>5__4
+ Lf0c0c:
+  this.<fadeStages>5__5 = p3
+  t34 = t1.GetComponent<AudioSource>()
+  t35 = t34.get_clip()
+  t37 = Object.op_Equality(t35, null)
+  if (!t37) goto Lf0c80
+  t38 = t1.GetComponent<AudioSource>()
+  t38.set_volume(0f)
+ Lf0c80:
+  t39 = t1.GetComponent<AudioSource>()
+  t40 = t39.get_clip()
+  t42 = Object.op_Inequality(t40, null)
+  if (!t42) goto Lf0ccc
+  if (!this.<useSameClip>5__4) goto Lf105c
+ Lf0ccc:
+  if (this.<useSameClip>5__4) goto Lf0cf4
+  t43 = t6.GetComponent<AudioSource>()
+  t43.Stop()
+ Lf0cf4:
+  t6.currentMusicID = this.musicID
+  if (!this.<isValid>5__2) goto Lf0ee4
+  this.<startVolume>5__7 = 0f
+  t44 = t6.GetComponent<AudioSource>()
+  t45 = t44.get_volume()
+  this.<lerpValue>5__6 = t45
+  t46 = t6.GetComponent<AudioSource>()
+  t47 = t6.musicSettingsDictionary
+  t48 = t6.musicSettingsDictionary.get_Item(this.musicID)
+  t46.set_bypassEffects(t48.bypassEffects)
+  t49 = t6.GetComponent<AudioSource>()
+  t50 = t6.musicSettingsDictionary
+  t51 = t6.musicSettingsDictionary.get_Item(this.musicID)
+  t49.set_bypassListenerEffects(t51.bypassEffects)
+  if (this.<useSameClip>5__4) goto Lf0e5c
+  t52 = t6.GetComponent<AudioSource>()
+  t53 = t6.musicSettingsDictionary
+  t54 = t6.musicSettingsDictionary.get_Item(this.musicID)
+  t52.set_clip(t54.musicClip)
+  t55 = t6.GetComponent<AudioSource>()
+  t55.Play()
+  t56 = t6.GetComponent<AudioSource>()
+  t57 = t6.musicSettingsDictionary
+  t58 = t6.musicSettingsDictionary.get_Item(this.musicID)
+  t59 = t58.<stopTime>k__BackingField
+  t56.set_time(t58.<stopTime>k__BackingField)
+ Lf0e5c:
+  if (this.<startVolume>5__7 !< 1f) goto Lf0e8c
+  t60 = this.<startVolume>5__7
+  t61 = Time.get_deltaTime()
+  if (!this.<isValid>5__2) goto Lf0f10
+  p6 = this.<musicSettings>5__3.fadeTime
+  goto Lf0f14
+ Lf0e8c:
+  t62 = t9.GetComponent<AudioSource>()
+  t63 = t9.musicSettingsDictionary
+  t64 = t9.musicSettingsDictionary.get_Item(this.musicID)
+  t62.set_volume(t64.volume)
+  goto Lf0f08
+ Lf0ee4:
+  t65 = t6.GetComponent<AudioSource>()
+  t65.set_clip(null)
+ Lf0f08:
+  p8 = 0
+  goto Lf1044
+ Lf0f10:
+  p6 = 0f
+ Lf0f14:
+  this.<startVolume>5__7 = t60 + (t61 / (p6 / this.<fadeStages>5__5))
+  t66 = t9.GetComponent<AudioSource>()
+  t67 = this.<lerpValue>5__6
+  t68 = t9.musicSettingsDictionary
+  t69 = t9.musicSettingsDictionary.get_Item(this.musicID)
+  t70 = (this.<startVolume>5__7 < 0f ? 0f : (this.<startVolume>5__7 > 1f ? 1f : this.<startVolume>5__7))
+  t66.set_volume(t67 + ((t69.volume - t67) * t70))
+  this.<>2__current = null
+  this.<>1__state = 2
+  p8 = 1
+  goto Lf1044
+ Lf0fc8:
+  p7 = 0f
+ Lf0fcc:
+  this.<lerpValue>5__6 = t7 + (t8 / (p7 / this.<fadeStages>5__5))
+  t71 = t7 + (t8 / (p7 / this.<fadeStages>5__5))
+  t72 = t6.GetComponent<AudioSource>()
+  t73 = (this.<lerpValue>5__6 < 0f ? 0f : (this.<lerpValue>5__6 > 1f ? 1f : this.<lerpValue>5__6))
+  t72.set_volume(this.<startVolume>5__7 + ((0f - this.<startVolume>5__7) * t73))
+  this.<>2__current = null
+  this.<>1__state = 1
+  p8 = 1
+ Lf1044:
+  return p8
+ Lf105c:
+  this.<lerpValue>5__6 = 0f
+  t74 = t1.GetComponent<AudioSource>()
+  t75 = t74.get_volume()
+  this.<startVolume>5__7 = t75
+  p1 = t75
+  goto Lf09fc

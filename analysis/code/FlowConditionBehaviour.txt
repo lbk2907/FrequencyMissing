@@ -1,0 +1,30 @@
+#### class FlowConditionBehaviour : BaseBehaviour   (typedef 4369)
+  public ConditionBehaviour[] conditions;   // 0x28
+  public FlowNode targetNode;   // 0x30
+public Condition[] FlowConditionBehaviour.GetConditions()   // 0xce9ca4
+  t1 = new Condition[] (length this.conditions.Length)
+  if (t1.Length < 1) return t1
+  p1 = 0
+ Le9d28:
+  t2 = ScriptableObject.CreateInstance<Condition>()
+  if (t2 == null) goto Le9d4c
+  t3 = klass(t1)[0x40]
+  t4 = isinst(t2, klass(t1)[0x40])
+  if (t4 == 0) goto Le9df8
+ Le9d4c:
+  t1[p1] = t2
+  t5 = t1[p1]
+  t6 = this.conditions[p1].evaluationState
+  t7 = this.conditions[p1].id
+  t1[p1].conditionID = this.conditions[p1].conditionID
+  t1[p1].id = t7
+  t8 = t1.Length
+  t1[p1].evaluationState = t6
+  if ((p1 + 1) < t8) { p1 = p1 + 1; p2 = p1; goto Le9d28 }
+  return t1
+ Le9df8:
+  t9 = throw_cast(t4)
+  t10 = fn_bf55c8(t9, 0)
+public void FlowConditionBehaviour..ctor()   // 0xce9f6c
+  this..ctor[MonoBehaviour]()
+  return

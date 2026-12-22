@@ -1,0 +1,45 @@
+#### class Location : BaseBehaviour   (typedef 4372)
+  public string locationName;   // 0x28
+  public Interaction enterInteraction;   // 0x30
+  public Interaction exitInteraction;   // 0x38
+  public Interaction[] locationInteractions;   // 0x40
+public LocationData Location.GetLocationData()   // 0xcea28c
+  t1 = new InteractionData[] (length this.locationInteractions.Length)
+  if (t1.Length < 1) goto Lea384
+  p1 = 0
+ Lea310:
+  t2 = this.locationInteractions[p1]
+  t3 = this.locationInteractions[p1].GetInteractionData()
+  if (t3 == null) goto Lea354
+  t4 = klass(t1)[0x40]
+  t5 = isinst(t3, klass(t1)[0x40])
+  if (t5 == 0) goto Lea45c
+ Lea354:
+  t1[p1] = t3
+  if ((p1 + 1) < t1.Length) { p1 = p1 + 1; p2 = p1; goto Lea310 }
+ Lea384:
+  t6 = ScriptableObject.CreateInstance<LocationData>()
+  t11 = this.enterInteraction
+  t12 = this.id
+  t13 = this.locationName
+  t14 = Object.op_Inequality(this.enterInteraction, null)
+  if (!t14) { p5 = null; goto Lea3e4 }
+  t15 = this.enterInteraction
+  t16 = this.enterInteraction.GetInteractionData()
+  p5 = t16
+ Lea3e4:
+  t19 = this.exitInteraction
+  t20 = Object.op_Inequality(this.exitInteraction, null)
+  if (!t20) { p6 = null; goto Lea420 }
+  t21 = this.exitInteraction
+  t22 = this.exitInteraction.GetInteractionData()
+  p6 = t22
+ Lea420:
+  t6.Initialize(t12, t13, p5, p6, t1)
+  return t6
+ Lea45c:
+  t23 = throw_cast(t5)
+  t24 = fn_bf55c8(t23, 0)
+public void Location..ctor()   // 0xcea468
+  this..ctor[MonoBehaviour]()
+  return

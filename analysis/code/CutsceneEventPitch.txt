@@ -1,0 +1,139 @@
+#### class CutsceneEventPitch : CutsceneBase   (typedef 4292)
+  public AudioBase audioBase;   // 0x28
+  public string audioBaseString;   // 0x30
+  public float animationTime;   // 0x38
+  public CutsceneEventPitch.AnimationMode mode;   // 0x3c
+  public AnimationCurve animationCurve;   // 0x40
+  public float pitchTarget;   // 0x48
+public override void CutsceneEventPitch.Initialize()   // 0xcdfab8
+  t3 = this.audioBase
+  t4 = Object.op_Equality(this.audioBase, null)
+  if (!t4) goto Ldfb54
+  t5 = AudioManager.instance
+  t6 = AudioManager.instance.GetAudio(this.audioBaseString)
+  this.audioBase = t6
+ Ldfb54:
+  this.<length>k__BackingField = this.animationTime
+  return
+public override void CutsceneEventPitch.Play()   // 0xcdfb6c
+  if (this.mode != 0) { p1 = this.mode; goto Ldfb98 }
+  t1 = this.CurveRoutine()
+  this.StartCoroutine(t1)
+  p1 = this.mode
+ Ldfb98:
+  if (p1 != CutsceneEventPitch.AnimationMode.Target) return
+  t2 = this.TargetRoutine()
+  this.StartCoroutine(t2)
+  return
+  return
+private IEnumerator CutsceneEventPitch.CurveRoutine()   // starts its coroutine, 0xcdfbc4
+private IEnumerator CutsceneEventPitch.TargetRoutine()   // starts its coroutine, 0xcdfc30
+public void CutsceneEventPitch..ctor()   // 0xcdfcec
+  this.mode = CutsceneEventPitch.AnimationMode.Target
+  t1 = new Keyframe[] (length 2)
+  &sp-40..ctor[Keyframe](0f, 0f, -1f, 1f)
+  t1[0].m_Time = 0f
+  t1[0].m_Value = 0f
+  t1[0].m_InTangent = 0f
+  t1[0].m_OutTangent = 0f
+  t1[0].m_OutWeight = 0f
+  t1[0].m_WeightedMode = 0
+  t1[0].m_InWeight = 0f
+  &sp-60..ctor[Keyframe](1f, 1f, 1f, -1f)
+  t1[1].m_OutWeight = 0f
+  t1[1].m_WeightedMode = 0
+  t1[1].m_InWeight = 0f
+  t1[1].m_Time = 0f
+  t1[1].m_Value = 0f
+  t1[1].m_InTangent = 0f
+  t1[1].m_OutTangent = 0f
+  t2 = new AnimationCurve
+  t2..ctor[AnimationCurve](t1)
+  this.animationCurve = t2
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CutsceneEventPitch.AnimationMode : Enum   (typedef 4289)
+  public int value__;   // 0x10
+  public static const CutsceneEventPitch.AnimationMode Curve; = 0   // 0x0
+  public static const CutsceneEventPitch.AnimationMode Target; = 1   // 0x0
+
+#### class CutsceneEventPitch.<CurveRoutine>d__9 : object   (typedef 4290)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CutsceneEventPitch <>4__this;   // 0x20
+  private float <animationValue>5__2;   // 0x28
+private virtual bool CutsceneEventPitch.<CurveRoutine>d__9.MoveNext()   // 0xcdfe38
+  if (this.<>1__state == 1) goto Ldfe6c
+  if (this.<>1__state != 0) goto Ldfedc
+  t1 = this.<>4__this
+  this.<animationValue>5__2 = 0f
+  p1 = 0f
+  p2 = -1
+  goto Ldfe74
+ Ldfe6c:
+  p1 = this.<animationValue>5__2
+  p2 = -1
+ Ldfe74:
+  this.<>1__state = -1
+  if (p1 !< t1.animationTime) goto Ldfedc
+  t2 = t1.animationTime
+  t3 = Time.get_deltaTime()
+  t4 = t1.animationCurve
+  this.<animationValue>5__2 = p1 + t3
+  t5 = t1.audioBase
+  t6 = t4.Evaluate(p1 + t3)
+  t5.SetPitch(t6)   // virtual AudioBase
+  this.<>2__current = null
+  this.<>1__state = 1
+  p3 = 1
+  goto Ldfee0
+ Ldfedc:
+  p3 = 0
+ Ldfee0:
+  return p3
+
+#### class CutsceneEventPitch.<TargetRoutine>d__10 : object   (typedef 4291)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CutsceneEventPitch <>4__this;   // 0x20
+  private float <originalPitch>5__2;   // 0x28
+  private float <lerpValue>5__3;   // 0x2c
+private virtual bool CutsceneEventPitch.<TargetRoutine>d__10.MoveNext()   // 0xcdff40
+  if (this.<>1__state == 1) goto Ldff9c
+  if (this.<>1__state != 0) goto Le0040
+  t1 = this.<>4__this
+  this.<>1__state = -1
+  t2 = t1.audioBase.GetPitch()   // virtual AudioBase
+  this.<lerpValue>5__3 = 0f
+  this.<originalPitch>5__2 = t2
+  t3 = Time.get_deltaTime()
+  p1 = t3
+  p2 = 0f
+  goto Ldffc0
+ Ldff9c:
+  t4 = this.<lerpValue>5__3
+  t5 = this.<>4__this
+  this.<>1__state = -1
+  if (t4 !< 1f) goto Le0040
+  t6 = Time.get_deltaTime()
+  p1 = t6
+  p2 = t4
+ Ldffc0:
+  t7 = p2 + (p1 / t1.animationTime)
+  t8 = t1.animationCurve
+  this.<lerpValue>5__3 = p2 + (p1 / t1.animationTime)
+  t9 = t1.animationTime
+  t10 = this.<originalPitch>5__2
+  t11 = t1.pitchTarget
+  t12 = t1.audioBase
+  t13 = t8.Evaluate(t7)
+  t12.SetPitch(t10 + ((t11 - t10) * ((t13 < 0f ? 0f : (t13 > 1f ? 1f : t13)))))   // virtual AudioBase
+  this.<>2__current = null
+  this.<>1__state = 1
+  p3 = 1
+  goto Le0044
+ Le0040:
+  p3 = 0
+ Le0044:
+  return p3

@@ -1,0 +1,39 @@
+#### class CodeNodeStopAct : CodeNodeTarget   (typedef 4284)
+  public CodeNodeStartAct[] targetNodes;   // 0x20
+public override Coroutine CodeNodeStopAct.Play()   // 0xcdf5d8
+  if (this.targetNodes.Length < 1) { p3 = this; goto Ldf628 }
+  p1 = 0
+  p2 = this.targetNodes.Length
+ Ldf604:
+  t1 = this.targetNodes[p1]
+  t2 = this.targetNodes
+  this.targetNodes[p1].Stop()
+  if ((p1 + 1) < t2.Length) { p1 = p1 + 1; p2 = t2.Length; goto Ldf604 }
+ Ldf628:
+  t3 = p3.Wait()
+  t4 = this.StartCoroutine(t3)
+  return t4
+private IEnumerator CodeNodeStopAct.Wait()   // starts its coroutine, 0xcdf650
+public void CodeNodeStopAct..ctor()   // 0xcdf6d0
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CodeNodeStopAct.<Wait>d__2 : object   (typedef 4283)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+private virtual bool CodeNodeStopAct.<Wait>d__2.MoveNext()   // 0xcdf6dc
+  if (this.<>1__state == 0) goto Ldf720
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  p1 = -1
+  goto Ldf760
+ Ldf720:
+  t1 = this.<>1__state
+  this.<>1__state = -1
+  t2 = new WaitForSeconds
+  t2..ctor[WaitForSeconds](0.1f)
+  this.<>2__current = t2
+  p1 = 1
+ Ldf760:
+  t3 = this.<>1__state
+  this.<>1__state = p1
+  return (this.<>1__state == 0)

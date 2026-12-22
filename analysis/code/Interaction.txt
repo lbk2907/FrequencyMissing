@@ -1,0 +1,46 @@
+#### class Interaction : BaseBehaviour   (typedef 4371)
+  public string interactionName;   // 0x28
+  public FlowNode[] flowNodes;   // 0x30
+  public ConditionBehaviour[] conditionBehaviours;   // 0x38
+public InteractionData Interaction.GetInteractionData()   // 0xcea048
+  t1 = new InteractionFlowNode[] (length this.flowNodes.Length)
+  if (t1.Length < 1) goto Lea158
+  p6 = 0
+ Lea0dc:
+  t2 = this.flowNodes[p6]
+  t3 = this.flowNodes[p6].GetFlowNodeData()   // virtual FlowNode
+  if (t3 == null) goto Lea128
+  t4 = klass(t1)[0x40]
+  t5 = isinst(t3, klass(t1)[0x40])
+  if (t5 == 0) { p18 = t5; goto Lea278 }
+ Lea128:
+  t1[p6] = t3
+  if ((p6 + 1) < t1.Length) { p1 = p9; p2 = p10; p3 = p11; p4 = p12; p5 = p13; p6 = p6 + 1; p7 = p6; p8 = p14; goto Lea0dc }
+  p15 = p13
+ Lea158:
+  t6 = new Condition[] (length this.conditionBehaviours.Length)
+  if (t6.Length < 1) goto Lea228
+  p16 = 0
+  p17 = 32
+ Lea198:
+  t7 = ScriptableObject.CreateInstance<Condition>()
+  t8 = (this.conditionBehaviours[0x0 + p17*1])[0x28]
+  t9 = (this.conditionBehaviours[0x0 + p17*1])[0x30]
+  t7.id = (this.conditionBehaviours[0x0 + p17*1])[0x20]
+  t7.conditionID = t8
+  t7.evaluationState = t9
+  t10 = klass(t6)[0x40]
+  t11 = isinst(t7, klass(t6)[0x40])
+  if (t11 == 0) { p18 = t11; goto Lea278 }
+  t6[0x0 + p17*1] = t7
+  if ((p16 + 1) < t6.Length) { p16 = p16 + 1; p17 = p17 + 8; goto Lea198 }
+ Lea228:
+  t12 = ScriptableObject.CreateInstance<InteractionData>()
+  t12.Initialize(this.id, this.interactionName, t1, t6)
+  return t12
+ Lea278:
+  t13 = throw_cast(p18, p19, p20)
+  t14 = fn_bf55c8(t13, 0)
+public void Interaction..ctor()   // 0xcea284
+  this..ctor[MonoBehaviour]()
+  return

@@ -1,0 +1,11 @@
+#### class CutsceneSetTransitionAudio : CutsceneBase   (typedef 4301)
+  public string audioBaseString;   // 0x28
+public override void CutsceneSetTransitionAudio.Initialize()   // 0xce0958
+  this.<length>k__BackingField = 0.1f
+  return
+public override void CutsceneSetTransitionAudio.Play()   // 0xce0968
+  LocationManager.instance.transitionAudioID = this.audioBaseString
+  return
+public void CutsceneSetTransitionAudio..ctor()   // 0xce09c4
+  this..ctor[MonoBehaviour]()
+  return

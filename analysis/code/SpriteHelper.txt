@@ -1,0 +1,19 @@
+#### class SpriteHelper : MonoBehaviour   (typedef 4414)
+  public string sortingLayer;   // 0x20
+  public int sortingOrder;   // 0x28
+private void SpriteHelper.Awake()   // 0xcf3584
+  this.FixOrder()
+  return
+[ContextMenu] private void SpriteHelper.FixOrder()   // 0xcf3588
+  t1 = this.GetComponent<Renderer>()
+  t3 = Object.op_Inequality(t1, null)
+  if (!t3) return
+  t4 = this.GetComponent<Renderer>()
+  t4.set_sortingLayerName(this.sortingLayer)
+  t5 = this.GetComponent<Renderer>()
+  t5.set_sortingOrder(this.sortingOrder)
+  return
+  return
+public void SpriteHelper..ctor()   // 0xcf3664
+  this..ctor[MonoBehaviour]()
+  return

@@ -1,0 +1,35 @@
+#### class CodeNodeNewGame : CodeNodeTarget   (typedef 4278)
+  public SaveManager saveManager;   // 0x20
+public override Coroutine CodeNodeNewGame.Play()   // 0xcdeb20
+  t1 = this.PlayRoutine()
+  t2 = this.StartCoroutine(t1)
+  return t2
+private IEnumerator CodeNodeNewGame.PlayRoutine()   // starts its coroutine, 0xcdeb40
+public void CodeNodeNewGame..ctor()   // 0xcdebd4
+  this..ctor[MonoBehaviour]()
+  return
+
+#### class CodeNodeNewGame.<PlayRoutine>d__2 : object   (typedef 4277)
+  private int <>1__state;   // 0x10
+  private object <>2__current;   // 0x18
+  public CodeNodeNewGame <>4__this;   // 0x20
+private virtual bool CodeNodeNewGame.<PlayRoutine>d__2.MoveNext()   // 0xcdebe0
+  if (this.<>1__state == 0) goto Ldec5c
+  if (this.<>1__state != 1) return (this.<>1__state == 0)
+  t1 = this.<>1__state
+  t2 = this.<>4__this
+  this.<>1__state = -1
+  t2.saveManager.NewGame()
+  return (this.<>1__state == 0)
+ Ldec5c:
+  t3 = LocationManager.instance
+  t4 = this.<>1__state
+  this.<>1__state = -1
+  t3.transitionAudioID = ""
+  t5 = MusicManager.get_Instance()
+  t5.SetMusicSettings("ChapterEnd")
+  t6 = LocationManager.instance
+  t7 = LocationManager.instance.ChangeLocation("")
+  this.<>2__current = t7
+  this.<>1__state = 1
+  return (this.<>1__state == 0)
