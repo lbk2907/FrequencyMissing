@@ -1,7 +1,7 @@
 # This PC's own path to Unity.exe, kept by build.cmd
 build-settings.txt
 
-# Made while building: see README.txt
+# Made while building: see README.md
 /build/
 
 # Unity's own working files
