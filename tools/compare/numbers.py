@@ -6,7 +6,7 @@ S = R + '/build/compare/'; sys.argv = ['x']; sys.path.insert(0, R + '/tools')
 import re,glob,struct
 f32=lambda x:struct.unpack('<f',struct.pack('<f',float(x)))[0]
 orig={}
-for f in glob.glob(R+'/analysis/code/*.txt'):
+for f in glob.glob(R+'/analysis/*.txt'):
     cur=None
     for l in open(f,encoding='utf8'):
         m=re.match(r'(?:\[.*?\] )?(?:public |private |protected |internal )?.*? ([\w.<>`]+)\((.*)\)   // 0x',l)

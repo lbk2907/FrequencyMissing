@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+// PORT: PlayerPrefs became PortSaves here (see SaveManager)
 public static class Localization
 {
     public static bool localizationHasBeenSet = false;
@@ -18,7 +19,7 @@ public static class Localization
         {
             if (!localizationHasBeenSet)
             {
-                language = PlayerPrefs.GetString("Language", "English");
+                language = PortSaves.GetString("Language", "English");
             }
             return mDictionary;
         }
@@ -36,7 +37,7 @@ public static class Localization
         {
             if (!localizationHasBeenSet)
             {
-                LoadDictionary(PlayerPrefs.GetString("Language", "English"));
+                LoadDictionary(PortSaves.GetString("Language", "English"));
             }
             return mLanguages;
         }
@@ -50,7 +51,7 @@ public static class Localization
             if (string.IsNullOrEmpty(mLanguage))
             {
                 string[] known = knownLanguages;
-                mLanguage = PlayerPrefs.GetString("Language", known != null ? known[0] : "English");
+                mLanguage = PortSaves.GetString("Language", known != null ? known[0] : "English");
                 LoadAndSelect(mLanguage);
             }
             return mLanguage;
@@ -104,7 +105,7 @@ public static class Localization
         mOldDictionary.Clear();
         if (string.IsNullOrEmpty(value))
         {
-            PlayerPrefs.DeleteKey("Language");
+            PortSaves.DeleteKey("Language");
         }
         return false;
     }
@@ -162,7 +163,7 @@ public static class Localization
                     mOldDictionary.Clear();
                     mLanguageIndex = i;
                     mLanguage = language;
-                    PlayerPrefs.SetString("Language", mLanguage);
+                    PortSaves.SetString("Language", mLanguage);
                     return true;
                 }
             }
@@ -189,7 +190,7 @@ public static class Localization
     public static void Set(string languageName, Dictionary<string, string> dictionary)
     {
         mLanguage = languageName;
-        PlayerPrefs.SetString("Language", mLanguage);
+        PortSaves.SetString("Language", mLanguage);
         mOldDictionary = dictionary;
         localizationHasBeenSet = false;
         mLanguageIndex = -1;
@@ -201,7 +202,7 @@ public static class Localization
     {
         if (!localizationHasBeenSet)
         {
-            language = PlayerPrefs.GetString("Language", "English");
+            language = PortSaves.GetString("Language", "English");
         }
         string mobileKey = key + " Mobile";
         if (mLanguageIndex != -1 && mDictionary.TryGetValue(mobileKey, out string[] texts))

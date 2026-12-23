@@ -109,15 +109,16 @@ public class AudioActLine : AudioBase
         return manager.language + "/" + manager.levelName + "/" + transform.parent.name + "/" + gameObject.name;
     }
 
+    // PORT: PlayerPrefs became PortSaves here and in IsUsed (see SaveManager)
     // 0xce173c
     public void SetUsed()
     {
-        PlayerPrefs.SetInt(GetClipPath() + "_AUDIO_USED", 1);
+        PortSaves.SetInt(GetClipPath() + "_AUDIO_USED", 1);
     }
 
     // 0xce1798
     public bool IsUsed()
     {
-        return PlayerPrefs.GetInt(GetClipPath() + "_AUDIO_USED", 0) == 1;
+        return PortSaves.GetInt(GetClipPath() + "_AUDIO_USED", 0) == 1;
     }
 }

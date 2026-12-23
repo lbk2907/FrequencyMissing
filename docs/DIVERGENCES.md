@@ -2,7 +2,8 @@
 
 The C# in `unity\Assets\Scripts\Assembly-CSharp` was rewritten from the game's machine code. Scenes, sounds and pictures were
 recovered from its data files with AssetRipper 2.0.0. `build.cmd` builds it with Unity 6000.0.59f2, the original's own
-version, with no errors. It starts and runs on Windows (2026-12-22); the controls have not been played with yet.
+version, with no errors. It was played on Windows with the keyboard, all four chapters to the end, without an error in
+Unity's log (2026-12-23).
 
 How it was checked:
 
@@ -29,16 +30,28 @@ ODD (looks like a mistake, and is the original's own behaviour) and REQUESTED (d
 ## Code
 
 - PORT-SIDE: mouse and keyboard, in `Assets\Scripts\Port\PortInput.cs`. The original reads only touches. PortInput adds
-  two fingers of its own, the left mouse button and Space (moved with the arrow keys), which `InputManager` reads
+  two fingers of its own, the left mouse button and Shift (moved with the arrow keys and Space), which `InputManager` reads
   together with the real touches, so everything else works as on the phone. `README.txt` has the keys. The changes in
   the original's code are marked `PORT:`:
   - `InputManager` reads `PortInput.touches` instead of `Input.touches`, in `SuspensionInitiate` and `CalculateInput`.
   - `InputManager.GetSkipInput` also skips on Enter. Enter does only the skip: a real three-finger tap also puts three
     fingers on the screen, with their sounds.
   - `WorldTutorialBossPuzzle` and `LockerBossPuzzle` read `PortInput.GetMouseButton(0)` and `GetMouseButtonDown(0)`
-    instead of Unity's, so that Space counts as the finger there too: on a phone, Unity reports a finger on the
+    instead of Unity's, so that Shift counts as the finger there too: on a phone, Unity reports a finger on the
     screen as mouse button 0.
-  - `tools\compare.py` compiles the code with a stand-in for PortInput, and leaves PortInput out of the comparison.
+  - `tools\compare.py` compiles the code with stand-ins for PortInput and PortSaves, and leaves both out of the
+    comparison.
+- PORT-SIDE: tones for the keyboard, in `Assets\Scripts\Port\PortTones.cs`, for the switches C (auto-center) and H (keep
+  holding), and for the finger while keep holding is on. The game's own sounds cannot tell that: a finger put down and a
+  finger lifted play the same recording (`InterfacePressRelease_SFX`). The tones are made by the code. Switching keep
+  holding off lifts a finger that was kept down, with both tones, one after the other. The two switches
+  are kept in `keyboard.txt`, next to Unity's log, because `SaveManager.ClearSaves` wipes everything in the saves.
+- REQUESTED: the saves are in a file, `saves.txt`, next to Unity's log, in `Assets\Scripts\Port\PortSaves.cs`. The
+  original saves with Unity's PlayerPrefs, which are a file on a phone and the registry on Windows. PortSaves has the
+  same calls, and `SaveManager`, `AudioActLine` and `Localization` call it instead; each is marked `PORT:`. What is
+  saved, and when, is the original's. A changed value is written after the frame it changed in, by a thread of its
+  own. Checked outside the game on Unity's own Mono (2026-12-22): values kept over a restart, every kind of
+  character, a file held by another program, and closing while a write is under way.
 - N-A: Esc does nothing. The game has no menu to go back to, and the original reads no Back button.
 - INVENTED: a few empty analytics calls. The original's analytics do nothing, and its compiler left no trace of which
   empty method was called. `_ = AnalyticsManager.Instance;` stands in those places. The `timed` value given to `LogEvent`

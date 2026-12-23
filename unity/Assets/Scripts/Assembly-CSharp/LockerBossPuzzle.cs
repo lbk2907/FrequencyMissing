@@ -33,7 +33,7 @@ public class LockerBossPuzzle : BaseBossPuzzle
                 puzzleAudioSource.PlayScheduled(nextEventTime);
                 nextEventTime += beatTimer;
             }
-            // PORT: Input.GetMouseButtonDown(0), with Space as the finger too
+            // PORT: Input.GetMouseButtonDown(0), with Shift as the finger too
             if (canHit && PortInput.GetMouseButtonDown(0))
             {
                 canHit = false;

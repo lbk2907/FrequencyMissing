@@ -4,12 +4,14 @@ build-settings.txt
 # Made while building, or by the tools: see README.txt
 build/
 
+# AssetRipper, over GitHub's limit for a file: README.txt says where to get it
+tools/AssetRipper*/
+
 # The original game: bring your own copy (see README.txt)
 original/
 
-# Unity's own engine files from the unpacked original: no tool reads them, and they are Unity's, not the game's
-game/lib/*/libunity.so
-game/lib/*/libmain.so
+# Python's own working files
+__pycache__/
 
 # Unity's own working files
 unity/Library/

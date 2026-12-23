@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// PORT: Input.GetMouseButton(0) became PortInput.GetMouseButton(0) here, so that Space counts as the finger too
+// PORT: Input.GetMouseButton(0) became PortInput.GetMouseButton(0) here, so that Shift counts as the finger too
 public class WorldTutorialBossPuzzle : BaseBossPuzzle
 {
     public WorldTutorialInteractionAct[] tutorialInteractions;

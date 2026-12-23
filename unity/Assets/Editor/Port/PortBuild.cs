@@ -17,7 +17,7 @@ public static class PortBuild
         Debug.Log("PORTBUILD ICON: " + (icon != null ? icon.width + "x" + icon.height : "missing") + " for sizes "
             + string.Join(",", sizes) + "; set: " + PlayerSettings.GetIcons(standalone, IconKind.Any).Count(t => t == icon));
         var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-        var report = BuildPipeline.BuildPlayer(scenes, "../build/game/Frequency Missing.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
+        var report = BuildPipeline.BuildPlayer(scenes, "../build/Frequency Missing/Frequency Missing.exe", BuildTarget.StandaloneWindows64, BuildOptions.None);
         Debug.Log("PORTBUILD RESULT: " + report.summary.result + " errors=" + report.summary.totalErrors + " warnings=" + report.summary.totalWarnings);
         if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
     }

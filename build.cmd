@@ -1,5 +1,5 @@
 @echo off
-rem Builds the Windows game into build\game with Unity 6000.0.59f2, the version the original was made with.
+rem Builds the Windows game into build\Frequency Missing with Unity 6000.0.59f2, the version the original was made with.
 rem It always asks where Unity.exe is; Enter keeps the path it shows. That is the path used last time, which it keeps
 rem in build-settings.txt (this PC's own: .gitignore leaves it out of the repository), or else Unity Hub's own folder
 rem for editors. A folder holding Unity.exe, or holding Editor\Unity.exe, is taken too.
@@ -25,7 +25,7 @@ endlocal
 if not exist "%HERE%build" mkdir "%HERE%build"
 "%UNITY%" -batchmode -quit -projectPath "%HERE%unity" -buildTarget Win64 -executeMethod PortBuild.BuildWindows -logFile "%HERE%build\unity.log"
 if errorlevel 1 goto failed
-echo Built build\game\Frequency Missing.exe
+echo Built build\Frequency Missing\Frequency Missing.exe
 exit /b 0
 :notfound
 echo There is no Unity.exe at "%UNITY%".

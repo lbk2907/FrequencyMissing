@@ -1,12 +1,13 @@
 """Lists the game's IL2CPP (arm64) methods as pseudo-C#, with the game's own names and texts.
 
-   py -3 -X utf8 tools\\decompile.py            every class, one file each, into analysis\\code
+   py -3 -X utf8 tools\\decompile.py            every class, one file each, into analysis
    py -3 -X utf8 tools\\decompile.py <regex>    prints the classes whose name matches
 
    Needs: pip package capstone, and tools\\unpack.py run first.
    Reading it: !> means "not greater, or not a number"; tN is a value kept under a name; pN is a value that differs
    by the way a label was reached; "copy of &a+0x20 (68 bytes)" is an array element taken out whole."""
 import os, re, struct, sys
+sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/')
 sys.path.insert(0, ROOT + '/tools')
 from il2cpp import *
@@ -984,8 +985,8 @@ if __name__ == '__main__':
         # nested classes go into the file of the class around them
         files = {}
         for t in sorted(mine, key=lambda t: g.tdname(t).count('.')): files.setdefault(g.tdname(t).split('.')[0], []).append(listing(t))
-        os.makedirs(ROOT + '/analysis/code', exist_ok=True)
+        os.makedirs(ROOT + '/analysis', exist_ok=True)
         for n, L in files.items():
-            with open(f'{ROOT}/analysis/code/{re.sub(r"[<>`]", "_", n)}.txt', 'w', encoding='utf8', newline='\n') as f: f.write('\n'.join(L))
+            with open(f'{ROOT}/analysis/{re.sub(r"[<>`]", "_", n)}.txt', 'w', encoding='utf8', newline='\n') as f: f.write('\n'.join(L))
         txt = ''.join('\n'.join(L) for L in files.values())
         print('classes', len(mine), 'files', len(files), 'failed methods', txt.count(' FAILED '), 'not understood', txt.count('!! '))

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+// PORT: PlayerPrefs became PortSaves here, which keeps the saves in a file instead of the Windows registry
 public class SaveManager : MonoBehaviour
 {
     [Serializable]
@@ -48,7 +49,7 @@ public class SaveManager : MonoBehaviour
             bool allCompleted = true;
             for (int i = 0; i < levels.Length; i++)
             {
-                allCompleted &= PlayerPrefs.GetInt(levels[i] + "_COMPLETED" + overrideString, 0) == 1;
+                allCompleted &= PortSaves.GetInt(levels[i] + "_COMPLETED" + overrideString, 0) == 1;
             }
             if (!allCompleted)
             {
@@ -141,7 +142,7 @@ public class SaveManager : MonoBehaviour
     {
         for (int i = 0; i < levels.Length; i++)
         {
-            if (PlayerPrefs.GetInt(levels[i] + "_COMPLETED" + overrideString, 0) != 1)
+            if (PortSaves.GetInt(levels[i] + "_COMPLETED" + overrideString, 0) != 1)
             {
                 LoadingManager.Instance.SetState(true);
                 playingSession = true;
@@ -162,7 +163,7 @@ public class SaveManager : MonoBehaviour
         }
         for (int i = 0; i < index; i++)
         {
-            PlayerPrefs.SetInt(levels[i] + "_COMPLETED" + overrideString, 1);
+            PortSaves.SetInt(levels[i] + "_COMPLETED" + overrideString, 1);
         }
         playingSession = true;
         regularMenuRoot.SetActive(false);
@@ -184,7 +185,7 @@ public class SaveManager : MonoBehaviour
         {
             return boolsToApply[id + overrideString];
         }
-        return PlayerPrefs.GetInt(id + overrideString, 0) == 1;
+        return PortSaves.GetInt(id + overrideString, 0) == 1;
     }
 
     // 0xceb9f8
@@ -192,7 +193,7 @@ public class SaveManager : MonoBehaviour
     {
         if (immediate)
         {
-            PlayerPrefs.SetInt(id + overrideString, value ? 1 : 0);
+            PortSaves.SetInt(id + overrideString, value ? 1 : 0);
         }
         else if (boolsToApply.ContainsKey(id + overrideString))
         {
@@ -209,7 +210,7 @@ public class SaveManager : MonoBehaviour
     {
         if (immediate)
         {
-            PlayerPrefs.SetInt(id + manualOverride, value ? 1 : 0);
+            PortSaves.SetInt(id + manualOverride, value ? 1 : 0);
         }
         else if (boolsToApply.ContainsKey(id + manualOverride))
         {
@@ -228,7 +229,7 @@ public class SaveManager : MonoBehaviour
         {
             return stringsToApply[id + overrideString];
         }
-        return PlayerPrefs.GetString(id + overrideString, "");
+        return PortSaves.GetString(id + overrideString, "");
     }
 
     // 0xcef0f0
@@ -236,7 +237,7 @@ public class SaveManager : MonoBehaviour
     {
         if (immediate)
         {
-            PlayerPrefs.SetString(id + overrideString, value);
+            PortSaves.SetString(id + overrideString, value);
         }
         else if (stringsToApply.ContainsKey(id + overrideString))
         {
@@ -253,7 +254,7 @@ public class SaveManager : MonoBehaviour
     {
         if (immediate)
         {
-            PlayerPrefs.SetString(id + manualOverride, value);
+            PortSaves.SetString(id + manualOverride, value);
         }
         else if (stringsToApply.ContainsKey(id + manualOverride))
         {
@@ -275,7 +276,7 @@ public class SaveManager : MonoBehaviour
         }
         for (int i = 0; i < boolKeys.Count; i++)
         {
-            PlayerPrefs.SetInt(boolKeys[i], boolsToApply[boolKeys[i]] ? 1 : 0);
+            PortSaves.SetInt(boolKeys[i], boolsToApply[boolKeys[i]] ? 1 : 0);
         }
         List<string> stringKeys = new List<string>();
         foreach (string key in stringsToApply.Keys)
@@ -284,7 +285,7 @@ public class SaveManager : MonoBehaviour
         }
         for (int i = 0; i < stringKeys.Count; i++)
         {
-            PlayerPrefs.SetString(stringKeys[i], stringsToApply[stringKeys[i]]);
+            PortSaves.SetString(stringKeys[i], stringsToApply[stringKeys[i]]);
         }
         ClearTemporarySaves();
     }
@@ -299,6 +300,6 @@ public class SaveManager : MonoBehaviour
     // 0xcf148c
     public static void ClearSaves()
     {
-        PlayerPrefs.DeleteAll();
+        PortSaves.DeleteAll();
     }
 }
