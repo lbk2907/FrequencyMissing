@@ -1,4 +1,0 @@
-#### class TapeBossSequence : ValueType   (typedef 4259)
-  public TapeBossSequenceInstruction[] instructions;   // 0x10
-  public float targetValue;   // 0x18
-  public float completionTime;   // 0x1c

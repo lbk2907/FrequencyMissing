@@ -6,6 +6,7 @@ rem for editors. A folder holding Unity.exe, or holding Editor\Unity.exe, is tak
 rem Unity's own report goes to build\unity.log.
 setlocal
 set "HERE=%~dp0"
+set "PROJECT=%HERE:~0,-1%"
 set "SETTINGS=%HERE%build-settings.txt"
 set "TRIES=0"
 set "DEFAULT=%ProgramFiles%\Unity\Hub\Editor\6000.0.59f2\Editor\Unity.exe"
@@ -23,7 +24,7 @@ setlocal EnableDelayedExpansion
 > "!SETTINGS!" echo(UNITY=!UNITY!
 endlocal
 if not exist "%HERE%build" mkdir "%HERE%build"
-"%UNITY%" -batchmode -quit -projectPath "%HERE%unity" -buildTarget Win64 -executeMethod PortBuild.BuildWindows -logFile "%HERE%build\unity.log"
+"%UNITY%" -batchmode -quit -projectPath "%PROJECT%" -buildTarget Win64 -executeMethod PortBuild.BuildWindows -logFile "%HERE%build\unity.log"
 if errorlevel 1 goto failed
 echo Built build\Frequency Missing\Frequency Missing.exe
 exit /b 0

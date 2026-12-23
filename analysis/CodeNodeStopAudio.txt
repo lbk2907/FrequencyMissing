@@ -1,8 +1,0 @@
-#### class CodeNodeStopAudio : CodeNodeTarget   (typedef 4285)
-  public AudioBase audioBase;   // 0x20
-public override Coroutine CodeNodeStopAudio.Play()   // 0xcdf7c0
-  this.audioBase.Stop()   // virtual AudioBase
-  return null
-public void CodeNodeStopAudio..ctor()   // 0xcdf7e8
-  this..ctor[MonoBehaviour]()
-  return

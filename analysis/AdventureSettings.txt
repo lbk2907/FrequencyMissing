@@ -1,9 +1,0 @@
-#### class AdventureSettings : ScriptableObject   (typedef 4307)
-  public string language;   // 0x18
-  public bool canSkip;   // 0x20
-  public bool groupSkip;   // 0x21
-  public bool firstTimeUnskippable;   // 0x22
-public void AdventureSettings..ctor()   // 0xce0ec8
-  this.language = "swe"
-  this..ctor[ScriptableObject]()
-  return

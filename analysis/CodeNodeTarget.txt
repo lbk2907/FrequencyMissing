@@ -1,6 +1,0 @@
-#### class CodeNodeTarget : MonoBehaviour   (typedef 4323)
-public virtual Coroutine CodeNodeTarget.Play()   // 0xce3d68
-  return null
-public void CodeNodeTarget..ctor()   // 0xcde384
-  this..ctor[MonoBehaviour]()
-  return

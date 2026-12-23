@@ -1,8 +1,0 @@
-#### class CodeNodeEndChapter : CodeNodeTarget   (typedef 4276)
-public override Coroutine CodeNodeEndChapter.Play()   // 0xcdeac4
-  t1 = LocationManager.instance
-  t2 = LocationManager.instance.EndChapter()
-  return t2
-public void CodeNodeEndChapter..ctor()   // 0xcdeb18
-  this..ctor[MonoBehaviour]()
-  return

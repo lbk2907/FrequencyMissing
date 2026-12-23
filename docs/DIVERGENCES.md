@@ -1,11 +1,12 @@
 # Where the port differs from Frequency Missing v0.40
 
-The C# in `unity\Assets\Scripts\Assembly-CSharp` was rewritten from the game's machine code. Scenes, sounds and pictures were
+The C# in `Assets\Scripts\Assembly-CSharp` was rewritten from the game's machine code. Scenes, sounds and pictures were
 recovered from its data files with AssetRipper 2.0.0. `build.cmd` builds it with Unity 6000.0.59f2, the original's own
 version, with no errors. It was played on Windows with the keyboard, all four chapters to the end, without an error in
 Unity's log (2026-12-23).
 
-How it was checked:
+How it was checked, with the port's own tools. The tools (`tools`) and the original's files (`game`) left the folder when
+the port was finished; they are in the repository's history, up to commit c1add90:
 
 - `tools\compare.py` compiles the C# and compares it with the original. All 1834 classes, fields and methods are the same,
   and so are the texts and decimal numbers in each method. Where the calls differ, the original's compiler had put a small

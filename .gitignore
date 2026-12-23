@@ -1,23 +1,14 @@
 # This PC's own path to Unity.exe, kept by build.cmd
 build-settings.txt
 
-# Made while building, or by the tools: see README.txt
-build/
-
-# AssetRipper, over GitHub's limit for a file: README.txt says where to get it
-tools/AssetRipper*/
-
-# The original game: bring your own copy (see README.txt)
-original/
-
-# Python's own working files
-__pycache__/
+# Made while building: see README.txt
+/build/
 
 # Unity's own working files
-unity/Library/
-unity/Temp/
-unity/Logs/
-unity/obj/
-unity/UserSettings/
-unity/*.csproj
-unity/*.sln
+/Library/
+/Temp/
+/Logs/
+/obj/
+/UserSettings/
+/*.csproj
+/*.sln

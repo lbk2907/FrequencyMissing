@@ -1,3 +1,0 @@
-#### class WorldTutorialInteractionAct : ValueType   (typedef 4263)
-  public string[] lines;   // 0x10
-  public float loopDelay;   // 0x18

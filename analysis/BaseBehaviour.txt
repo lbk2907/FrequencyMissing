@@ -1,5 +1,0 @@
-#### class BaseBehaviour : MonoBehaviour   (typedef 4358)
-  public int id;   // 0x20
-public void BaseBehaviour..ctor()   // 0xce920c
-  this..ctor[MonoBehaviour]()
-  return

@@ -1,9 +1,0 @@
-#### class WorldData : InclusiveBase   (typedef 4357)
-  public LocationData[] locations;   // 0x20
-public void WorldData.Initialize(int id, LocationData[] locations)   // 0xce91f0
-  this.locations = locations
-  this.id = id
-  return
-public void WorldData..ctor()   // 0xce9204
-  this..ctor[ScriptableObject]()
-  return

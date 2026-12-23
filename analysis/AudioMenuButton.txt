@@ -1,6 +1,0 @@
-#### class AudioMenuButton : AudioBase   (typedef 4237)
-public void AudioMenuButton..ctor()   // 0xcd8240
-  this.volume = 1f
-  this.mixerGroupVolume = 1f
-  this..ctor[MonoBehaviour]()
-  return

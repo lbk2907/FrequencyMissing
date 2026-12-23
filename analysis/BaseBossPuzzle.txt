@@ -1,6 +1,0 @@
-#### class BaseBossPuzzle : MonoBehaviour   (typedef 4250)
-public virtual Coroutine BaseBossPuzzle.Play()   // 0xcda434
-  return null
-public void BaseBossPuzzle..ctor()   // 0xcda43c
-  this..ctor[MonoBehaviour]()
-  return
