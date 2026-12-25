@@ -14,7 +14,7 @@ using UnityEngine;
 //   is then. Space puts the finger in the middle of the screen, down or not.
 //   C switches auto-center: a lifted finger goes back to the middle and stays there until it is put down. Switching it
 //   on moves a lifted finger there at once; one that is down goes there when it is lifted.
-//   H switches keep holding: Shift pressed puts the finger down, and it stays until Shift is pressed again. Switching
+//   F switches keep holding: Shift pressed puts the finger down, and it stays until Shift is pressed again. Switching
 //   it off lifts a finger that was kept down.
 //   Enter skips a spoken line, as a three-finger tap does (InputManager.GetSkipInput).
 // PortTones plays a tone for each switch and, with keep holding, for the finger: the game's own sounds for a finger
@@ -155,7 +155,7 @@ public static class PortInput
 		}
 	}
 
-	// C and H
+	// C and F
 	private static void Switches()
 	{
 		if (!s_Loaded)
@@ -169,7 +169,7 @@ public static class PortInput
 			PortTones.Play(s_AutoCenter ? PortTone.AutoCenterOn : PortTone.AutoCenterOff);
 			Save();
 		}
-		if (Input.GetKeyDown(KeyCode.H))
+		if (Input.GetKeyDown(KeyCode.F))
 		{
 			s_KeepHolding = !s_KeepHolding;
 			if (s_KeepHolding)

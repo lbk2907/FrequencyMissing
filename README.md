@@ -39,7 +39,7 @@ The game's own code sends nothing over the network.
 - **The mouse as the finger on the screen**, with the left button.
 - **Space** puts the keyboard's finger in the middle of the screen.
 - **Auto-center (C)**, off at first: the keyboard's finger goes back to the middle each time it is lifted.
-- **Keep holding (H)**, off at first: Shift is pressed once to put the finger down and again to lift it, instead of held.
+- **Keep holding (F)**, off at first: Shift is pressed once to put the finger down and again to lift it, instead of held.
 - **Short tones** for the two switches, and for the finger while keep holding is on. The game's own sounds for a finger put down and a finger lifted are the same recording, so they cannot tell the two apart.
 - **Enter** skips a spoken line, in place of a tap with three fingers. A touch screen still has the tap.
 
@@ -84,7 +84,7 @@ On the phone, one finger explores the screen: what is under it is heard, and lif
 - **Arrow keys:** move the finger, half the screen's height a second, whether it is on the screen or lifted. A lifted finger is not heard. It stops at the edges of the screen. For small steps, such as in the turning puzzles, tap an arrow key quickly.
 - **Space:** put the finger in the middle of the screen. While the finger is on the screen, it moves there without using anything. In a turning puzzle this counts as turning.
 - **C:** switch auto-center on or off. When it is on, the finger goes back to the middle each time you lift it, and the arrow keys move it only while it is on the screen. Switching it on moves a lifted finger to the middle at once. A finger that is on the screen carries on as normal, and goes to the middle when you lift it.
-- **H:** switch keep holding on or off. When it is on, you need not hold Shift: press it to put the finger down, and press it again to lift it. Switching it off while the finger is on the screen lifts the finger, which uses what is under it, as letting go of Shift does. If you are holding Shift just then, it is lifted when you let go.
+- **F:** switch keep holding on or off. When it is on, you need not hold Shift: press it to put the finger down, and press it again to lift it. Switching it off while the finger is on the screen lifts the finger, which uses what is under it, as letting go of Shift does. If you are holding Shift just then, it is lifted when you let go.
 - **Enter:** skip a spoken line, as the three-finger tap does.
 - **Esc** does nothing: the game has no menu to go back to, and the original reads no Back button.
 
@@ -198,7 +198,7 @@ Unity.exe -batchmode -quit -projectPath <this folder> -buildTarget Win64 -execut
 Progress is saved as you go. Everything the game keeps is in `%USERPROFILE%\AppData\LocalLow\University of Skövde\Frequency Missing`:
 
 - `saves.txt`: your progress. After the last chapter the game clears it, as the original does.
-- `keyboard.txt`: the keyboard's two switches, C and H. A new game does not change them.
+- `keyboard.txt`: the keyboard's two switches, C and F. A new game does not change them.
 - `Player.log`: Unity's log of the last run.
 
 To keep a copy of your progress, or to take it to another computer, close the game and copy that folder. Unity itself still keeps a few values of its own in the registry, such as the window's size, but none of your progress.
